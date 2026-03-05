@@ -26,7 +26,7 @@ export const Footer = () => {
               </h4>
             </Link>
             <p className="text-gray-400 leading-relaxed">
-              We engineer digital success for ambitious Nigerian businesses through branding, development, and strategic growth.
+              Engineering digital success for Wedding Planners, Fashion Brands, and Educational SMEs through branding, development, and strategic growth.
             </p>
           </div>
           
@@ -35,7 +35,7 @@ export const Footer = () => {
             <ul className="space-y-4">
               <li><Link to="/" className="text-gray-400 hover:text-white transition-colors">Home</Link></li>
               <li><Link to="/jobs" className="text-gray-400 hover:text-white transition-colors">Our Jobs</Link></li>
-              <li><a href="/#services" className="text-gray-400 hover:text-white transition-colors">Services</a></li>
+              <li><a href="https://uchetech-lead-flow.base44.app" className="text-gray-400 hover:text-white transition-colors">Client Portal</a></li>
               <li><a href="/#offer" className="text-gray-400 hover:text-white transition-colors">2026 Mega Offer</a></li>
             </ul>
           </div>

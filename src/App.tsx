@@ -3,25 +3,55 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 import { OurJobs } from './pages/OurJobs';
+import { useAnalytics } from './hooks/useAnalytics';
 
-export default function App() {
+const AppContent = () => {
+  useAnalytics();
+  
   return (
-    <Router>
-      <div className="min-h-screen">
-        <Navbar />
-        <main>
+    <div className="min-h-screen bg-white">
+      <Navbar />
+      <main>
+        <PageTransition>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/jobs" element={<OurJobs />} />
           </Routes>
-        </main>
-        <Footer />
-      </div>
+        </PageTransition>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+const PageTransition = ({ children }: { children: React.ReactNode }) => {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -10 }}
+        transition={{ duration: 0.4, ease: "easeInOut" }}
+      >
+        {children}
+      </motion.div>
+    </AnimatePresence>
+  );
+};
+
+export default function App() {
+  return (
+    <Router>
+      <AppContent />
     </Router>
   );
 }

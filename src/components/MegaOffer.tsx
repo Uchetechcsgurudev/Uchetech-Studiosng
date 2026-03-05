@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Handshake, Palette, Globe, Calendar, Bot } from 'lucide-react';
+import ReactGA from 'react-ga4';
 
 export const MegaOffer = () => {
   const offers = [
@@ -81,6 +82,13 @@ export const MegaOffer = () => {
 
         <a 
           href="https://wa.me/2347040996704?text=URGENT:%20I%20want%20to%20claim%20the%202026%20Mega%20Offer%20before%20slots%20run%20out!" 
+          onClick={() => {
+            ReactGA.event({
+              category: 'Offer',
+              action: 'Mega Offer Click',
+              label: 'WhatsApp Lead'
+            });
+          }}
           className="inline-block bg-brand-red text-white px-12 py-6 rounded-full text-xl font-black shadow-2xl hover:bg-brand-dark transition-all animate-pulse-urgent"
         >
           Secure My Spot on WhatsApp NOW

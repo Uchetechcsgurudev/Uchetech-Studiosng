@@ -5,6 +5,7 @@ import { Services } from '../components/Services';
 import { Ecosystem } from '../components/Ecosystem';
 import { MegaOffer } from '../components/MegaOffer';
 import { CaseStudies } from '../components/CaseStudies';
+import { Testimonials } from '../components/Testimonials';
 import { Founder } from '../components/Founder';
 import { Contact } from '../components/Contact';
 
@@ -17,6 +18,7 @@ export const Home = () => {
       <Ecosystem />
       <MegaOffer />
       <CaseStudies />
+      <Testimonials />
       <Founder />
       <Contact />
     </>

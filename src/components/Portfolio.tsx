@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { PROJECTS, IDENTITY_GALLERY, WEBAPP_GALLERY } from '../constants';
 
 export const Portfolio = () => {
@@ -115,6 +117,16 @@ export const Portfolio = () => {
               </motion.div>
             ))}
           </div>
+        </div>
+
+        <div className="mt-24 text-center">
+          <Link 
+            to="/" 
+            className="inline-flex items-center gap-3 bg-brand-dark text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-brand-blue transition-all shadow-xl group"
+          >
+            <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
+            Back to Home
+          </Link>
         </div>
       </div>
     </section>

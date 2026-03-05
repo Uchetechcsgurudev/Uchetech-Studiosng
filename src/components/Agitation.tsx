@@ -18,16 +18,16 @@ export const Agitation = () => {
           <div className="space-y-6 text-lg text-gray-600">
             <p>
               You have a solid business, but your digital presence doesn't reflect your ambition. 
-              You’ve likely tried DIY website builders that look amateur, or hired designers who delivered "clip art."
+              Whether you're a high-end Wedding Planner, a rising Fashion Brand, or an Educational Platform, you’ve likely tried DIY tools that look amateur.
             </p>
             <p>
-              The result? A disjointed brand that confuses customers.
+              The result? A disjointed brand that confuses customers and stalls your growth.
             </p>
             <p className="text-brand-dark font-bold text-xl">
               That’s where Uchetech Studiosng comes in.
             </p>
             <p>
-              We are Engineers & Creatives. We don't just "make logos." We build systems—combining Design, Code, and Strategy to ensure your business dominates its niche.
+              We are Engineers & Creatives. We don't just "make logos." We build systems—combining Design, Code, and Strategy to ensure your SME dominates its niche and scales sustainably.
             </p>
           </div>
         </div>

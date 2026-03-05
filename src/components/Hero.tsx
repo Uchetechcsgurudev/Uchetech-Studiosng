@@ -21,7 +21,7 @@ export const Hero = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-12 text-balance"
         >
-          Branding, Front-end Development, and Strategic Consulting for the modern Nigerian entrepreneur.
+          Engineering growth for SMEs. We help Wedding/Event Planners, Fashion Brands, and Educational Platforms start, grow, and scale with precision.
         </motion.p>
         
         <motion.div

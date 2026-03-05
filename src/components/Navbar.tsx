@@ -20,8 +20,9 @@ export const Navbar = () => {
     { name: 'Home', href: '/' },
     { name: 'Our Jobs', href: '/jobs' },
     { name: 'Services', href: '/#services' },
+    { name: 'Testimonials', href: '/#testimonials' },
     { name: '2026 Offer', href: '/#offer' },
-    { name: 'Founder', href: '/#founder' },
+    { name: 'Client Portal', href: 'https://uchetech-lead-flow.base44.app' },
     { name: 'Contact', href: '/#contact' },
   ];
 
