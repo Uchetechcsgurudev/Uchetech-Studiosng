@@ -1,5 +1,6 @@
 import React from 'react';
 import { Instagram, Linkedin, Twitter, Mail, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export const Footer = () => {
   return (
@@ -7,9 +8,23 @@ export const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div>
-            <h4 className="text-2xl font-extrabold tracking-tighter mb-6">
-              Uchetech<span className="text-brand-blue"> Studiosng</span>.
-            </h4>
+            <Link to="/" className="flex items-center gap-3 mb-6 group">
+              <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center overflow-hidden border border-white/5 group-hover:scale-110 transition-transform relative">
+                <img 
+                  src="https://i.ibb.co/Ndz12Cf1/464676781-1740688160080191-5274370580317505912-n.jpg" 
+                  alt="Uchetech Studiosng Logo" 
+                  className="w-full h-full object-cover relative z-10"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).style.display = 'none';
+                  }}
+                />
+                <span className="absolute inset-0 flex items-center justify-center text-white font-black text-xs">US</span>
+              </div>
+              <h4 className="text-2xl font-extrabold tracking-tighter">
+                Uchetech<span className="text-brand-blue"> Studiosng</span>.
+              </h4>
+            </Link>
             <p className="text-gray-400 leading-relaxed">
               We engineer digital success for ambitious Nigerian businesses through branding, development, and strategic growth.
             </p>
@@ -18,10 +33,10 @@ export const Footer = () => {
           <div>
             <h5 className="text-brand-gold font-bold uppercase tracking-widest text-sm mb-6">Quick Links</h5>
             <ul className="space-y-4">
-              <li><a href="#home" className="text-gray-400 hover:text-white transition-colors">Home</a></li>
-              <li><a href="#portfolio" className="text-gray-400 hover:text-white transition-colors">Portfolio</a></li>
-              <li><a href="#services" className="text-gray-400 hover:text-white transition-colors">Services</a></li>
-              <li><a href="#offer" className="text-gray-400 hover:text-white transition-colors">2026 Mega Offer</a></li>
+              <li><Link to="/" className="text-gray-400 hover:text-white transition-colors">Home</Link></li>
+              <li><Link to="/jobs" className="text-gray-400 hover:text-white transition-colors">Our Jobs</Link></li>
+              <li><a href="/#services" className="text-gray-400 hover:text-white transition-colors">Services</a></li>
+              <li><a href="/#offer" className="text-gray-400 hover:text-white transition-colors">2026 Mega Offer</a></li>
             </ul>
           </div>
           

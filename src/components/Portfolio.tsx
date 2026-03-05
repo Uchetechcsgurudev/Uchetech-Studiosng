@@ -1,17 +1,20 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { PROJECTS } from '../constants';
+import { PROJECTS, IDENTITY_GALLERY, WEBAPP_GALLERY } from '../constants';
 
 export const Portfolio = () => {
   return (
     <section id="portfolio" className="py-24">
       <div className="container mx-auto px-6">
         <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Selected Works</h2>
+          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Our Jobs</h2>
           <div className="w-20 h-1.5 bg-brand-blue mx-auto rounded-full" />
+          <p className="mt-6 text-xl text-gray-600 max-w-2xl mx-auto">
+            A showcase of our most impactful transformations and digital engineering projects.
+          </p>
         </div>
 
-        <div className="space-y-32">
+        <div className="space-y-32 mb-32">
           {PROJECTS.map((project, index) => (
             <motion.div 
               key={project.id}
@@ -30,6 +33,8 @@ export const Portfolio = () => {
                     alt={project.title}
                     className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </div>
@@ -56,6 +61,60 @@ export const Portfolio = () => {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Identity Gallery */}
+        <div className="mb-32">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-serif mb-6">Visual Identity in Action</h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Explore examples of complete brand systems we deliver – from logo variations to full visual guidelines and mockups.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {IDENTITY_GALLERY.map((item) => (
+              <motion.div 
+                key={item.id}
+                whileHover={{ y: -10 }}
+                className="rounded-2xl overflow-hidden shadow-lg aspect-square"
+              >
+                <img 
+                  src={item.imageUrl} 
+                  alt={item.alt}
+                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* WebApp Gallery */}
+        <div>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-serif mb-6">Website & Mobile App Design</h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              We create stunning, user-centered websites and mobile apps that are beautiful, fast, and conversion-focused.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {WEBAPP_GALLERY.map((item) => (
+              <motion.div 
+                key={item.id}
+                whileHover={{ y: -10 }}
+                className="rounded-2xl overflow-hidden shadow-lg aspect-square"
+              >
+                <img 
+                  src={item.imageUrl} 
+                  alt={item.alt}
+                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                />
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

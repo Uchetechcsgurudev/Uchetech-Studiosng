@@ -2,25 +2,39 @@ import { Project, Service, Testimonial, GalleryItem } from './types';
 
 export const PROJECTS: Project[] = [
   {
-    id: 'violets',
-    title: 'Violets Naturals',
-    tags: ['E-Commerce', 'Web Dev'],
-    description: 'We engineered a custom e-commerce experience for this organic beauty brand. Features include seamless payment integration, inventory management, and a clean, trust-building aesthetic.',
-    imageUrl: 'https://i.ibb.co/jvVD8MnZ/Screenshot-23.png',
+    id: 'genius-child',
+    title: 'Genius Child Academy',
+    tags: ['EdTech', 'Branding', 'Web Dev'],
+    description: 'A comprehensive digital ecosystem empowering parents and educators. We engineered a resource-rich platform for early childhood development, featuring interactive tools and a vibrant community library.',
+    imageUrl: 'https://i.ibb.co/YFKZPjJH/IMG-20250716-WA0023-removebg-preview.png',
   },
   {
-    id: 'genius',
-    title: 'TheGeniusChild Academy',
-    tags: ['Corporate', 'Education'],
-    description: 'A powerful educational platform built to bridge the gap between parents and learning. We focused on accessibility, speed, and a structure that communicates authority and care.',
-    imageUrl: 'https://i.ibb.co/zV2VXsj9/Screenshot-24.png',
+    id: 'md-care',
+    title: 'MD CARE Agency',
+    tags: ['Healthcare', 'Service Design'],
+    description: 'We developed a professional digital presence for MD CARE, focusing on trust, accessibility, and seamless service coordination for healthcare staffing and care management.',
+    imageUrl: 'https://i.ibb.co/C3nH78Np/MD-CARE12143.png',
   },
   {
-    id: 'belle',
-    title: 'Belle Cravings',
-    tags: ['Branding', 'Luxury'],
-    description: 'Visual identity for a private chef service. We moved away from generic food icons to create a brand system that whispers luxury, taste, and exclusivity.',
-    imageUrl: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=800',
+    id: 'nurture-future',
+    title: 'Nurture Future',
+    tags: ['Non-Profit', 'Social Impact'],
+    description: 'A brand identity and digital platform designed to amplify social impact. We created a visual system that communicates hope, growth, and sustainable community development.',
+    imageUrl: 'https://i.ibb.co/60gqCZZC/Whats-App-Image-2025-08-16-at-11-58-10-PM.jpg',
+  },
+  {
+    id: 'kay-tech',
+    title: 'Kay Tech',
+    tags: ['Tech', 'Software Solutions'],
+    description: 'Engineering excellence for a rising tech powerhouse. We delivered a modern, high-performance web experience that showcases their cutting-edge software and hardware solutions.',
+    imageUrl: 'https://i.ibb.co/NgRqmr0c/Screenshot-20250817-001950.png',
+  },
+  {
+    id: 'deheritage',
+    title: 'Deheritage Event',
+    tags: ['Events', 'Luxury Branding'],
+    description: 'Visual identity and digital management for premium event planning. We created an elegant brand system that reflects sophistication and flawless execution.',
+    imageUrl: 'https://i.ibb.co/bjX7RXg3/DGER-removebg-preview.png',
   }
 ];
 
@@ -36,7 +50,7 @@ export const SERVICES: Service[] = [
       'Marketing collateral (business cards, social templates)',
       'Brand strategy & positioning workshop'
     ],
-    imageUrl: 'https://assets.justinmind.com/wp-content/uploads/2020/04/mood-board-example-digital.png',
+    imageUrl: 'https://images.unsplash.com/photo-1586717791821-3f44a563dc4c?auto=format&fit=crop&q=80&w=800',
     result: 'A cohesive, professional identity that attracts premium clients.'
   },
   {
@@ -50,7 +64,7 @@ export const SERVICES: Service[] = [
       'Performance optimization & SEO foundations',
       'E-commerce integrations & CMS setup'
     ],
-    imageUrl: 'https://designshack.net/wp-content/uploads/Psd-Web-Showcase-Mockup.jpg',
+    imageUrl: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=80&w=800',
     result: 'Websites that load in under 2 seconds and convert visitors into customers.'
   },
   {
@@ -64,7 +78,7 @@ export const SERVICES: Service[] = [
       'Analytics setup & monthly performance reporting',
       'Conversion rate optimization audits'
     ],
-    imageUrl: 'https://ppcexpo.com/blog/wp-content/uploads/2024/10/business-growth-chart-main.jpg',
+    imageUrl: 'https://images.unsplash.com/photo-1551288049-bbbda536ad0a?auto=format&fit=crop&q=80&w=800',
     result: 'Sustainable systems that scale your business without burning cash on ads.'
   }
 ];
@@ -81,11 +95,11 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     id: '2',
-    name: 'Dr. Chidi Eze',
-    role: 'Director',
+    name: 'Parent Review',
+    role: 'Genius Parent',
     company: 'TheGeniusChild Academy',
-    content: 'The platform Uchetech Studiosng built for our academy is fast, intuitive, and professional. Parents love it, enrollment inquiries have doubled, and we finally have a digital presence that matches our reputation for excellence.',
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200',
+    content: 'Since using the Genius Starter Kit, my son now wakes up asking for his morning affirmations. It’s transformed our routine — and our relationship. This is the kind of parenting support I never knew I needed.',
+    avatarUrl: 'https://i.ibb.co/DJRQM3S/Whats-App-Image-2025-07-14-at-3-49-43-PM-removebg-preview-110x104.png',
     rating: 5
   }
 ];

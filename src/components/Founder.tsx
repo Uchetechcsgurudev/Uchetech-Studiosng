@@ -12,7 +12,7 @@ export const Founder = () => {
         >
           <div className="shrink-0">
             <img 
-              src="https://i.ibb.co/Kz6n4JrK/FB-IMG-1752010409622-2.jpg" 
+              src="https://i.ibb.co/pBNXymTD/643924675-2121597138655956-2305447218069450719-n.jpg" 
               alt="Engr. Ikechukwu Uche Jemimah" 
               className="w-48 h-48 md:w-64 md:h-64 rounded-full object-cover border-4 border-white/20 shadow-2xl"
               referrerPolicy="no-referrer"

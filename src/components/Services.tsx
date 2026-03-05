@@ -40,6 +40,8 @@ export const Services = () => {
                       alt={service.title}
                       className="w-full h-auto hover:scale-105 transition-transform duration-500"
                       referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 </div>

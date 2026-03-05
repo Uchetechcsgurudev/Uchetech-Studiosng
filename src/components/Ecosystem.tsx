@@ -1,0 +1,54 @@
+import React from 'react';
+import { motion } from 'motion/react';
+import { Pen, Code, ChartLine } from 'lucide-react';
+
+export const Ecosystem = () => {
+  const items = [
+    {
+      icon: Pen,
+      title: 'Visual Identity',
+      description: 'Logos, Brand Guidelines, and Marketing Materials. We craft the "soul" of your business.'
+    },
+    {
+      icon: Code,
+      title: 'Front-end Development',
+      description: 'Fast, secure, and responsive websites. We build the "body" of your digital presence.'
+    },
+    {
+      icon: ChartLine,
+      title: 'Growth Strategy',
+      description: 'Business Consulting & AI Training. We provide the "brain" for revenue generation.'
+    }
+  ];
+
+  return (
+    <section className="py-24 bg-white">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">The Uchetech Studiosng Ecosystem</h2>
+          <p className="text-xl text-gray-600 max-w-xl mx-auto">
+            Everything you need to grow, under one roof.
+          </p>
+        </div>
+        
+        <div className="grid md:grid-cols-3 gap-8">
+          {items.map((item, index) => (
+            <motion.div 
+              key={item.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
+              className="p-10 border border-gray-100 rounded-3xl hover:border-brand-blue hover:shadow-xl transition-all duration-300 group"
+            >
+              <div className="w-14 h-14 bg-brand-blue/5 rounded-2xl flex items-center justify-center text-brand-blue mb-6 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                <item.icon size={28} />
+              </div>
+              <h4 className="text-2xl font-bold mb-4">{item.title}</h4>
+              <p className="text-gray-600 leading-relaxed">{item.description}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};

@@ -3,32 +3,25 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { Agitation } from './components/Agitation';
-import { Portfolio } from './components/Portfolio';
-import { Services } from './components/Services';
-import { Gallery } from './components/Gallery';
-import { MegaOffer } from './components/MegaOffer';
-import { Founder } from './components/Founder';
-import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { Home } from './pages/Home';
+import { OurJobs } from './pages/OurJobs';
 
 export default function App() {
   return (
-    <div className="min-h-screen">
-      <Navbar />
-      <main>
-        <Hero />
-        <Agitation />
-        <Portfolio />
-        <Services />
-        <Gallery />
-        <MegaOffer />
-        <Founder />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <Router>
+      <div className="min-h-screen">
+        <Navbar />
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/jobs" element={<OurJobs />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
   );
 }

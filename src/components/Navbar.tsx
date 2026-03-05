@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Link, useLocation } from 'react-router-dom';
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,13 +17,26 @@ export const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Works', href: '#portfolio' },
-    { name: 'Services', href: '#services' },
-    { name: '2026 Offer', href: '#offer' },
-    { name: 'Founder', href: '#founder' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '/' },
+    { name: 'Our Jobs', href: '/jobs' },
+    { name: 'Services', href: '/#services' },
+    { name: '2026 Offer', href: '/#offer' },
+    { name: 'Founder', href: '/#founder' },
+    { name: 'Contact', href: '/#contact' },
   ];
+
+  const handleNavClick = (href: string) => {
+    setIsMobileMenuOpen(false);
+    if (href.startsWith('/#')) {
+      const id = href.substring(2);
+      if (location.pathname === '/') {
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+  };
 
   return (
     <header 
@@ -30,28 +45,44 @@ export const Navbar = () => {
       }`}
     >
       <nav className="container mx-auto px-6 flex justify-between items-center">
-        <a href="#home" className="text-2xl font-extrabold tracking-tighter">
-          Uchetech<span className="text-brand-blue"> Studiosng</span>.
-        </a>
+        <Link to="/" className="flex items-center gap-3 group">
+          <div className="w-10 h-10 bg-brand-dark rounded-lg flex items-center justify-center overflow-hidden border border-white/10 group-hover:scale-110 transition-transform relative">
+            <img 
+              src="https://i.ibb.co/Ndz12Cf1/464676781-1740688160080191-5274370580317505912-n.jpg" 
+              alt="Uchetech Studiosng Logo" 
+              className="w-full h-full object-cover relative z-10"
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                (e.target as HTMLImageElement).style.display = 'none';
+              }}
+            />
+            <span className="absolute inset-0 flex items-center justify-center text-white font-black text-xs">US</span>
+          </div>
+          <span className="text-2xl font-extrabold tracking-tighter">
+            Uchetech<span className="text-brand-blue"> Studiosng</span>.
+          </span>
+        </Link>
 
         {/* Desktop Links */}
         <div className="hidden lg:flex items-center gap-10">
           {navLinks.map((link) => (
-            <a 
+            <Link 
               key={link.name} 
-              href={link.href}
+              to={link.href}
+              onClick={() => handleNavClick(link.href)}
               className="text-sm font-semibold hover:text-brand-blue transition-colors relative group"
             >
               {link.name}
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-blue transition-all duration-300 group-hover:w-full" />
-            </a>
+            </Link>
           ))}
-          <a 
-            href="#contact" 
+          <Link 
+            to="/#contact" 
+            onClick={() => handleNavClick('/#contact')}
             className="bg-brand-dark text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-brand-blue hover:scale-105 transition-all shadow-lg hover:shadow-brand-blue/20"
           >
             Book Discovery Call
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Toggle */}
@@ -74,22 +105,22 @@ export const Navbar = () => {
           >
             <div className="flex flex-col p-6 gap-4">
               {navLinks.map((link) => (
-                <a 
+                <Link 
                   key={link.name} 
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  to={link.href}
+                  onClick={() => handleNavClick(link.href)}
                   className="text-lg font-semibold py-2 border-b border-gray-50"
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
-              <a 
-                href="#contact"
-                onClick={() => setIsMobileMenuOpen(false)}
+              <Link 
+                to="/#contact"
+                onClick={() => handleNavClick('/#contact')}
                 className="bg-brand-blue text-white text-center py-4 rounded-xl font-bold mt-4"
               >
                 Book Discovery Call
-              </a>
+              </Link>
             </div>
           </motion.div>
         )}
