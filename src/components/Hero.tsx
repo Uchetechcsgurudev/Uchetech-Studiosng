@@ -1,0 +1,57 @@
+import React from 'react';
+import { motion } from 'motion/react';
+
+export const Hero = () => {
+  return (
+    <section id="home" className="pt-40 pb-20 overflow-hidden">
+      <div className="container mx-auto px-6 text-center">
+        <motion.h1 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[0.9] mb-8 text-balance"
+        >
+          We Build Digital Assets<br />
+          <span className="text-brand-blue">That Scale Business.</span>
+        </motion.h1>
+        
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-12 text-balance"
+        >
+          Branding, Front-end Development, and Strategic Consulting for the modern Nigerian entrepreneur.
+        </motion.p>
+        
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="flex flex-col sm:flex-row justify-center gap-4 mb-20"
+        >
+          <a href="#portfolio" className="bg-brand-dark text-white px-10 py-4 rounded-full font-bold hover:bg-brand-blue transition-all shadow-xl hover:shadow-brand-blue/30">
+            View Our Work
+          </a>
+          <a href="#contact" className="border-2 border-brand-dark text-brand-dark px-10 py-4 rounded-full font-bold hover:bg-brand-dark hover:text-white transition-all">
+            Get Started
+          </a>
+        </motion.div>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 100 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.6 }}
+          className="relative max-w-5xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-gray-100"
+        >
+          <img 
+            src="https://i.ibb.co/v4MwZQp9/Unlock-Your-Potential-Start-Learning-Now-png.jpg" 
+            alt="Uchetech Studiosng Work" 
+            className="w-full h-auto"
+            referrerPolicy="no-referrer"
+          />
+        </motion.div>
+      </div>
+    </section>
+  );
+};
