@@ -43,6 +43,8 @@ export const Testimonials = () => {
                     alt={testimonial.name}
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div>

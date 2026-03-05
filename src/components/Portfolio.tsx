@@ -86,6 +86,7 @@ export const Portfolio = () => {
                   className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                   loading="lazy"
+                  decoding="async"
                 />
               </motion.div>
             ))}
@@ -113,6 +114,7 @@ export const Portfolio = () => {
                   className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                   loading="lazy"
+                  decoding="async"
                 />
               </motion.div>
             ))}

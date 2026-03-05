@@ -89,6 +89,8 @@ export const Services = () => {
                     alt={testimonial.name}
                     className="w-20 h-20 rounded-full border-4 border-brand-blue object-cover shadow-lg"
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="pt-10 text-center">

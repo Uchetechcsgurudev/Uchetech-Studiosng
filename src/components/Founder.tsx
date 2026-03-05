@@ -16,6 +16,8 @@ export const Founder = () => {
               alt="Engr. Ikechukwu Uche Jemimah" 
               className="w-48 h-48 md:w-64 md:h-64 rounded-full object-cover border-4 border-white/20 shadow-2xl"
               referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
             />
           </div>
           
