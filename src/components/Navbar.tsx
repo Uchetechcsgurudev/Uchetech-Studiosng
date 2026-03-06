@@ -43,7 +43,9 @@ export const Navbar = () => {
   return (
     <header 
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        isScrolled || isMobileMenuOpen ? 'bg-white/90 backdrop-blur-md py-3 shadow-sm' : 'bg-transparent py-5 max-lg:bg-white max-lg:py-3 max-lg:shadow-sm'
+        isScrolled || isMobileMenuOpen 
+          ? 'bg-white/90 backdrop-blur-md py-3 shadow-sm max-lg:bg-white max-lg:shadow-md' 
+          : 'bg-transparent py-5 max-lg:bg-white max-lg:py-3 max-lg:shadow-sm'
       }`}
     >
       <nav className="container mx-auto px-6 flex justify-between items-center">
