@@ -18,11 +18,11 @@ export const Navbar = () => {
 
   const navLinks = [
     { name: 'Home', href: '/' },
-    { name: 'Our Jobs', href: '/jobs' },
+    { name: 'About', href: '/about' },
+    { name: 'Portfolio', href: '/portfolio' },
+    { name: 'Academy', href: '/academy' },
     { name: 'Services', href: '/#services' },
-    { name: 'Testimonials', href: '/#testimonials' },
     { name: '2026 Offer', href: '/#offer' },
-    { name: 'Client Portal', href: 'https://uchetech-lead-flow.base44.app' },
     { name: 'Contact', href: '/#contact' },
   ];
 

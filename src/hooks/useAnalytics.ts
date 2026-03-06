@@ -21,5 +21,12 @@ export const useAnalytics = () => {
         title: document.title 
       });
     }
+
+    // Ping local backend for system tracking
+    fetch('/api/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path: location.pathname + location.search })
+    }).catch(err => console.error('Tracking error:', err));
   }, [location]);
 };

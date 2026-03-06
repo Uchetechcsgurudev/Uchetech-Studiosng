@@ -6,9 +6,28 @@ import ReactGA from 'react-ga4';
 export const Contact = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    const formData = new FormData(e.target as HTMLFormElement);
+    const data = {
+      name: formData.get('name'),
+      email: formData.get('email'),
+      phone: formData.get('phone'),
+      service: formData.get('service'),
+      details: formData.get('details')
+    };
+
+    try {
+      await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    } catch (err) {
+      console.error('Failed to send lead:', err);
+    }
+
     // Track conversion event
     ReactGA.event({
       category: 'Contact',
@@ -43,6 +62,7 @@ export const Contact = () => {
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-gray-700 ml-1">Full Name *</label>
                   <input 
+                    name="name"
                     type="text" 
                     placeholder="John Doe"
                     className="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all"
@@ -52,6 +72,7 @@ export const Contact = () => {
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-gray-700 ml-1">Email Address *</label>
                   <input 
+                    name="email"
                     type="email" 
                     placeholder="john@example.com"
                     className="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all"
@@ -61,6 +82,7 @@ export const Contact = () => {
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-gray-700 ml-1">Phone Number</label>
                   <input 
+                    name="phone"
                     type="tel" 
                     placeholder="+234..."
                     className="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all"
@@ -69,6 +91,7 @@ export const Contact = () => {
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-gray-700 ml-1">Service Interest *</label>
                   <select 
+                    name="service"
                     className="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all appearance-none bg-white"
                     required
                     defaultValue=""
@@ -83,6 +106,7 @@ export const Contact = () => {
                 <div className="space-y-2 md:col-span-2">
                   <label className="text-sm font-bold text-gray-700 ml-1">Project Details *</label>
                   <textarea 
+                    name="details"
                     placeholder="Tell us about your project goals..."
                     rows={4}
                     className="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all resize-none"

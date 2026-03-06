@@ -10,6 +10,10 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 import { OurJobs } from './pages/OurJobs';
+import { About } from './pages/About';
+import { Academy } from './pages/Academy';
+import { PortfolioPage } from './pages/PortfolioPage';
+import { AdminDashboard } from './pages/Admin/Dashboard';
 import { useAnalytics } from './hooks/useAnalytics';
 
 const AppContent = () => {
@@ -23,6 +27,10 @@ const AppContent = () => {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/jobs" element={<OurJobs />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/academy" element={<Academy />} />
+            <Route path="/portfolio" element={<PortfolioPage />} />
+            <Route path="/admin" element={<AdminDashboard />} />
           </Routes>
         </PageTransition>
       </main>
