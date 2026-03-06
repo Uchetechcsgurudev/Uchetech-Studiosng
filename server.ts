@@ -71,6 +71,28 @@ async function startServer() {
     res.json(leads);
   });
 
+  app.get("/api/analytics", (req, res) => {
+    // Get last 7 days of traffic
+    const traffic = db.prepare(`
+      SELECT date(timestamp) as date, COUNT(*) as visits 
+      FROM visits 
+      WHERE timestamp >= date('now', '-7 days')
+      GROUP BY date(timestamp)
+      ORDER BY date
+    `).all();
+
+    // Get last 7 days of leads
+    const leads = db.prepare(`
+      SELECT date(timestamp) as date, COUNT(*) as count 
+      FROM leads 
+      WHERE timestamp >= date('now', '-7 days')
+      GROUP BY date(timestamp)
+      ORDER BY date
+    `).all();
+
+    res.json({ traffic, leads });
+  });
+
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({

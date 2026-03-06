@@ -4,11 +4,11 @@ import { PROJECTS } from '../constants';
 
 export const CaseStudies = () => {
   return (
-    <section id="case-studies" className="py-24 bg-gray-50">
+    <section id="case-studies" className="py-24 bg-brand-cream border-y border-black/5">
       <div className="container mx-auto px-6">
         <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-serif mb-6">Case Studies</h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-serif mb-6 text-brand-dark">Case Studies</h2>
+          <p className="text-xl text-brand-dark/60 max-w-2xl mx-auto">
             Dive deep into how we transformed these businesses with design, code, and strategy.
           </p>
         </div>
@@ -18,13 +18,13 @@ export const CaseStudies = () => {
             <motion.div 
               key={project.id}
               whileHover={{ y: -10 }}
-              className="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100"
+              className="bg-white rounded-3xl overflow-hidden shadow-lg border border-black/5"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img 
                   src={project.imageUrl} 
                   alt={project.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -34,8 +34,8 @@ export const CaseStudies = () => {
                 </div>
               </div>
               <div className="p-8">
-                <h3 className="text-2xl font-bold mb-4">{project.title}</h3>
-                <p className="text-gray-600 mb-8 line-clamp-3">
+                <h3 className="text-2xl font-bold mb-4 text-brand-dark">{project.title}</h3>
+                <p className="text-brand-dark/60 mb-8 line-clamp-3">
                   {project.description}
                 </p>
                 <a 

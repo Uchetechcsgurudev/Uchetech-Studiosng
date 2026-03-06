@@ -38,7 +38,7 @@ export const MegaOffer = () => {
   ];
 
   return (
-    <section id="offer" className="py-24 bg-gray-50 overflow-hidden">
+    <section id="offer" className="py-24 bg-brand-cream border-y border-black/5 overflow-hidden">
       <div className="container mx-auto px-6 text-center">
         <motion.div 
           initial={{ opacity: 0, scale: 0.8 }}
@@ -48,12 +48,12 @@ export const MegaOffer = () => {
           ⏳ EXTREMELY LIMITED SLOTS
         </motion.div>
         
-        <h2 className="text-5xl md:text-7xl font-serif mb-8 leading-tight">
-          2026 <span className="text-brand-gold font-black">MEGA OFFER</span><br />
+        <h2 className="text-5xl md:text-7xl font-serif mb-8 leading-tight text-brand-dark">
+          2026 <span className="text-brand-blue font-black">MEGA OFFER</span><br />
           That Will Transform Your Business
         </h2>
         
-        <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-12">
+        <p className="text-xl text-brand-dark/60 max-w-3xl mx-auto mb-12">
           Imagine starting 2026 with a stunning brand, a high-converting website, automated systems, and months of ready-to-post content — all done for you.
         </p>
         
@@ -68,14 +68,14 @@ export const MegaOffer = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className="bg-white p-10 rounded-3xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-2 text-left border border-gray-100"
+              className="bg-white p-10 rounded-3xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-2 text-left border border-black/5"
             >
               <div className="w-16 h-16 bg-brand-blue/10 rounded-2xl flex items-center justify-center text-brand-blue mb-6">
                 <offer.icon size={32} />
               </div>
-              <h3 className="text-2xl font-bold mb-2">{offer.title}</h3>
+              <h3 className="text-2xl font-bold mb-2 text-brand-dark">{offer.title}</h3>
               <p className="text-brand-blue font-black mb-4">Worth {offer.value}</p>
-              <p className="text-gray-600 leading-relaxed">{offer.description}</p>
+              <p className="text-brand-dark/60 leading-relaxed">{offer.description}</p>
             </motion.div>
           ))}
         </div>

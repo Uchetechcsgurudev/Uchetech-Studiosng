@@ -18,10 +18,12 @@ import { useAnalytics } from './hooks/useAnalytics';
 
 const AppContent = () => {
   useAnalytics();
+  const location = useLocation();
+  const isAdminPage = location.pathname.startsWith('/admin');
   
   return (
     <div className="min-h-screen bg-white">
-      <Navbar />
+      {!isAdminPage && <Navbar />}
       <main>
         <PageTransition>
           <Routes>
@@ -34,7 +36,7 @@ const AppContent = () => {
           </Routes>
         </PageTransition>
       </main>
-      <Footer />
+      {!isAdminPage && <Footer />}
     </div>
   );
 };

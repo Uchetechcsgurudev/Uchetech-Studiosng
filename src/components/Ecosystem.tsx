@@ -22,11 +22,11 @@ export const Ecosystem = () => {
   ];
 
   return (
-    <section className="py-24 bg-white">
+    <section className="py-24 bg-brand-cream">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">The Uchetech Studiosng Ecosystem</h2>
-          <p className="text-xl text-gray-600 max-w-xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-brand-dark">The Uchetech Studiosng Ecosystem</h2>
+          <p className="text-xl text-brand-dark/60 max-w-xl mx-auto">
             Everything you need to grow, under one roof.
           </p>
         </div>
@@ -38,13 +38,13 @@ export const Ecosystem = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className="p-10 border border-gray-100 rounded-3xl hover:border-brand-blue hover:shadow-xl transition-all duration-300 group"
+              className="p-10 border border-black/5 bg-white rounded-3xl hover:border-brand-blue hover:shadow-xl transition-all duration-300 group"
             >
               <div className="w-14 h-14 bg-brand-blue/5 rounded-2xl flex items-center justify-center text-brand-blue mb-6 group-hover:bg-brand-blue group-hover:text-white transition-colors">
                 <item.icon size={28} />
               </div>
-              <h4 className="text-2xl font-bold mb-4">{item.title}</h4>
-              <p className="text-gray-600 leading-relaxed">{item.description}</p>
+              <h4 className="text-2xl font-bold mb-4 text-brand-dark">{item.title}</h4>
+              <p className="text-brand-dark/60 leading-relaxed">{item.description}</p>
             </motion.div>
           ))}
         </div>

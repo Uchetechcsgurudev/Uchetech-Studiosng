@@ -39,11 +39,11 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-gray-50">
+    <section id="contact" className="py-24 bg-brand-cream border-t border-black/5">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-serif mb-6">Ready to Scale Your Business?</h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-serif mb-6 text-brand-dark">Ready to Scale Your Business?</h2>
+          <p className="text-xl text-brand-dark/60 max-w-2xl mx-auto">
             Tell us about your project. All inquiries are managed through our <a href="https://uchetech-lead-flow.base44.app" className="text-brand-blue font-bold hover:underline">Lead Flow System</a> for lightning-fast response times.
           </p>
         </div>
@@ -57,42 +57,42 @@ export const Contact = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 onSubmit={handleSubmit}
-                className="bg-white p-8 md:p-12 rounded-[32px] shadow-2xl grid grid-cols-1 md:grid-cols-2 gap-6"
+                className="bg-white p-8 md:p-12 rounded-[32px] shadow-2xl grid grid-cols-1 md:grid-cols-2 gap-6 border border-black/5"
               >
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-gray-700 ml-1">Full Name *</label>
+                  <label className="text-sm font-bold text-brand-dark/70 ml-1">Full Name *</label>
                   <input 
                     name="name"
                     type="text" 
                     placeholder="John Doe"
-                    className="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all"
+                    className="w-full px-6 py-4 rounded-2xl border border-black/10 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all"
                     required
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-gray-700 ml-1">Email Address *</label>
+                  <label className="text-sm font-bold text-brand-dark/70 ml-1">Email Address *</label>
                   <input 
                     name="email"
                     type="email" 
                     placeholder="john@example.com"
-                    className="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all"
+                    className="w-full px-6 py-4 rounded-2xl border border-black/10 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all"
                     required
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-gray-700 ml-1">Phone Number</label>
+                  <label className="text-sm font-bold text-brand-dark/70 ml-1">Phone Number</label>
                   <input 
                     name="phone"
                     type="tel" 
                     placeholder="+234..."
-                    className="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all"
+                    className="w-full px-6 py-4 rounded-2xl border border-black/10 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-gray-700 ml-1">Service Interest *</label>
+                  <label className="text-sm font-bold text-brand-dark/70 ml-1">Service Interest *</label>
                   <select 
                     name="service"
-                    className="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all appearance-none bg-white"
+                    className="w-full px-6 py-4 rounded-2xl border border-black/10 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all appearance-none bg-white"
                     required
                     defaultValue=""
                   >
@@ -104,12 +104,12 @@ export const Contact = () => {
                   </select>
                 </div>
                 <div className="space-y-2 md:col-span-2">
-                  <label className="text-sm font-bold text-gray-700 ml-1">Project Details *</label>
+                  <label className="text-sm font-bold text-brand-dark/70 ml-1">Project Details *</label>
                   <textarea 
                     name="details"
                     placeholder="Tell us about your project goals..."
                     rows={4}
-                    className="w-full px-6 py-4 rounded-2xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all resize-none"
+                    className="w-full px-6 py-4 rounded-2xl border border-black/10 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/10 outline-none transition-all resize-none"
                     required
                   ></textarea>
                 </div>
@@ -128,13 +128,13 @@ export const Contact = () => {
                 key="success-message"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-white p-12 md:p-20 rounded-[32px] shadow-2xl text-center"
+                className="bg-white p-12 md:p-20 rounded-[32px] shadow-2xl text-center border border-black/5"
               >
                 <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-8">
                   <CheckCircle2 size={48} />
                 </div>
-                <h3 className="text-3xl font-bold mb-4">Message Sent!</h3>
-                <p className="text-xl text-gray-600 mb-10">
+                <h3 className="text-3xl font-bold mb-4 text-brand-dark">Message Sent!</h3>
+                <p className="text-xl text-brand-dark/60 mb-10">
                   Thank you for reaching out. We've received your message and will get back to you within 24 hours.
                 </p>
                 <button 
@@ -148,7 +148,7 @@ export const Contact = () => {
           </AnimatePresence>
 
           <div className="mt-16 text-center">
-            <p className="text-lg text-gray-600 mb-6">Or chat with us instantly:</p>
+            <p className="text-lg text-brand-dark/60 mb-6">Or chat with us instantly:</p>
             <a 
               href="https://wa.me/2347040996704" 
               onClick={() => {
