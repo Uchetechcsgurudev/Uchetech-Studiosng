@@ -2,113 +2,115 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { PROJECTS, IDENTITY_GALLERY, WEBAPP_GALLERY } from '../constants';
 import { ArrowRight, ExternalLink, Layout, Palette, Code } from 'lucide-react';
+import { SEO } from '../components/SEO';
 
 export const PortfolioPage = () => {
   return (
-    <div className="pt-32 bg-brand-cream text-brand-dark min-h-screen">
-      <section className="py-20 overflow-hidden">
-        <div className="container mx-auto px-6 relative">
-          <div className="flex flex-col items-start">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-blue mb-4 opacity-70">
-              Selected_Works // 2024-2026
-            </span>
-            <motion.h1 
-              initial={{ opacity: 0, x: -100 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="text-[18vw] md:text-[14vw] font-black uppercase leading-[0.82] tracking-[-0.04em] mb-12 transform -skew-x-6"
-            >
-              Master<br />pieces.
-            </motion.h1>
-            <div className="max-w-xl">
-              <p className="text-xl md:text-2xl text-brand-dark/60 leading-tight mb-8 font-light">
-                A curated selection of digital assets engineered to help businesses scale, grow, and dominate their markets.
-              </p>
-            </div>
-          </div>
+    <div className="pt-32">
+      <SEO 
+        title="Portfolio | Digital Masterpieces"
+        description="A curated selection of digital assets we've engineered to help businesses scale, grow, and dominate their markets."
+        keywords="Uchetech portfolio, digital masterpieces, visual identity gallery, web mobile gallery, high performance sites"
+      />
+      <section className="py-20 bg-gray-50 overflow-hidden">
+        <div className="container mx-auto px-6 text-center relative">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-blue/5 rounded-full blur-3xl pointer-events-none"
+          />
+          
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-5xl md:text-8xl font-serif mb-8 relative z-10"
+          >
+            Our <span className="text-brand-blue">Masterpieces</span>.
+          </motion.h1>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed relative z-10">
+            A curated selection of digital assets we've engineered to help businesses scale, grow, and dominate their markets.
+          </p>
         </div>
       </section>
 
-      <section className="py-24 border-t border-black/10">
+      <section className="py-24">
         <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-x-12 gap-y-32 mb-32">
+          <div className="grid lg:grid-cols-2 gap-16 mb-32">
             {PROJECTS.map((project, index) => (
               <motion.div 
                 key={project.id}
-                initial={{ opacity: 0, y: 50 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="group relative"
+                className="group"
               >
-                <div className="relative overflow-hidden aspect-[16/11] mb-10 bg-black/5 border border-black/5">
+                <div className="relative overflow-hidden rounded-[40px] shadow-2xl bg-gray-100 aspect-[16/10] mb-8">
                   <img 
                     src={project.imageUrl} 
                     alt={project.title}
-                    className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="absolute top-6 left-6 flex flex-wrap gap-2">
-                    {project.tags.map(tag => (
-                      <span key={tag} className="font-mono text-[9px] uppercase tracking-widest bg-brand-dark text-white px-3 py-1">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                
-                <div className="flex justify-between items-start gap-8">
-                  <div className="flex-1">
-                    <span className="font-mono text-[10px] opacity-40 mb-2 block">0{index + 1}_PROJECT</span>
-                    <h3 className="text-5xl font-bold uppercase tracking-tighter mb-6 group-hover:text-brand-blue transition-colors">{project.title}</h3>
-                    <p className="text-brand-dark/50 text-lg mb-8 leading-relaxed max-w-md">
-                      {project.description}
-                    </p>
-                    <button className="group/btn flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.2em] border-b border-black/20 pb-2 hover:border-brand-blue transition-all">
-                      Case_Study <ArrowRight size={14} className="group-hover/btn:translate-x-2 transition-transform" />
+                  <div className="absolute inset-0 bg-brand-dark/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                    <button className="bg-white text-brand-dark p-4 rounded-full hover:bg-brand-blue hover:text-white transition-all">
+                      <ExternalLink size={24} />
                     </button>
                   </div>
                 </div>
+                
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {project.tags.map(tag => (
+                    <span key={tag} className="text-[10px] uppercase tracking-widest font-black text-brand-blue bg-brand-blue/5 px-3 py-1 rounded-full">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h3 className="text-3xl font-bold mb-4 group-hover:text-brand-blue transition-colors">{project.title}</h3>
+                <p className="text-gray-600 text-lg mb-6 leading-relaxed">
+                  {project.description}
+                </p>
+                <button className="flex items-center gap-2 font-bold text-brand-dark hover:gap-4 transition-all border-b-2 border-brand-dark pb-1">
+                  View Case Study <ArrowRight size={20} />
+                </button>
               </motion.div>
             ))}
           </div>
 
-          <div className="grid md:grid-cols-3 gap-12 mb-48">
-            <div className="p-12 border border-black/10 hover:bg-brand-dark hover:text-white transition-all group">
-              <div className="w-16 h-16 border border-current rounded-full flex items-center justify-center mb-8">
+          <div className="grid md:grid-cols-3 gap-12 mb-32">
+            <div className="text-center p-10 bg-brand-blue/5 rounded-[40px] border border-brand-blue/10">
+              <div className="w-16 h-16 bg-brand-blue/10 rounded-2xl flex items-center justify-center text-brand-blue mx-auto mb-6">
                 <Palette size={32} />
               </div>
-              <h4 className="text-3xl font-bold uppercase tracking-tighter mb-4">Visual_Identity</h4>
-              <p className="font-mono text-[10px] uppercase tracking-widest opacity-60 group-hover:opacity-100">60+ Brands_Transformed</p>
+              <h4 className="text-2xl font-bold mb-4">Visual Identity</h4>
+              <p className="text-gray-600">60+ Brands Transformed</p>
             </div>
-            <div className="p-12 border border-black/10 hover:bg-brand-dark hover:text-white transition-all group">
-              <div className="w-16 h-16 border border-current rounded-full flex items-center justify-center mb-8">
+            <div className="text-center p-10 bg-brand-gold/5 rounded-[40px] border border-brand-gold/10">
+              <div className="w-16 h-16 bg-brand-gold/10 rounded-2xl flex items-center justify-center text-brand-gold mx-auto mb-6">
                 <Layout size={32} />
               </div>
-              <h4 className="text-3xl font-bold uppercase tracking-tighter mb-4">Web_Experiences</h4>
-              <p className="font-mono text-[10px] uppercase tracking-widest opacity-60 group-hover:opacity-100">45+ High-Performance_Sites</p>
+              <h4 className="text-2xl font-bold mb-4">Web Experiences</h4>
+              <p className="text-gray-600">45+ High-Performance Sites</p>
             </div>
-            <div className="p-12 border border-black/10 hover:bg-brand-dark hover:text-white transition-all group">
-              <div className="w-16 h-16 border border-current rounded-full flex items-center justify-center mb-8">
+            <div className="text-center p-10 bg-brand-red/5 rounded-[40px] border border-brand-red/10">
+              <div className="w-16 h-16 bg-brand-red/10 rounded-2xl flex items-center justify-center text-brand-red mx-auto mb-6">
                 <Code size={32} />
               </div>
-              <h4 className="text-3xl font-bold uppercase tracking-tighter mb-4">Custom_Apps</h4>
-              <p className="font-mono text-[10px] uppercase tracking-widest opacity-60 group-hover:opacity-100">15+ Scalable_Solutions</p>
+              <h4 className="text-2xl font-bold mb-4">Custom Apps</h4>
+              <p className="text-gray-600">15+ Scalable Solutions</p>
             </div>
           </div>
 
-          <div className="mb-48">
-            <div className="flex justify-between items-end mb-16">
-              <h2 className="text-7xl font-black uppercase tracking-tighter leading-none">Identity_Archive</h2>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-40">01_Gallery</span>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+          <div className="mb-32">
+            <h2 className="text-4xl font-serif mb-12 text-center">Visual Identity Gallery</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {IDENTITY_GALLERY.map((item) => (
                 <motion.div 
                   key={item.id}
                   whileHover={{ scale: 1.05, zIndex: 10 }}
-                  className="aspect-square grayscale hover:grayscale-0 transition-all duration-500"
+                  className="rounded-xl overflow-hidden shadow-lg aspect-square"
                 >
                   <img 
                     src={item.imageUrl} 
@@ -124,16 +126,13 @@ export const PortfolioPage = () => {
           </div>
 
           <div>
-            <div className="flex justify-between items-end mb-16">
-              <h2 className="text-7xl font-black uppercase tracking-tighter leading-none">Digital_Canvas</h2>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-40">02_Gallery</span>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+            <h2 className="text-4xl font-serif mb-12 text-center">Web & Mobile Gallery</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {WEBAPP_GALLERY.map((item) => (
                 <motion.div 
                   key={item.id}
                   whileHover={{ scale: 1.05, zIndex: 10 }}
-                  className="aspect-square grayscale hover:grayscale-0 transition-all duration-500"
+                  className="rounded-xl overflow-hidden shadow-lg aspect-square"
                 >
                   <img 
                     src={item.imageUrl} 

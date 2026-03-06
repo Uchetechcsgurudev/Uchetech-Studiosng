@@ -28,6 +28,7 @@ import {
   ResponsiveContainer,
   Legend
 } from 'recharts';
+import { SEO } from '../../components/SEO';
 
 export const AdminDashboard = () => {
   const [stats, setStats] = useState({
@@ -47,14 +48,15 @@ export const AdminDashboard = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const statsRes = await fetch('/api/stats');
-        const statsData = await statsRes.json();
-        
-        const leadsRes = await fetch('/api/leads');
-        const leadsData = await leadsRes.json();
+        const [statsRes, leadsRes, analyticsRes] = await Promise.all([
+          fetch('/api/stats'),
+          fetch('/api/leads'),
+          fetch('/api/analytics')
+        ]);
 
-        const analyticsRes = await fetch('/api/analytics');
-        const analyticsData = await analyticsRes.json();
+        const statsData = statsRes.ok ? await statsRes.json() : {};
+        const leadsData = leadsRes.ok ? await leadsRes.json() : [];
+        const analyticsData = analyticsRes.ok ? await analyticsRes.json() : { traffic: [], leads: [] };
         
         // Mock some data if DB is empty for better visualization
         const mockTraffic = [
@@ -79,19 +81,21 @@ export const AdminDashboard = () => {
         
         setStats(prev => ({
           ...prev,
-          totalVisits: statsData.totalVisits || 1240,
-          activeUsers: statsData.activeUsers || 42,
-          conversionRate: statsData.conversionRate || 3.2,
-          avgSessionTime: statsData.avgSessionTime || '4m 32s',
-          recentLeads: leadsData.slice(0, 5),
+          totalVisits: statsData.totalVisits ?? 1240,
+          activeUsers: statsData.activeUsers ?? 42,
+          conversionRate: statsData.conversionRate ?? 3.2,
+          avgSessionTime: statsData.avgSessionTime ?? '4m 32s',
+          recentLeads: Array.isArray(leadsData) ? leadsData.slice(0, 5) : [],
           analytics: {
-            traffic: analyticsData.traffic.length > 0 ? analyticsData.traffic : mockTraffic,
-            leads: analyticsData.leads.length > 0 ? analyticsData.leads : mockLeads
+            traffic: (analyticsData.traffic && analyticsData.traffic.length > 0) ? analyticsData.traffic : mockTraffic,
+            leads: (analyticsData.leads && analyticsData.leads.length > 0) ? analyticsData.leads : mockLeads
           }
         }));
         setLoading(false);
       } catch (err) {
-        console.error('Failed to fetch admin data:', err);
+        console.warn('Dashboard fetch warning (using fallbacks):', err);
+        // We don't set loading to false here if we want to retry, 
+        // but for UX let's show the fallbacks
         setLoading(false);
       }
     };
@@ -110,6 +114,10 @@ export const AdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
+      <SEO 
+        title="Admin Dashboard"
+        description="Internal system tracking dashboard for Uchetech Studiosng."
+      />
       {/* Sidebar */}
       <aside className="w-64 bg-brand-dark text-white flex flex-col p-6 fixed h-full z-20">
         <div className="flex items-center gap-3 mb-12">

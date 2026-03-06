@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { GraduationCap, BookOpen, Users, Zap, ArrowRight } from 'lucide-react';
+import { SEO } from '../components/SEO';
 
 export const Academy = () => {
   const courses = [
@@ -28,74 +29,77 @@ export const Academy = () => {
   ];
 
   return (
-    <div className="pt-32 bg-brand-cream text-brand-dark min-h-screen selection:bg-brand-blue selection:text-white">
-      {/* Atmospheric Background */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-brand-blue/5 blur-[120px] rounded-full" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-brand-gold/5 blur-[120px] rounded-full" />
-      </div>
-
-      <section className="py-20 relative z-10 overflow-hidden">
-        <div className="container mx-auto px-6">
+    <div className="pt-32">
+      <SEO 
+        title="Academy | Master Future Skills"
+        description="Join Uchetech Academy to learn AI for business growth, visual identity mastery, and digital asset engineering from industry experts."
+        keywords="Uchetech Academy, AI business training, brand strategy course, digital asset engineering, learn web development Nigeria"
+      />
+      <section className="py-20 bg-brand-dark text-white overflow-hidden relative">
+        <div className="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+          <GraduationCap size={600} className="translate-x-1/2 -translate-y-1/4" />
+        </div>
+        
+        <div className="container mx-auto px-6 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="max-w-4xl"
+            className="max-w-3xl"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-brand-dark/5 border border-brand-dark/10 backdrop-blur-md text-xs font-mono uppercase tracking-widest mb-8">
-              <span className="w-2 h-2 bg-brand-blue rounded-full animate-pulse" />
-              Uchetech_Academy // 2026_Cohort
+            <div className="inline-block bg-brand-blue/20 text-brand-blue px-4 py-1 rounded-full text-sm font-bold mb-6">
+              Uchetech Academy
             </div>
-            <h1 className="text-7xl md:text-9xl font-serif italic leading-[0.9] mb-12 tracking-tighter">
-              Master the <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-gold">Future_Skills.</span>
+            <h1 className="text-5xl md:text-7xl font-serif mb-8 leading-tight">
+              Master the Skills of the <span className="text-brand-blue">Future</span>.
             </h1>
-            <p className="text-xl md:text-2xl text-brand-dark/60 font-serif italic leading-relaxed mb-12 max-w-2xl">
-              "We don't just build systems; we train the people who run them. Join our academy to learn engineering-first principles in design, AI, and business growth."
+            <p className="text-xl text-gray-400 mb-10 leading-relaxed">
+              We don't just build systems; we train the people who run them. Join our academy to learn engineering-first principles in design, AI, and business growth.
             </p>
-            <div className="flex flex-wrap gap-6">
-              <a href="#courses" className="px-12 py-5 bg-brand-dark text-white rounded-full font-bold hover:bg-brand-blue transition-all shadow-2xl shadow-black/10">
-                Explore_Curriculum
+            <div className="flex flex-wrap gap-4">
+              <a href="#courses" className="bg-brand-blue text-white px-10 py-4 rounded-full font-bold hover:bg-white hover:text-brand-dark transition-all">
+                Explore Courses
               </a>
-              <div className="flex items-center gap-4 px-8 py-5 rounded-full bg-brand-dark/5 border border-brand-dark/10 backdrop-blur-md">
-                <Users size={20} className="text-brand-blue" />
-                <span className="font-mono text-xs uppercase tracking-widest">500+_Alumni</span>
+              <div className="flex items-center gap-3 text-gray-400">
+                <Users size={24} />
+                <span className="font-semibold">500+ Students Trained</span>
               </div>
             </div>
           </motion.div>
         </div>
       </section>
 
-      <section id="courses" className="py-32 relative z-10">
+      <section id="courses" className="py-24 bg-gray-50">
         <div className="container mx-auto px-6">
-          <div className="flex justify-between items-end mb-20 border-b border-brand-dark/10 pb-8">
-            <h2 className="text-5xl font-black uppercase tracking-tighter">Core_Programs</h2>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-40">01_Curriculum</span>
+          <div className="text-center mb-20">
+            <h2 className="text-4xl font-bold mb-6">Available Programs</h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Choose a path that aligns with your business goals and personal growth.
+            </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-1">
+          <div className="grid md:grid-cols-3 gap-8">
             {courses.map((course, index) => (
               <motion.div
                 key={course.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="group p-12 bg-white border border-brand-dark/5 hover:bg-brand-dark hover:text-white transition-all duration-500"
+                className="bg-white p-8 rounded-[32px] shadow-xl hover:shadow-2xl transition-all border border-gray-100 group"
               >
-                <div className="w-16 h-16 border border-current rounded-full flex items-center justify-center mb-10 group-hover:scale-110 transition-transform">
-                  <course.icon size={32} />
+                <div className="w-14 h-14 bg-brand-blue/10 rounded-2xl flex items-center justify-center text-brand-blue mb-6 group-hover:scale-110 transition-transform">
+                  <course.icon size={28} />
                 </div>
-                <h3 className="text-4xl font-bold uppercase tracking-tighter mb-6">{course.title}</h3>
-                <div className="flex gap-4 mb-8 font-mono text-[10px] uppercase tracking-widest opacity-60">
+                <h3 className="text-2xl font-bold mb-4">{course.title}</h3>
+                <div className="flex gap-4 mb-6 text-sm font-bold text-gray-400">
                   <span>{course.duration}</span>
-                  <span>//</span>
+                  <span>•</span>
                   <span>{course.level}</span>
                 </div>
-                <p className="font-serif italic text-lg leading-relaxed mb-12 opacity-70 group-hover:opacity-100">
+                <p className="text-gray-600 mb-8 leading-relaxed">
                   {course.description}
                 </p>
-                <button className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.2em] border-b border-current pb-2">
-                  View_Details <ArrowRight size={14} />
+                <button className="flex items-center gap-2 font-bold text-brand-blue hover:gap-4 transition-all">
+                  Learn More <ArrowRight size={20} />
                 </button>
               </motion.div>
             ))}
@@ -103,25 +107,21 @@ export const Academy = () => {
         </div>
       </section>
 
-      <section className="py-48 relative z-10">
+      <section className="py-24 bg-white">
         <div className="container mx-auto px-6">
-          <div className="relative p-20 md:p-32 overflow-hidden rounded-[60px] border border-brand-dark/10 bg-white text-center">
-            <div className="absolute inset-0 pointer-events-none">
-              <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-brand-blue/5 to-transparent opacity-30" />
-            </div>
-            
-            <div className="relative z-10 max-w-3xl mx-auto">
-              <h2 className="text-6xl md:text-8xl font-serif italic mb-12 tracking-tighter">Ready to start your journey?</h2>
-              <p className="text-xl text-brand-dark/60 font-serif italic mb-16">
-                "Join our next cohort and learn directly from industry experts. Limited slots available for the 2026 session."
+          <div className="bg-brand-blue rounded-[40px] p-12 md:p-20 text-white flex flex-col lg:flex-row items-center justify-between gap-12">
+            <div className="max-w-xl">
+              <h2 className="text-4xl md:text-5xl font-serif mb-6">Ready to start your journey?</h2>
+              <p className="text-xl text-white/80 mb-0">
+                Join our next cohort and learn directly from industry experts. Limited slots available for the 2026 session.
               </p>
-              <a 
-                href="https://wa.me/2347040996704?text=I%20want%20to%20enroll%20in%20Uchetech%20Academy" 
-                className="inline-block bg-brand-dark text-white px-16 py-8 rounded-full text-2xl font-black hover:bg-brand-blue transition-all shadow-2xl shadow-black/20"
-              >
-                Enroll_Now
-              </a>
             </div>
+            <a 
+              href="https://wa.me/2347040996704?text=I%20want%20to%20enroll%20in%20Uchetech%20Academy" 
+              className="bg-white text-brand-blue px-12 py-6 rounded-full text-xl font-black shadow-2xl hover:bg-brand-dark hover:text-white transition-all whitespace-nowrap"
+            >
+              Enroll Now
+            </a>
           </div>
         </div>
       </section>

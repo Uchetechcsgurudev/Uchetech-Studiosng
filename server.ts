@@ -48,15 +48,24 @@ async function startServer() {
   });
 
   app.get("/api/stats", (req, res) => {
-    const totalVisits = db.prepare("SELECT COUNT(*) as count FROM visits").get() as { count: number };
-    const recentVisits = db.prepare("SELECT * FROM visits ORDER BY timestamp DESC LIMIT 10").all();
-    const leadsCount = db.prepare("SELECT COUNT(*) as count FROM leads").get() as { count: number };
-    
-    res.json({
-      totalVisits: totalVisits.count,
-      recentVisits,
-      leadsCount: leadsCount.count
-    });
+    try {
+      const totalVisits = db.prepare("SELECT COUNT(*) as count FROM visits").get() as { count: number };
+      const recentVisits = db.prepare("SELECT * FROM visits ORDER BY timestamp DESC LIMIT 10").all();
+      const leadsCount = db.prepare("SELECT COUNT(*) as count FROM leads").get() as { count: number };
+      
+      // Mock some additional stats for the dashboard
+      res.json({
+        totalVisits: totalVisits.count,
+        recentVisits,
+        leadsCount: leadsCount.count,
+        activeUsers: Math.floor(Math.random() * 50) + 10,
+        conversionRate: ((leadsCount.count / (totalVisits.count || 1)) * 100).toFixed(1),
+        avgSessionTime: "4m 12s"
+      });
+    } catch (error) {
+      console.error("Error fetching stats:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
   });
 
   app.post("/api/leads", (req, res) => {
