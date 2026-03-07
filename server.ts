@@ -28,6 +28,17 @@ db.exec(`
     status TEXT DEFAULT 'New',
     timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
   );
+
+  CREATE TABLE IF NOT EXISTS testimonials (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    role TEXT,
+    company TEXT,
+    content TEXT,
+    avatarUrl TEXT,
+    rating INTEGER,
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+  );
 `);
 
 async function startServer() {
@@ -78,6 +89,34 @@ async function startServer() {
   app.get("/api/leads", (req, res) => {
     const leads = db.prepare("SELECT * FROM leads ORDER BY timestamp DESC").all();
     res.json(leads);
+  });
+
+  // Testimonials API
+  app.get("/api/testimonials", (req, res) => {
+    const testimonials = db.prepare("SELECT * FROM testimonials ORDER BY timestamp DESC").all();
+    res.json(testimonials);
+  });
+
+  app.post("/api/testimonials", (req, res) => {
+    const { name, role, company, content, avatarUrl, rating } = req.body;
+    const stmt = db.prepare("INSERT INTO testimonials (name, role, company, content, avatarUrl, rating) VALUES (?, ?, ?, ?, ?, ?)");
+    const result = stmt.run(name, role, company, content, avatarUrl, rating);
+    res.json({ id: result.lastInsertRowid, success: true });
+  });
+
+  app.put("/api/testimonials/:id", (req, res) => {
+    const { id } = req.params;
+    const { name, role, company, content, avatarUrl, rating } = req.body;
+    const stmt = db.prepare("UPDATE testimonials SET name = ?, role = ?, company = ?, content = ?, avatarUrl = ?, rating = ? WHERE id = ?");
+    stmt.run(name, role, company, content, avatarUrl, rating, id);
+    res.json({ success: true });
+  });
+
+  app.delete("/api/testimonials/:id", (req, res) => {
+    const { id } = req.params;
+    const stmt = db.prepare("DELETE FROM testimonials WHERE id = ?");
+    stmt.run(id);
+    res.json({ success: true });
   });
 
   app.get("/api/analytics", (req, res) => {

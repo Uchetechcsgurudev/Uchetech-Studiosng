@@ -1,9 +1,28 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Star, Quote } from 'lucide-react';
-import { TESTIMONIALS } from '../constants';
+import { TESTIMONIALS as STATIC_TESTIMONIALS } from '../constants';
 
 export const Testimonials = () => {
+  const [testimonials, setTestimonials] = useState(STATIC_TESTIMONIALS);
+
+  useEffect(() => {
+    const fetchTestimonials = async () => {
+      try {
+        const res = await fetch('/api/testimonials');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.length > 0) {
+            setTestimonials(data);
+          }
+        }
+      } catch (err) {
+        console.warn('Error fetching testimonials, using static data:', err);
+      }
+    };
+    fetchTestimonials();
+  }, []);
+
   return (
     <section id="testimonials" className="py-24 bg-brand-dark text-white overflow-hidden">
       <div className="container mx-auto px-6">
@@ -15,9 +34,9 @@ export const Testimonials = () => {
         </div>
 
         <div className="grid md:grid-cols-2 gap-12">
-          {TESTIMONIALS.map((testimonial, index) => (
+          {testimonials.map((testimonial, index) => (
             <motion.div 
-              key={testimonial.id}
+              key={testimonial.id || index}
               initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}

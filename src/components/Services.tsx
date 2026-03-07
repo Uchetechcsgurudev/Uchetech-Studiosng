@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Check, Pen, Code, ChartLine } from 'lucide-react';
-import { SERVICES, TESTIMONIALS } from '../constants';
+import { SERVICES, TESTIMONIALS as STATIC_TESTIMONIALS } from '../constants';
 
 const IconMap: Record<string, any> = {
   Pen,
@@ -10,6 +10,25 @@ const IconMap: Record<string, any> = {
 };
 
 export const Services = () => {
+  const [testimonials, setTestimonials] = useState(STATIC_TESTIMONIALS);
+
+  useEffect(() => {
+    const fetchTestimonials = async () => {
+      try {
+        const res = await fetch('/api/testimonials');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.length > 0) {
+            setTestimonials(data);
+          }
+        }
+      } catch (err) {
+        console.warn('Error fetching testimonials in Services, using static data:', err);
+      }
+    };
+    fetchTestimonials();
+  }, []);
+
   return (
     <section id="services" className="py-24 bg-gray-50">
       <div className="container mx-auto px-6">
@@ -77,9 +96,9 @@ export const Services = () => {
         <div className="pt-24 border-t border-gray-200">
           <h3 className="text-4xl font-serif italic text-center mb-20">Real Results from Real Clients</h3>
           <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-            {TESTIMONIALS.map(testimonial => (
+            {testimonials.map((testimonial, index) => (
               <motion.div 
-                key={testimonial.id}
+                key={testimonial.id || index}
                 whileHover={{ y: -10 }}
                 className="bg-white p-10 rounded-3xl shadow-xl relative"
               >

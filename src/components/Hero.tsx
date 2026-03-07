@@ -1,57 +1,59 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
 
 export const Hero = () => {
   return (
-    <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-brand-cream text-brand-dark">
-      {/* Warm Background Elements */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-brand-blue/5 blur-[120px] rounded-full" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-brand-gold/5 blur-[120px] rounded-full" />
-      </div>
+    <section id="home" className="pt-40 pb-20 overflow-hidden bg-white">
+      <div className="container mx-auto px-6 text-center">
+        <motion.h1 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[0.9] mb-8 text-balance"
+        >
+          We Build Digital Assets<br />
+          <span className="text-brand-blue">That Scale Business.</span>
+        </motion.h1>
+        
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-12 text-balance"
+        >
+          Engineering growth for SMEs. We help Wedding/Event Planners, Fashion Brands, and Educational Platforms start, grow, and scale with precision.
+        </motion.p>
+        
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="flex flex-col sm:flex-row justify-center gap-4 mb-20"
+        >
+          <a href="#portfolio" className="bg-brand-dark text-white px-10 py-4 rounded-full font-bold hover:bg-brand-blue transition-all shadow-xl hover:shadow-brand-blue/30">
+            View Our Work
+          </a>
+          <a href="#contact" className="border-2 border-brand-dark text-brand-dark px-10 py-4 rounded-full font-bold hover:bg-brand-dark hover:text-white transition-all">
+            Get Started
+          </a>
+        </motion.div>
 
-      <div className="container mx-auto px-6 relative z-20">
-        <div className="max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="font-mono text-[10px] uppercase tracking-[0.4em] text-brand-blue mb-8 block">
-              Uchetech_Studiosng // Digital_Engineering_Firm
-            </span>
-            <h1 className="text-[14vw] md:text-[10vw] font-black uppercase leading-[0.82] tracking-[-0.04em] mb-12 transform -skew-x-6">
-              Build<br />
-              <span className="italic font-serif font-light lowercase text-brand-blue">Legacy.</span>
-            </h1>
-            <p className="text-xl md:text-3xl font-serif italic text-brand-dark/60 leading-tight mb-12 max-w-2xl">
-              "We engineer high-performance digital assets that transform businesses into market leaders."
-            </p>
-            
-            <div className="flex flex-wrap gap-8 items-center">
-              <a 
-                href="#contact" 
-                className="bg-brand-dark text-white px-12 py-6 rounded-full font-mono text-xs uppercase tracking-[0.2em] font-bold hover:bg-brand-blue transition-all shadow-2xl shadow-black/10"
-              >
-                Initiate_Discovery
-              </a>
-              <a 
-                href="#portfolio" 
-                className="group flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-dark/60 hover:text-brand-dark transition-all"
-              >
-                View_Selected_Works <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Rail Text */}
-      <div className="absolute right-12 bottom-12 hidden lg:block">
-        <div className="font-mono text-[10px] uppercase tracking-[0.5em] text-brand-dark/10 vertical-rl transform rotate-180">
-          Precision // Performance // Prestige
-        </div>
+        <motion.div 
+          initial={{ opacity: 0, y: 100 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.6 }}
+          className="relative max-w-5xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-gray-100"
+        >
+          <img 
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200" 
+            alt="Uchetech Studiosng Work" 
+            className="w-full h-auto"
+            referrerPolicy="no-referrer"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+          />
+        </motion.div>
       </div>
     </section>
   );
