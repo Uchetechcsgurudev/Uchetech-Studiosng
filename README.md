@@ -1,20 +1,58 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Uchetech Studiosng - Digital Assets Platform
 
-# Run and deploy your AI Studio app
+This is a full-stack web application built with React (Vite), Express, and SQLite. It features a high-performance frontend for clients and a secure admin dashboard for managing leads and testimonials.
 
-This contains everything you need to run your app locally.
+## 🚀 Quick Start
 
-View your app in AI Studio: https://ai.studio/apps/8681cc29-f4f8-469c-820e-b47433d3e475
+### 1. Prerequisites
+- **Node.js**: Version 18 or higher
+- **npm**: Version 9 or higher
 
-## Run Locally
+### 2. Installation
+Download the project files and run the following command in the root directory:
+```bash
+npm install
+```
 
-**Prerequisites:**  Node.js
+### 3. Environment Setup
+Create a `.env` file in the root directory and add your Gemini API key (and any other secrets):
+```env
+GEMINI_API_KEY=your_api_key_here
+# Add other variables from .env.example if needed
+```
 
+### 4. Development Mode
+To run the application with hot-reloading for development:
+```bash
+npm run dev
+```
+The app will be available at `http://localhost:3000`.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### 5. Production Build & Start
+To build the optimized frontend and start the production server:
+```bash
+npm run build
+npm start
+```
+
+## 📂 Project Structure
+- `/src`: Frontend React application (Components, Pages, Hooks).
+- `server.ts`: Express backend and API routes.
+- `uchetech.db`: SQLite database file (contains leads and testimonials).
+- `vite.config.ts`: Frontend build configuration.
+
+## 🛠 Admin Dashboard
+Access the admin panel at `/admin` to manage:
+- **Leads**: View and track incoming business inquiries.
+- **Testimonials**: Add, edit, or delete client feedback.
+- **Analytics**: Monitor site traffic and conversion rates.
+
+## 🐳 Docker Deployment
+If you prefer using Docker, a `Dockerfile` is included.
+```bash
+docker build -t uchetech-app .
+docker run -p 3000:3000 uchetech-app
+```
+
+---
+*Engineered by Uchetech Studiosng*

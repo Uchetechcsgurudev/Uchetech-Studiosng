@@ -1,7 +1,24 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+
+const words = [
+  "Digital Assets",
+  "SaaS Projects",
+  "Brand Identity",
+  "Websites",
+  "Business Strategy"
+];
 
 export const Hero = () => {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % words.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section id="home" className="pt-40 pb-20 overflow-hidden bg-white">
       <div className="container mx-auto px-6 text-center">
@@ -11,8 +28,23 @@ export const Hero = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[0.9] mb-8 text-balance"
         >
-          We Build Digital Assets<br />
-          <span className="text-brand-blue">That Scale Business.</span>
+          We Build <br className="md:hidden" />
+          <div className="inline-block relative h-[1.1em] align-top overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={words[index]}
+                initial={{ y: 40, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -40, opacity: 0 }}
+                transition={{ duration: 0.5, ease: "easeInOut" }}
+                className="inline-block text-brand-blue"
+              >
+                {words[index]}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+          <br />
+          <span className="text-brand-dark">That Scale Business.</span>
         </motion.h1>
         
         <motion.p 

@@ -83,7 +83,7 @@ export const Navbar = () => {
           <Link 
             to="/#contact" 
             onClick={() => handleNavClick('/#contact')}
-            className="bg-brand-dark text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-brand-blue hover:scale-105 transition-all shadow-lg hover:shadow-brand-blue/20"
+            className="bg-brand-dark text-white px-8 py-3 rounded-full text-sm font-bold hover:bg-brand-blue hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-brand-blue/40 active:scale-95"
           >
             Book Discovery Call
           </Link>
@@ -121,7 +121,7 @@ export const Navbar = () => {
               <Link 
                 to="/#contact"
                 onClick={() => handleNavClick('/#contact')}
-                className="bg-brand-blue text-white text-center py-4 rounded-xl font-bold mt-4"
+                className="bg-brand-blue text-white text-center py-4 rounded-xl font-bold mt-4 hover:bg-brand-dark hover:scale-[1.02] transition-all active:scale-95 shadow-lg"
               >
                 Book Discovery Call
               </Link>
