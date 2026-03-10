@@ -2,6 +2,70 @@ import { Project, Service, Testimonial, GalleryItem } from './types';
 
 export const PROJECTS: Project[] = [
   {
+    id: 'lentimorgan-1',
+    title: 'Brand Identity Design for Lentimorgan Travels',
+    tags: ['Branding', 'Travel', 'Identity'],
+    description: 'Complete brand identity design for Lentimorgan Travels, showcasing the core visual elements and brand story.',
+    imageUrl: 'https://i.ibb.co/3ywSpfR7/LENTIMORGAN-page-0001.jpg',
+    category: 'brand-identity'
+  },
+  {
+    id: 'lentimorgan-2',
+    title: 'Brand Identity Design for Lentimorgan Travels',
+    tags: ['Branding', 'Travel', 'Identity'],
+    description: 'Brand identity elements and visual language for Lentimorgan Travels.',
+    imageUrl: 'https://i.ibb.co/RkyJqChm/LENTIMORGAN-page-0002.jpg',
+    category: 'brand-identity'
+  },
+  {
+    id: 'lentimorgan-3',
+    title: 'Brand Identity Design for Lentimorgan Travels',
+    tags: ['Branding', 'Travel', 'Identity'],
+    description: 'Logo applications and brand collateral for Lentimorgan Travels.',
+    imageUrl: 'https://i.ibb.co/wFWF19sZ/LENTIMORGAN-page-0003.jpg',
+    category: 'brand-identity'
+  },
+  {
+    id: 'lentimorgan-7',
+    title: 'Brand Identity Design for Lentimorgan Travels',
+    tags: ['Branding', 'Travel', 'Identity'],
+    description: 'Brand guidelines and stationery design for Lentimorgan Travels.',
+    imageUrl: 'https://i.ibb.co/pvggMBHm/LENTIMORGAN-page-0007.jpg',
+    category: 'brand-identity'
+  },
+  {
+    id: 'lentimorgan-8',
+    title: 'Brand Identity Design for Lentimorgan Travels',
+    tags: ['Branding', 'Travel', 'Identity'],
+    description: 'Marketing materials and brand touchpoints for Lentimorgan Travels.',
+    imageUrl: 'https://i.ibb.co/ns71cpjs/LENTIMORGAN-page-0008.jpg',
+    category: 'brand-identity'
+  },
+  {
+    id: 'lentimorgan-9',
+    title: 'Brand Identity Design for Lentimorgan Travels',
+    tags: ['Branding', 'Travel', 'Identity'],
+    description: 'Digital brand presence and social media assets for Lentimorgan Travels.',
+    imageUrl: 'https://i.ibb.co/VYZQ08w0/LENTIMORGAN-page-0009.jpg',
+    category: 'brand-identity'
+  },
+  {
+    id: 'lentimorgan-11',
+    title: 'Brand Identity Design for Lentimorgan Travels',
+    tags: ['Branding', 'Travel', 'Identity'],
+    description: 'Brand identity system and visual consistency for Lentimorgan Travels.',
+    imageUrl: 'https://i.ibb.co/WpFk2v4n/LENTIMORGAN-page-0011.jpg',
+    category: 'brand-identity'
+  },
+  {
+    id: 'lentimorgan-12',
+    title: 'Brand Identity Design for Lentimorgan Travels',
+    tags: ['Branding', 'Travel', 'Identity'],
+    description: 'Final brand identity presentation and implementation for Lentimorgan Travels.',
+    imageUrl: 'https://i.ibb.co/1YmwqS0g/LENTIMORGAN-page-0012.jpg',
+    category: 'brand-identity'
+  },
+  {
     id: 'genius-child',
     title: 'Genius Child Academy',
     tags: ['EdTech', 'Branding', 'Web Dev'],

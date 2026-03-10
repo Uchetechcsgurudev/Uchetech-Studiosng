@@ -18,6 +18,59 @@ import {
 } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
+interface ProjectCardProps {
+  project: any;
+}
+
+const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.9 }}
+      whileHover={{ y: -10 }}
+      className="group relative bg-[#1a1a1a] rounded-3xl overflow-hidden border border-white/5"
+    >
+      <div className="aspect-[4/3] overflow-hidden relative">
+        {!isLoaded && (
+          <div className="absolute inset-0 animate-shimmer z-10" />
+        )}
+        <img 
+          src={project.imageUrl} 
+          alt={project.title}
+          onLoad={() => setIsLoaded(true)}
+          className={`w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 ${
+            isLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
+          referrerPolicy="no-referrer"
+        />
+      </div>
+      <div className="p-8">
+        <div className="flex flex-wrap gap-2 mb-4">
+          {project.tags.map((tag: string) => (
+            <span key={tag} className="text-[10px] uppercase tracking-widest font-black text-brand-red bg-brand-red/10 px-3 py-1 rounded-full">
+              {tag}
+            </span>
+          ))}
+        </div>
+        <h3 className="text-2xl font-bold mb-2">{project.title}</h3>
+        <p className="text-gray-500 text-sm line-clamp-2">
+          {project.description}
+        </p>
+      </div>
+      <div className="absolute inset-0 bg-brand-red/90 opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center gap-4">
+        <button className="bg-white text-brand-red px-6 py-3 rounded-full font-bold shadow-xl transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 flex items-center gap-2 hover:scale-105 active:scale-95">
+          <span>View Case Study</span>
+          <ExternalLink size={18} />
+        </button>
+      </div>
+    </motion.div>
+  );
+};
+
 export const PortfolioPage = () => {
   const [activeCategory, setActiveCategory] = useState(PORTFOLIO_CATEGORIES[0].id);
 
@@ -229,42 +282,7 @@ export const PortfolioPage = () => {
           >
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project) => (
-                <motion.div
-                  key={project.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  whileHover={{ y: -10 }}
-                  className="group relative bg-[#1a1a1a] rounded-3xl overflow-hidden border border-white/5"
-                >
-                  <div className="aspect-[4/3] overflow-hidden">
-                    <img 
-                      src={project.imageUrl} 
-                      alt={project.title}
-                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                  <div className="p-8">
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tags.map(tag => (
-                        <span key={tag} className="text-[10px] uppercase tracking-widest font-black text-brand-red bg-brand-red/10 px-3 py-1 rounded-full">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <h3 className="text-2xl font-bold mb-2">{project.title}</h3>
-                    <p className="text-gray-500 text-sm line-clamp-2">
-                      {project.description}
-                    </p>
-                  </div>
-                  <div className="absolute inset-0 bg-brand-red/80 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <button className="bg-white text-brand-red p-4 rounded-full shadow-xl transform translate-y-4 group-hover:translate-y-0 transition-transform">
-                      <ExternalLink size={24} />
-                    </button>
-                  </div>
-                </motion.div>
+                <ProjectCard key={project.id} project={project} />
               ))}
             </AnimatePresence>
           </motion.div>
