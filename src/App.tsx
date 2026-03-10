@@ -8,6 +8,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { AnimatePresence, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { Home } from './pages/Home';
 import { OurJobs } from './pages/OurJobs';
 import { About } from './pages/About';
@@ -37,6 +38,7 @@ const AppContent = () => {
         </PageTransition>
       </main>
       {!isAdminPage && <Footer />}
+      {!isAdminPage && <WhatsAppWidget />}
     </div>
   );
 };

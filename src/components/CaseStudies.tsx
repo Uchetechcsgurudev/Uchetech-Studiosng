@@ -38,12 +38,6 @@ export const CaseStudies = () => {
                 <p className="text-brand-dark/60 mb-8 line-clamp-3">
                   {project.description}
                 </p>
-                <a 
-                  href={`#case-${project.id}`}
-                  className="inline-flex items-center gap-2 font-bold text-brand-dark hover:text-brand-blue transition-colors"
-                >
-                  View Full Case Study →
-                </a>
               </div>
             </motion.div>
           ))}

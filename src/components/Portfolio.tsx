@@ -34,7 +34,7 @@ export const Portfolio = () => {
                   <img 
                     src={project.imageUrl} 
                     alt={project.title}
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
+                    className="w-full h-full object-cover grayscale-[40%] group-hover:grayscale-0 transition-all duration-700 ease-out group-hover:scale-105"
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"
@@ -58,12 +58,6 @@ export const Portfolio = () => {
                 <p className="text-brand-dark/50 text-xl mb-12 leading-relaxed max-w-md font-serif italic">
                   "{project.description}"
                 </p>
-                <Link 
-                  to="/portfolio"
-                  className="inline-flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.2em] border-b border-black/20 pb-2 hover:border-brand-blue transition-all"
-                >
-                  Explore_Case_Study <ArrowRight size={14} />
-                </Link>
               </div>
             </motion.div>
           ))}

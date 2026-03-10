@@ -4,6 +4,7 @@ export interface Project {
   tags: string[];
   description: string;
   imageUrl: string;
+  category: string;
   caseStudyUrl?: string;
 }
 
