@@ -7,7 +7,10 @@ import {
   TOOLS, 
   CONTACT_INFO,
   BIO,
-  USER_INFO
+  USER_INFO,
+  LENTIMORGAN_GALLERY,
+  MELISSTOREZ_GALLERY,
+  EARTHIC_ENERGY_GALLERY
 } from '../constants';
 import { 
   Mail, 
@@ -245,6 +248,75 @@ export const PortfolioPage = () => {
                 </div>
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Lentimorgan Gallery Section */}
+      <section className="py-24 border-t border-white/10">
+        <div className="container mx-auto px-6">
+          <div className="mb-16">
+            <h2 className="text-4xl md:text-6xl font-black uppercase mb-4">Brand Identity Design for Lentimorgan Travels</h2>
+            <div className="w-24 h-1 bg-brand-red rounded-full" />
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {LENTIMORGAN_GALLERY.map((item) => (
+              <div key={item.id} className="rounded-3xl overflow-hidden border border-white/10 bg-white/5">
+                <img 
+                  src={item.imageUrl} 
+                  alt={item.alt}
+                  className="w-full h-auto object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Melisstorez Gallery Section */}
+      <section className="py-24 border-t border-white/10">
+        <div className="container mx-auto px-6">
+          <div className="mb-16">
+            <h2 className="text-4xl md:text-6xl font-black uppercase mb-4">Brand Identity Design for melisstorez</h2>
+            <div className="w-24 h-1 bg-brand-red rounded-full" />
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {MELISSTOREZ_GALLERY.map((item) => (
+              <div key={item.id} className="rounded-3xl overflow-hidden border border-white/10 bg-white/5">
+                <img 
+                  src={item.imageUrl} 
+                  alt={item.alt}
+                  className="w-full h-auto object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Earthic Energy Gallery Section */}
+      <section className="py-24 border-t border-white/10">
+        <div className="container mx-auto px-6">
+          <div className="mb-16">
+            <h2 className="text-4xl md:text-6xl font-black uppercase mb-4">Social Media Content Design for Earthic Energy Ltd</h2>
+            <div className="w-24 h-1 bg-brand-red rounded-full" />
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {EARTHIC_ENERGY_GALLERY.map((item) => (
+              <div key={item.id} className="rounded-3xl overflow-hidden border border-white/10 bg-white/5">
+                <img 
+                  src={item.imageUrl} 
+                  alt={item.alt}
+                  className="w-full h-auto object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>

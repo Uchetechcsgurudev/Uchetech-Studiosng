@@ -2,70 +2,6 @@ import { Project, Service, Testimonial, GalleryItem } from './types';
 
 export const PROJECTS: Project[] = [
   {
-    id: 'lentimorgan-1',
-    title: 'Brand Identity Design for Lentimorgan Travels',
-    tags: ['Branding', 'Travel', 'Identity'],
-    description: 'Complete brand identity design for Lentimorgan Travels, showcasing the core visual elements and brand story.',
-    imageUrl: 'https://i.ibb.co/3ywSpfR7/LENTIMORGAN-page-0001.jpg',
-    category: 'brand-identity'
-  },
-  {
-    id: 'lentimorgan-2',
-    title: 'Brand Identity Design for Lentimorgan Travels',
-    tags: ['Branding', 'Travel', 'Identity'],
-    description: 'Brand identity elements and visual language for Lentimorgan Travels.',
-    imageUrl: 'https://i.ibb.co/RkyJqChm/LENTIMORGAN-page-0002.jpg',
-    category: 'brand-identity'
-  },
-  {
-    id: 'lentimorgan-3',
-    title: 'Brand Identity Design for Lentimorgan Travels',
-    tags: ['Branding', 'Travel', 'Identity'],
-    description: 'Logo applications and brand collateral for Lentimorgan Travels.',
-    imageUrl: 'https://i.ibb.co/wFWF19sZ/LENTIMORGAN-page-0003.jpg',
-    category: 'brand-identity'
-  },
-  {
-    id: 'lentimorgan-7',
-    title: 'Brand Identity Design for Lentimorgan Travels',
-    tags: ['Branding', 'Travel', 'Identity'],
-    description: 'Brand guidelines and stationery design for Lentimorgan Travels.',
-    imageUrl: 'https://i.ibb.co/pvggMBHm/LENTIMORGAN-page-0007.jpg',
-    category: 'brand-identity'
-  },
-  {
-    id: 'lentimorgan-8',
-    title: 'Brand Identity Design for Lentimorgan Travels',
-    tags: ['Branding', 'Travel', 'Identity'],
-    description: 'Marketing materials and brand touchpoints for Lentimorgan Travels.',
-    imageUrl: 'https://i.ibb.co/ns71cpjs/LENTIMORGAN-page-0008.jpg',
-    category: 'brand-identity'
-  },
-  {
-    id: 'lentimorgan-9',
-    title: 'Brand Identity Design for Lentimorgan Travels',
-    tags: ['Branding', 'Travel', 'Identity'],
-    description: 'Digital brand presence and social media assets for Lentimorgan Travels.',
-    imageUrl: 'https://i.ibb.co/VYZQ08w0/LENTIMORGAN-page-0009.jpg',
-    category: 'brand-identity'
-  },
-  {
-    id: 'lentimorgan-11',
-    title: 'Brand Identity Design for Lentimorgan Travels',
-    tags: ['Branding', 'Travel', 'Identity'],
-    description: 'Brand identity system and visual consistency for Lentimorgan Travels.',
-    imageUrl: 'https://i.ibb.co/WpFk2v4n/LENTIMORGAN-page-0011.jpg',
-    category: 'brand-identity'
-  },
-  {
-    id: 'lentimorgan-12',
-    title: 'Brand Identity Design for Lentimorgan Travels',
-    tags: ['Branding', 'Travel', 'Identity'],
-    description: 'Final brand identity presentation and implementation for Lentimorgan Travels.',
-    imageUrl: 'https://i.ibb.co/1YmwqS0g/LENTIMORGAN-page-0012.jpg',
-    category: 'brand-identity'
-  },
-  {
     id: 'genius-child',
     title: 'Genius Child Academy',
     tags: ['EdTech', 'Branding', 'Web Dev'],
@@ -261,6 +197,34 @@ export const WEBAPP_GALLERY: GalleryItem[] = [
   { id: 'w4', imageUrl: 'https://i.ibb.co/JWgcjR1v/gtestgs.png', alt: 'Web Design 4' },
   { id: 'w5', imageUrl: 'https://i.ibb.co/ynKc5zhJ/eddw4fffffff.png', alt: 'Web Design 5' },
   { id: 'w6', imageUrl: 'https://i.ibb.co/219b7LYm/s4rfewer.png', alt: 'Web Design 6' },
+];
+
+export const LENTIMORGAN_GALLERY: GalleryItem[] = [
+  { id: 'l1', imageUrl: 'https://i.ibb.co/3ywSpfR7/LENTIMORGAN-page-0001.jpg', alt: 'Lentimorgan Page 1' },
+  { id: 'l2', imageUrl: 'https://i.ibb.co/RkyJqChm/LENTIMORGAN-page-0002.jpg', alt: 'Lentimorgan Page 2' },
+  { id: 'l3', imageUrl: 'https://i.ibb.co/wFWF19sZ/LENTIMORGAN-page-0003.jpg', alt: 'Lentimorgan Page 3' },
+  { id: 'l4', imageUrl: 'https://i.ibb.co/pvggMBHm/LENTIMORGAN-page-0007.jpg', alt: 'Lentimorgan Page 4' },
+  { id: 'l5', imageUrl: 'https://i.ibb.co/ns71cpjs/LENTIMORGAN-page-0008.jpg', alt: 'Lentimorgan Page 5' },
+  { id: 'l6', imageUrl: 'https://i.ibb.co/VYZQ08w0/LENTIMORGAN-page-0009.jpg', alt: 'Lentimorgan Page 6' },
+  { id: 'l7', imageUrl: 'https://i.ibb.co/WpFk2v4n/LENTIMORGAN-page-0011.jpg', alt: 'Lentimorgan Page 7' },
+  { id: 'l8', imageUrl: 'https://i.ibb.co/1YmwqS0g/LENTIMORGAN-page-0012.jpg', alt: 'Lentimorgan Page 8' },
+];
+
+export const MELISSTOREZ_GALLERY: GalleryItem[] = [
+  { id: 'm1', imageUrl: 'https://i.ibb.co/21WjSk00/melisstorez-page-0001.jpg', alt: 'Melisstorez Page 1' },
+  { id: 'm2', imageUrl: 'https://i.ibb.co/LhN5RktR/melisstorez-page-0002.jpg', alt: 'Melisstorez Page 2' },
+  { id: 'm3', imageUrl: 'https://i.ibb.co/yFq2d5t8/melisstorez-page-0003.jpg', alt: 'Melisstorez Page 3' },
+  { id: 'm4', imageUrl: 'https://i.ibb.co/SwsKrcrP/melisstorez-page-0004.jpg', alt: 'Melisstorez Page 4' },
+  { id: 'm5', imageUrl: 'https://i.ibb.co/0VWR6hgx/melisstorez-page-0005.jpg', alt: 'Melisstorez Page 5' },
+  { id: 'm6', imageUrl: 'https://i.ibb.co/ksGsNscz/melisstorez-page-0006.jpg', alt: 'Melisstorez Page 6' },
+];
+
+export const EARTHIC_ENERGY_GALLERY: GalleryItem[] = [
+  { id: 'e1', imageUrl: 'https://i.ibb.co/23m9rsLw/EARTHIC-ENERGY-page-0001.jpg', alt: 'Earthic Energy Page 1' },
+  { id: 'e2', imageUrl: 'https://i.ibb.co/zTmMkQ5C/EARTHIC-ENERGY-page-0002.jpg', alt: 'Earthic Energy Page 2' },
+  { id: 'e3', imageUrl: 'https://i.ibb.co/yFpG4Rc3/EARTHIC-ENERGY-page-0003.jpg', alt: 'Earthic Energy Page 3' },
+  { id: 'e4', imageUrl: 'https://i.ibb.co/zVvfNyC4/EARTHIC-ENERGY-page-0005.jpg', alt: 'Earthic Energy Page 4' },
+  { id: 'e5', imageUrl: 'https://i.ibb.co/vvTjSnyK/EARTHIC-ENERGY-page-0009.jpg', alt: 'Earthic Energy Page 5' },
 ];
 
 export const PORTFOLIO_CATEGORIES = [
