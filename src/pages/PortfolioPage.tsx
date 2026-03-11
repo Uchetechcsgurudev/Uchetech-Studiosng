@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { 
   PROJECTS, 
   PORTFOLIO_CATEGORIES, 
@@ -374,12 +375,12 @@ export const PortfolioPage = () => {
             Let's create something<br />
             <span className="text-brand-red">Legendary</span> together.
           </h2>
-          <a 
-            href={`mailto:${CONTACT_INFO.email}`}
+          <Link 
+            to="/contact"
             className="inline-flex items-center gap-4 bg-brand-red text-white px-12 py-6 rounded-full text-xl font-black hover:scale-105 transition-transform shadow-2xl shadow-brand-red/20"
           >
             Start A Project <ChevronRight size={24} />
-          </a>
+          </Link>
         </div>
       </section>
     </div>

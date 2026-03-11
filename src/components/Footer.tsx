@@ -35,6 +35,7 @@ export const Footer = () => {
             <ul className="space-y-4">
               <li><Link to="/" className="text-gray-400 hover:text-white transition-colors">Home</Link></li>
               <li><Link to="/jobs" className="text-gray-400 hover:text-white transition-colors">Our Jobs</Link></li>
+              <li><Link to="/contact" className="text-gray-400 hover:text-white transition-colors">Contact Us</Link></li>
               <li><a href="https://uchetech-lead-flow.base44.app" className="text-gray-400 hover:text-white transition-colors">Client Portal</a></li>
               <li><a href="/#offer" className="text-gray-400 hover:text-white transition-colors">2026 Mega Offer</a></li>
               <li><Link to="/admin" className="text-gray-400 hover:text-white transition-colors">Admin Dashboard</Link></li>

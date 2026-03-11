@@ -24,20 +24,11 @@ export const Navbar = () => {
     { name: 'Jobs', href: '/jobs' },
     { name: 'Services', href: '/#services' },
     { name: '2026 Offer', href: '/#offer' },
-    { name: 'Contact', href: '/#contact' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   const handleNavClick = (href: string) => {
     setIsMobileMenuOpen(false);
-    if (href.startsWith('/#')) {
-      const id = href.substring(2);
-      if (location.pathname === '/') {
-        const element = document.getElementById(id);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    }
   };
 
   return (
@@ -81,8 +72,8 @@ export const Navbar = () => {
             </Link>
           ))}
           <Link 
-            to="/#contact" 
-            onClick={() => handleNavClick('/#contact')}
+            to="/contact" 
+            onClick={() => setIsMobileMenuOpen(false)}
             className="bg-brand-dark text-white px-8 py-3 rounded-full text-sm font-bold hover:bg-brand-blue hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-brand-blue/40 active:scale-95"
           >
             Book Discovery Call
@@ -119,8 +110,8 @@ export const Navbar = () => {
                 </Link>
               ))}
               <Link 
-                to="/#contact"
-                onClick={() => handleNavClick('/#contact')}
+                to="/contact"
+                onClick={() => setIsMobileMenuOpen(false)}
                 className="bg-brand-blue text-white text-center py-4 rounded-xl font-bold mt-4 hover:bg-brand-dark hover:scale-[1.02] transition-all active:scale-95 shadow-lg"
               >
                 Book Discovery Call

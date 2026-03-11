@@ -14,6 +14,7 @@ import { OurJobs } from './pages/OurJobs';
 import { About } from './pages/About';
 import { Academy } from './pages/Academy';
 import { PortfolioPage } from './pages/PortfolioPage';
+import { ContactPage } from './pages/ContactPage';
 import { AdminDashboard } from './pages/Admin/Dashboard';
 import { useAnalytics } from './hooks/useAnalytics';
 
@@ -22,6 +23,20 @@ const AppContent = () => {
   const location = useLocation();
   const isAdminPage = location.pathname.startsWith('/admin');
   
+  React.useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.substring(1);
+      const element = document.getElementById(id);
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location]);
+
   return (
     <div className="min-h-screen bg-white">
       {!isAdminPage && <Navbar />}
@@ -33,6 +48,7 @@ const AppContent = () => {
             <Route path="/about" element={<About />} />
             <Route path="/academy" element={<Academy />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/admin" element={<AdminDashboard />} />
           </Routes>
         </PageTransition>
