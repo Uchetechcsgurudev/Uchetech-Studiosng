@@ -11,7 +11,8 @@ import {
   USER_INFO,
   LENTIMORGAN_GALLERY,
   MELISSTOREZ_GALLERY,
-  EARTHIC_ENERGY_GALLERY
+  EARTHIC_ENERGY_GALLERY,
+  WEB_DEVELOPMENT_CLIENTS
 } from '../constants';
 import { 
   Mail, 
@@ -317,6 +318,53 @@ export const PortfolioPage = () => {
                   referrerPolicy="no-referrer"
                 />
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Web Development Section */}
+      <section className="py-24 border-t border-white/10">
+        <div className="container mx-auto px-6">
+          <div className="mb-16">
+            <h2 className="text-4xl md:text-6xl font-black uppercase mb-4">Web Development Projects</h2>
+            <div className="w-24 h-1 bg-brand-red rounded-full" />
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {WEB_DEVELOPMENT_CLIENTS.map((client) => (
+              <motion.div 
+                key={client.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="bg-white/5 rounded-[40px] p-10 border border-white/10 hover:border-brand-red/30 transition-all group"
+              >
+                <div className="flex flex-col md:flex-row items-center gap-8">
+                  <div className="w-32 h-32 bg-white rounded-3xl p-4 flex items-center justify-center overflow-hidden shrink-0 group-hover:scale-105 transition-transform duration-500">
+                    <img 
+                      src={client.logoUrl} 
+                      alt={client.title}
+                      className="w-full h-full object-contain"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                  <div className="flex-1 text-center md:text-left">
+                    <h3 className="text-2xl font-bold mb-3">{client.title}</h3>
+                    <p className="text-gray-400 mb-6 leading-relaxed">
+                      {client.description}
+                    </p>
+                    <a 
+                      href={client.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-brand-red font-black uppercase tracking-widest text-sm hover:gap-4 transition-all"
+                    >
+                      Visit Website <ExternalLink size={16} />
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>

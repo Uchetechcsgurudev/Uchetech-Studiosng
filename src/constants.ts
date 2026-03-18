@@ -112,6 +112,22 @@ export const PROJECTS: Project[] = [
     description: 'Comprehensive annual report design for a multinational corporation.',
     imageUrl: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800',
     category: 'company-profile'
+  },
+  {
+    id: 'genius-child-web-project',
+    title: 'The Genius Child Academy Website',
+    tags: ['Web Development', 'Education', 'Next.js'],
+    description: 'A comprehensive digital ecosystem for early childhood development.',
+    imageUrl: 'https://i.ibb.co/YFKZPjJH/IMG-20250716-WA0023-removebg-preview.png',
+    category: 'web-development'
+  },
+  {
+    id: 'fezgee-fashion-web-project',
+    title: 'Fezgee Fashion Academy Website',
+    tags: ['Web Development', 'Fashion', 'React'],
+    description: 'A modern platform for fashion education and showcase.',
+    imageUrl: 'https://i.ibb.co/rGCGk8tp/480281551-1245641393739590-8295610538218086732-n.jpg',
+    category: 'web-development'
   }
 ];
 
@@ -234,6 +250,7 @@ export const PORTFOLIO_CATEGORIES = [
   { id: 'powerpoint-design', title: 'Power Point Design' },
   { id: 'company-profile', title: 'Company Profile Design' },
   { id: 'proposal-work', title: 'Proposal Work' },
+  { id: 'web-development', title: 'Web Development' },
 ];
 
 export const SKILLS = [
@@ -271,3 +288,20 @@ export const CONTACT_INFO = {
   phone: '07040996704',
   instagram: '@uchetech_studiosng'
 };
+
+export const WEB_DEVELOPMENT_CLIENTS = [
+  {
+    id: 'genius-child-web',
+    title: 'THE GENIUS CHILD ACADEMY',
+    logoUrl: 'https://i.ibb.co/YFKZPjJH/IMG-20250716-WA0023-removebg-preview.png',
+    website: 'https://thegeniuschild.com',
+    description: 'A comprehensive digital ecosystem for early childhood development.'
+  },
+  {
+    id: 'fezgee-fashion-web',
+    title: 'FEZGEE FASHION ACADEMY',
+    logoUrl: 'https://i.ibb.co/rGCGk8tp/480281551-1245641393739590-8295610538218086732-n.jpg',
+    website: 'https://fezgeefashions-academy.vercel.app/',
+    description: 'A modern platform for fashion education and showcase.'
+  }
+];
