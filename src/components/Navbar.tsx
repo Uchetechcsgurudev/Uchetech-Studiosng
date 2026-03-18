@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Activity } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
+import { useStudioStats } from '../hooks/useStudioStats';
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { activeUsers } = useStudioStats();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,6 +62,12 @@ export const Navbar = () => {
 
         {/* Desktop Links */}
         <div className="hidden lg:flex items-center gap-10">
+          <div className="flex items-center gap-2 px-4 py-1.5 bg-gray-50 rounded-full border border-gray-100">
+            <Activity size={14} className="text-emerald-500 animate-pulse" />
+            <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">
+              Studio Live: <span className="text-emerald-600">{activeUsers} Active</span>
+            </span>
+          </div>
           {navLinks.map((link) => (
             <Link 
               key={link.name} 

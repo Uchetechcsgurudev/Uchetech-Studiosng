@@ -9,6 +9,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
+import { AIConsultant } from './components/AIConsultant';
 import { Home } from './pages/Home';
 import { OurJobs } from './pages/OurJobs';
 import { About } from './pages/About';
@@ -55,6 +56,7 @@ const AppContent = () => {
       </main>
       {!isAdminPage && <Footer />}
       {!isAdminPage && <WhatsAppWidget />}
+      {!isAdminPage && <AIConsultant />}
     </div>
   );
 };

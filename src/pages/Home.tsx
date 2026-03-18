@@ -8,6 +8,7 @@ import { CaseStudies } from '../components/CaseStudies';
 import { Testimonials } from '../components/Testimonials';
 import { Founder } from '../components/Founder';
 import { Contact } from '../components/Contact';
+import { ProjectConfigurator } from '../components/ProjectConfigurator';
 import { SEO } from '../components/SEO';
 
 export const Home = () => {
@@ -25,6 +26,7 @@ export const Home = () => {
       <CaseStudies />
       <Testimonials />
       <Founder />
+      <ProjectConfigurator />
       <Contact />
     </>
   );

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Magnetic } from './Magnetic';
 
 const words = [
   "Digital Assets",
@@ -60,14 +61,18 @@ export const Hero = () => {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="flex flex-col sm:flex-row justify-center gap-4 mb-20"
+          className="flex flex-col sm:flex-row justify-center gap-6 mb-20 items-center"
         >
-          <a href="#portfolio" className="bg-brand-dark text-white px-10 py-4 rounded-full font-bold hover:bg-brand-blue transition-all shadow-xl hover:shadow-brand-blue/30">
-            View Our Work
-          </a>
-          <a href="#contact" className="border-2 border-brand-dark text-brand-dark px-10 py-4 rounded-full font-bold hover:bg-brand-dark hover:text-white transition-all">
-            Get Started
-          </a>
+          <Magnetic>
+            <a href="#portfolio" className="bg-brand-dark text-white px-10 py-4 rounded-full font-bold hover:bg-brand-blue transition-all shadow-xl hover:shadow-brand-blue/30 block">
+              View Our Work
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a href="#contact" className="border-2 border-brand-dark text-brand-dark px-10 py-4 rounded-full font-bold hover:bg-brand-dark hover:text-white transition-all block">
+              Get Started
+            </a>
+          </Magnetic>
         </motion.div>
 
         <motion.div 
