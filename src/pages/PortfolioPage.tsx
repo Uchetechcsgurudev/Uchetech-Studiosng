@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { 
   PROJECTS, 
   PORTFOLIO_CATEGORIES, 
@@ -19,7 +19,8 @@ import {
   Phone, 
   Instagram, 
   ExternalLink, 
-  ChevronRight
+  ChevronRight,
+  ArrowLeft
 } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
@@ -78,6 +79,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 
 export const PortfolioPage = () => {
   const [activeCategory, setActiveCategory] = useState(PORTFOLIO_CATEGORIES[0].id);
+  const navigate = useNavigate();
 
   const filteredProjects = PROJECTS.filter(p => p.category === activeCategory);
 
@@ -87,6 +89,19 @@ export const PortfolioPage = () => {
         title={`Portfolio | ${USER_INFO.name}`}
         description={`Professional ${USER_INFO.title} portfolio showcasing brand identity, logo design, and more.`}
       />
+
+      {/* Back Button */}
+      <div className="container mx-auto px-6 pt-8">
+        <button 
+          onClick={() => navigate(-1)}
+          className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group"
+        >
+          <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white/10 transition-all">
+            <ArrowLeft size={20} />
+          </div>
+          <span className="font-bold uppercase tracking-widest text-sm">Back</span>
+        </button>
+      </div>
 
       {/* Header Section */}
       <section className="py-20 border-b border-white/10">
