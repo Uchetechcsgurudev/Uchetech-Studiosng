@@ -128,6 +128,14 @@ export const PROJECTS: Project[] = [
     description: 'A modern platform for fashion education and showcase.',
     imageUrl: 'https://i.ibb.co/rGCGk8tp/480281551-1245641393739590-8295610538218086732-n.jpg',
     category: 'web-development'
+  },
+  {
+    id: 'fosea-web-project',
+    title: 'FOSEA Website',
+    tags: ['Web Development', 'Sustainability', 'Environment'],
+    description: 'Pioneers of Sustainable Planet - A digital platform for environmental advocacy.',
+    imageUrl: 'https://i.ibb.co/RktmWX7X/logof-1.png',
+    category: 'web-development'
   }
 ];
 
@@ -303,5 +311,12 @@ export const WEB_DEVELOPMENT_CLIENTS = [
     logoUrl: 'https://i.ibb.co/rGCGk8tp/480281551-1245641393739590-8295610538218086732-n.jpg',
     website: 'https://fezgeefashions-academy.vercel.app/',
     description: 'A modern platform for fashion education and showcase.'
+  },
+  {
+    id: 'fosea-web',
+    title: 'FOSEA - Pioneers of Sustainable Planet',
+    logoUrl: 'https://i.ibb.co/RktmWX7X/logof-1.png',
+    website: 'https://fosea.com.ng',
+    description: 'A digital platform dedicated to environmental sustainability and advocacy.'
   }
 ];
