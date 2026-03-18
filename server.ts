@@ -4,11 +4,15 @@ import Database from "better-sqlite3";
 import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
+import { GoogleGenAI } from "@google/genai";
+import "dotenv/config";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const db = new Database("uchetech.db");
+
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 // Initialize DB
 db.exec(`
@@ -57,6 +61,46 @@ async function startServer() {
     stmt.run(path, String(ip));
     
     res.json({ success: true });
+  });
+
+  app.post("/api/consult", async (req, res) => {
+    const { prompt } = req.body;
+    if (!prompt) return res.status(400).json({ error: "Prompt is required" });
+
+    try {
+      const response = await ai.models.generateContent({
+        model: "gemini-3-flash-preview",
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: `You are an expert Digital Strategy Consultant for Uchetech Studiosng. 
+            A potential client is asking for advice. 
+            
+            Context about Uchetech Studiosng:
+            - We build high-performance digital assets (Websites, Apps).
+            - We focus on SMEs in Africa (Wedding Planners, Fashion, Education).
+            - We use modern tech: React, Node.js, AI integration.
+            - We focus on ROI and growth, not just "pretty" designs.
+            
+            Client Request: ${prompt}
+            
+            Provide a professional, technical, and strategic response. 
+            Suggest a tech stack and a growth strategy. 
+            Keep it concise but impressive.` }]
+          }
+        ],
+        config: {
+          temperature: 0.7,
+          topP: 0.95,
+          topK: 40,
+        }
+      });
+
+      res.json({ text: response.text });
+    } catch (error) {
+      console.error("Gemini Error:", error);
+      res.status(500).json({ error: "I'm sorry, I'm having trouble connecting to my strategic brain right now. Please try again or contact us directly!" });
+    }
   });
 
   app.get("/api/stats", (req, res) => {
