@@ -16,6 +16,8 @@ import { About } from './pages/About';
 import { Academy } from './pages/Academy';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { ContactPage } from './pages/ContactPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { OfferPage } from './pages/OfferPage';
 import { AdminDashboard } from './pages/Admin/Dashboard';
 import { useAnalytics } from './hooks/useAnalytics';
 
@@ -49,6 +51,8 @@ const AppContent = () => {
             <Route path="/about" element={<About />} />
             <Route path="/academy" element={<Academy />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/offer" element={<OfferPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/admin" element={<AdminDashboard />} />
           </Routes>

@@ -24,8 +24,8 @@ export const Navbar = () => {
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Academy', href: '/academy' },
     { name: 'Jobs', href: '/jobs' },
-    { name: 'Services', href: '/#services' },
-    { name: '2026 Offer', href: '/#offer' },
+    { name: 'Services', href: '/services' },
+    { name: '2026 Offer', href: '/offer' },
     { name: 'Contact', href: '/contact' },
   ];
 

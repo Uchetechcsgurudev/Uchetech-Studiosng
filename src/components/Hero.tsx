@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { Magnetic } from './Magnetic';
 
 const words = [
@@ -64,14 +65,14 @@ export const Hero = () => {
           className="flex flex-col sm:flex-row justify-center gap-6 mb-20 items-center"
         >
           <Magnetic>
-            <a href="#portfolio" className="bg-brand-dark text-white px-10 py-4 rounded-full font-bold hover:bg-brand-blue transition-all shadow-xl hover:shadow-brand-blue/30 block">
+            <Link to="/portfolio" className="bg-brand-dark text-white px-10 py-4 rounded-full font-bold hover:bg-brand-blue transition-all shadow-xl hover:shadow-brand-blue/30 block">
               View Our Work
-            </a>
+            </Link>
           </Magnetic>
           <Magnetic>
-            <a href="#contact" className="border-2 border-brand-dark text-brand-dark px-10 py-4 rounded-full font-bold hover:bg-brand-dark hover:text-white transition-all block">
+            <Link to="/contact" className="border-2 border-brand-dark text-brand-dark px-10 py-4 rounded-full font-bold hover:bg-brand-dark hover:text-white transition-all block">
               Get Started
-            </a>
+            </Link>
           </Magnetic>
         </motion.div>
 
