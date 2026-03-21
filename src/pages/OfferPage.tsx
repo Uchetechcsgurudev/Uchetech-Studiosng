@@ -8,6 +8,7 @@ export const OfferPage = () => {
       <SEO 
         title="2026 Mega Offer | Uchetech Studiosng"
         description="Claim our limited 2026 Mega Offer. Transform your business with a premium brand revamp, website upgrade, and content mastery plan."
+        keywords="2026 mega offer, business growth deal, branding package, website upgrade Nigeria, business automation offer"
       />
       <div className="pt-20">
         <MegaOffer />
