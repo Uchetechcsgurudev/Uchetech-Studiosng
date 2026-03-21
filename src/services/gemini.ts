@@ -10,6 +10,7 @@ export const getProjectConsultation = async (prompt: string) => {
 
     if (!response.ok) {
       const errorData = await response.json();
+      console.error("Server Error Details:", errorData.details);
       throw new Error(errorData.error || "Failed to get consultation");
     }
 

@@ -3,7 +3,7 @@ import { MessageCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 
 export const WhatsAppWidget = () => {
-  const phoneNumber = "2348100000000"; // Replace with actual business number
+  const phoneNumber = "2347040996704"; // Updated to client's WhatsApp number
   const message = "Hello Uchetech Studiosng, I'd like to inquire about your services.";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 

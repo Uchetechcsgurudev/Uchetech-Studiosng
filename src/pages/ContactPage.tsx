@@ -15,8 +15,8 @@ export const ContactPage = () => {
     {
       icon: <Mail className="text-brand-blue" />,
       title: 'Email Us',
-      value: 'info@uchetechstudiosng.com',
-      link: 'mailto:info@uchetechstudiosng.com'
+      value: 'ikechukwu.jemimah@gmail.com',
+      link: 'mailto:ikechukwu.jemimah@gmail.com'
     },
     {
       icon: <MessageSquare className="text-brand-blue" />,

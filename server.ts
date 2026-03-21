@@ -67,28 +67,35 @@ async function startServer() {
     const { prompt } = req.body;
     if (!prompt) return res.status(400).json({ error: "Prompt is required" });
 
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      console.error("GEMINI_API_KEY is missing from environment variables.");
+      return res.status(500).json({ error: "API configuration error. Please ensure GEMINI_API_KEY is set in the Secrets panel." });
+    }
+
     try {
-      const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: `You are an expert Digital Strategy Consultant for Uchetech Studiosng. 
-            A potential client is asking for advice. 
-            
-            Context about Uchetech Studiosng:
-            - We build high-performance digital assets (Websites, Apps).
-            - We focus on SMEs in Africa (Wedding Planners, Fashion, Education).
-            - We use modern tech: React, Node.js, AI integration.
-            - We focus on ROI and growth, not just "pretty" designs.
-            
-            Client Request: ${prompt}
-            
-            Provide a professional, technical, and strategic response. 
-            Suggest a tech stack and a growth strategy. 
-            Keep it concise but impressive.` }]
-          }
-        ],
+      // Create a fresh instance to ensure we use the latest environment variables
+      const aiClient = new GoogleGenAI({ apiKey });
+      
+      const response = await aiClient.models.generateContent({
+        model: "gemini-2.0-flash", // Using a stable model for better reliability
+        contents: [{
+          role: "user",
+          parts: [{ text: `You are an expert Digital Strategy Consultant for Uchetech Studiosng. 
+          A potential client is asking for advice. 
+          
+          Context about Uchetech Studiosng:
+          - We build high-performance digital assets (Websites, Apps).
+          - We focus on SMEs in Africa (Wedding Planners, Fashion, Education).
+          - We use modern tech: React, Node.js, AI integration.
+          - We focus on ROI and growth, not just "pretty" designs.
+          
+          Client Request: ${prompt}
+          
+          Provide a professional, technical, and strategic response. 
+          Suggest a tech stack and a growth strategy. 
+          Keep it concise but impressive.` }]
+        }],
         config: {
           temperature: 0.7,
           topP: 0.95,
@@ -96,10 +103,18 @@ async function startServer() {
         }
       });
 
+      if (!response.text) {
+        throw new Error("Empty response from Gemini API");
+      }
+
       res.json({ text: response.text });
-    } catch (error) {
-      console.error("Gemini Error:", error);
-      res.status(500).json({ error: "I'm sorry, I'm having trouble connecting to my strategic brain right now. Please try again or contact us directly!" });
+    } catch (error: any) {
+      console.error("Gemini API Error:", error);
+      const errorMessage = error?.message || "Unknown error";
+      res.status(500).json({ 
+        error: "I'm having trouble connecting to my strategic brain.",
+        details: process.env.NODE_ENV === 'development' ? errorMessage : undefined
+      });
     }
   });
 
