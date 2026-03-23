@@ -136,6 +136,14 @@ export const PROJECTS: Project[] = [
     description: 'Pioneers of Sustainable Planet - A digital platform for environmental advocacy.',
     imageUrl: 'https://i.ibb.co/RktmWX7X/logof-1.png',
     category: 'web-development'
+  },
+  {
+    id: 'jamanda-web-project',
+    title: 'JAMANDA LUXURY HUB',
+    tags: ['Web Development', 'Beauty', 'Luxury'],
+    description: 'We created a space where beauty meets relaxation, and every client is treated like royalty. From luxury pedicures to flawless lashes and intimate wellness products, everything we offer is designed to help you feel confident, clean, and completely taken care of.',
+    imageUrl: 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&q=80&w=800',
+    category: 'web-development'
   }
 ];
 
@@ -318,5 +326,12 @@ export const WEB_DEVELOPMENT_CLIENTS = [
     logoUrl: 'https://i.ibb.co/RktmWX7X/logof-1.png',
     website: 'https://fosea.com.ng',
     description: 'A digital platform dedicated to environmental sustainability and advocacy.'
+  },
+  {
+    id: 'jamanda-web',
+    title: 'JAMANDA LUXURY HUB',
+    logoUrl: 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&q=80&w=200',
+    website: 'https://jamanda.vercel.app',
+    description: 'A space where beauty meets relaxation, and every client is treated like royalty.'
   }
 ];
