@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { 
   Cpu, 
   Globe, 
@@ -164,14 +165,13 @@ export const ProjectConfigurator = () => {
                 </div>
 
                 {selected.length > 0 && (
-                  <motion.button
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                  <Link
+                    to="/contact"
                     className="w-full py-6 bg-white text-brand-dark rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-brand-blue hover:text-white transition-all group"
                   >
                     Get Detailed Quote
                     <ChevronRight className="group-hover:translate-x-2 transition-transform" />
-                  </motion.button>
+                  </Link>
                 )}
               </div>
             </div>
