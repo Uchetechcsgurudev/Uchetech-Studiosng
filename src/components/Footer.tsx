@@ -1,6 +1,7 @@
 import React from 'react';
 import { Instagram, Linkedin, Twitter, Mail, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Newsletter } from './Newsletter';
 
 export const Footer = () => {
   return (
@@ -25,9 +26,20 @@ export const Footer = () => {
                 Uchetech<span className="text-brand-blue"> Studiosng</span>.
               </h4>
             </Link>
-            <p className="text-gray-400 leading-relaxed">
+            <p className="text-gray-400 leading-relaxed mb-6">
               Engineering digital success for Wedding Planners, Fashion Brands, and Educational SMEs through branding, development, and strategic growth.
             </p>
+            <div className="flex gap-4">
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-blue transition-all">
+                <Instagram size={20} />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-blue transition-all">
+                <Linkedin size={20} />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-blue transition-all">
+                <Twitter size={20} />
+              </a>
+            </div>
           </div>
           
           <div>
@@ -38,7 +50,8 @@ export const Footer = () => {
               <li><Link to="/contact" className="text-gray-400 hover:text-white transition-colors">Contact Us</Link></li>
               <li><a href="https://uchetech-lead-flow.base44.app" className="text-gray-400 hover:text-white transition-colors">Client Portal</a></li>
               <li><Link to="/2026-offer" className="text-gray-400 hover:text-white transition-colors">2026 Mega Offer</Link></li>
-              <li><Link to="/admin" className="text-gray-400 hover:text-white transition-colors">Admin Dashboard</Link></li>
+              <li><Link to="/privacy" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/terms" className="text-gray-400 hover:text-white transition-colors">Terms of Service</Link></li>
             </ul>
           </div>
           
@@ -59,18 +72,7 @@ export const Footer = () => {
           </div>
           
           <div>
-            <h5 className="text-brand-gold font-bold uppercase tracking-widest text-sm mb-6">Follow Us</h5>
-            <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-blue transition-all">
-                <Instagram size={20} />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-blue transition-all">
-                <Linkedin size={20} />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-blue transition-all">
-                <Twitter size={20} />
-              </a>
-            </div>
+            <Newsletter />
           </div>
         </div>
         

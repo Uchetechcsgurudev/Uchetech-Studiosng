@@ -48,6 +48,48 @@ export const SEO: React.FC<SEOProps> = ({
 
       {/* Canonical URL */}
       <link rel="canonical" href={url} />
+
+      {/* Structured Data */}
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": "Uchetech Studiosng",
+          "image": image,
+          "@id": url,
+          "url": url,
+          "telephone": "+2347040996704",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Lagos, Nigeria",
+            "addressLocality": "Lagos",
+            "addressRegion": "Lagos",
+            "postalCode": "100001",
+            "addressCountry": "NG"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 6.5244,
+            "longitude": 3.3792
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "09:00",
+            "closes": "17:00"
+          },
+          "sameAs": [
+            "https://www.instagram.com/uchetechstudiosng",
+            "https://www.linkedin.com/company/uchetechstudiosng"
+          ]
+        })}
+      </script>
     </Helmet>
   );
 };

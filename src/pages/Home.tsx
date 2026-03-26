@@ -4,6 +4,9 @@ import { Agitation } from '../components/Agitation';
 import { CaseStudies } from '../components/CaseStudies';
 import { Testimonials } from '../components/Testimonials';
 import { ProjectConfigurator } from '../components/ProjectConfigurator';
+import { TrustLogos } from '../components/TrustLogos';
+import { Process } from '../components/Process';
+import { FAQ } from '../components/FAQ';
 import { SEO } from '../components/SEO';
 
 export const Home = () => {
@@ -15,9 +18,12 @@ export const Home = () => {
         keywords="Uchetech Studiosng, digital agency Nigeria, web development, branding, business growth, SMEs"
       />
       <Hero />
+      <TrustLogos />
       <Agitation />
+      <Process />
       <CaseStudies />
       <Testimonials />
+      <FAQ />
       <ProjectConfigurator />
     </>
   );

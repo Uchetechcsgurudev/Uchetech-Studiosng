@@ -19,7 +19,13 @@ import { ContactPage } from './pages/ContactPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { OfferPage } from './pages/OfferPage';
 import { AdminDashboard } from './pages/Admin/Dashboard';
+import { Legal } from './pages/Legal';
+import { NotFound } from './pages/NotFound';
+import { Blog } from './pages/Blog';
+import { BlogPost } from './pages/BlogPost';
 import { useAnalytics } from './hooks/useAnalytics';
+import { CookieConsent } from './components/CookieConsent';
+import { ExitIntentPopup } from './components/ExitIntentPopup';
 
 const AppContent = () => {
   useAnalytics();
@@ -52,15 +58,22 @@ const AppContent = () => {
             <Route path="/academy" element={<Academy />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/services" element={<ServicesPage />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:id" element={<BlogPost />} />
             <Route path="/2026-offer" element={<OfferPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy" element={<Legal type="privacy" />} />
+            <Route path="/terms" element={<Legal type="terms" />} />
             <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </PageTransition>
       </main>
       {!isAdminPage && <Footer />}
       {!isAdminPage && <WhatsAppWidget />}
       {!isAdminPage && <AIConsultant />}
+      {!isAdminPage && <CookieConsent />}
+      {!isAdminPage && <ExitIntentPopup />}
     </div>
   );
 };
