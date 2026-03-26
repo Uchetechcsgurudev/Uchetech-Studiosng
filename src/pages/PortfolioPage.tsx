@@ -42,7 +42,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      className="group relative bg-[#0a0a0a] rounded-[60px] overflow-hidden border border-white/5 hover:border-brand-red/30 transition-all duration-700"
+      className="group relative bg-[#0a0a0a] rounded-[40px] md:rounded-[60px] overflow-hidden border border-white/5 hover:border-brand-red/30 transition-all duration-700"
     >
       <div className="aspect-[4/5] overflow-hidden relative">
         <img 
@@ -55,21 +55,21 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         {/* Subtle Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/20 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-700" />
         
-        <div className="absolute inset-0 p-12 flex flex-col justify-end transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700">
-          <div className="flex flex-wrap gap-2 mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+        <div className="absolute inset-0 p-6 md:p-12 flex flex-col justify-end transform md:translate-y-4 md:group-hover:translate-y-0 transition-transform duration-700">
+          <div className="flex flex-wrap gap-2 mb-4 md:mb-6 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 delay-100">
             {project.tags.map((tag: string) => (
-              <span key={tag} className="text-[8px] uppercase tracking-[0.3em] font-black text-white bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10">
+              <span key={tag} className="text-[8px] uppercase tracking-[0.3em] font-black text-white bg-white/10 backdrop-blur-md px-3 md:px-4 py-1 md:py-1.5 rounded-full border border-white/10">
                 {tag}
               </span>
             ))}
           </div>
-          <h3 className="text-4xl font-black uppercase tracking-tighter mb-4 leading-none group-hover:text-brand-red transition-colors">{project.title}</h3>
-          <p className="text-gray-400 text-sm line-clamp-2 mb-8 font-medium leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+          <h3 className="text-2xl md:text-4xl font-black uppercase tracking-tighter mb-3 md:mb-4 leading-none group-hover:text-brand-red transition-colors">{project.title}</h3>
+          <p className="text-gray-400 text-[10px] md:text-sm line-clamp-2 mb-6 md:mb-8 font-medium leading-relaxed md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 delay-200">
             {project.description}
           </p>
           <button 
             onClick={() => trackEvent('Portfolio', 'Click', `Case Study: ${project.title}`)}
-            className="w-full bg-white text-brand-dark py-5 rounded-[30px] font-black uppercase tracking-[0.2em] text-[10px] flex items-center justify-center gap-3 hover:bg-brand-red hover:text-white transition-all active:scale-95 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-300"
+            className="w-full bg-white text-brand-dark py-4 md:py-5 rounded-[20px] md:rounded-[30px] font-black uppercase tracking-[0.2em] text-[8px] md:text-[10px] flex items-center justify-center gap-3 hover:bg-brand-red hover:text-white transition-all active:scale-95 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 delay-300"
           >
             Case Study
             <ExternalLink size={14} />
@@ -108,36 +108,36 @@ export const PortfolioPage = () => {
       </div>
 
       {/* Hero Section - Editorial Style */}
-      <section className="pt-40 pb-24 relative overflow-hidden">
+      <section className="pt-32 md:pt-40 pb-16 md:pb-24 relative overflow-hidden">
         <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-24 items-end">
+          <div className="grid lg:grid-cols-2 gap-12 md:gap-24 items-end">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, ease: "easeOut" }}
             >
-              <div className="inline-flex items-center gap-3 bg-white/5 border border-white/10 px-6 py-2 rounded-full mb-12">
+              <div className="inline-flex items-center gap-3 bg-white/5 border border-white/10 px-6 py-2 rounded-full mb-8 md:mb-12">
                 <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
                 <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">Available for 2026 Projects</span>
               </div>
               
-              <h1 className="text-[6rem] md:text-[12rem] font-black leading-[0.82] tracking-tighter uppercase mb-16">
+              <h1 className="text-6xl md:text-[12rem] font-black leading-[0.82] tracking-tighter uppercase mb-12 md:mb-16">
                 Digital <br />
                 <span className="text-brand-red">Architect.</span>
               </h1>
               
               <div className="max-w-xl">
-                <p className="text-2xl md:text-3xl text-gray-400 leading-tight font-medium mb-12">
+                <p className="text-xl md:text-3xl text-gray-400 leading-tight font-medium mb-12">
                   Engineering high-performance digital ecosystems for ambitious brands across Africa and beyond.
                 </p>
                 
-                <div className="flex flex-wrap gap-12">
+                <div className="flex flex-wrap gap-8 md:gap-12">
                   <div>
-                    <div className="text-5xl font-black text-brand-red mb-2">150+</div>
+                    <div className="text-4xl md:text-5xl font-black text-brand-red mb-2">150+</div>
                     <div className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Projects Delivered</div>
                   </div>
                   <div>
-                    <div className="text-5xl font-black text-brand-red mb-2">5+</div>
+                    <div className="text-4xl md:text-5xl font-black text-brand-red mb-2">5+</div>
                     <div className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Years Experience</div>
                   </div>
                 </div>
@@ -150,7 +150,7 @@ export const PortfolioPage = () => {
               transition={{ duration: 1.2, ease: "easeOut" }}
               className="relative group"
             >
-              <div className="aspect-[4/5] rounded-[60px] overflow-hidden border border-white/10 relative">
+              <div className="aspect-[4/5] rounded-[40px] md:rounded-[60px] overflow-hidden border border-white/10 relative">
                 <img 
                   src={USER_INFO.imageUrl} 
                   alt={USER_INFO.name}
@@ -161,8 +161,8 @@ export const PortfolioPage = () => {
               </div>
               
               {/* Floating Badge */}
-              <div className="absolute -bottom-10 -left-10 bg-white text-brand-dark p-10 rounded-[40px] shadow-2xl transform rotate-[-6deg] hover:rotate-0 transition-transform duration-500">
-                <div className="text-4xl font-black leading-none mb-2">98%</div>
+              <div className="absolute -bottom-6 md:-bottom-10 -left-6 md:-left-10 bg-white text-brand-dark p-6 md:p-10 rounded-[30px] md:rounded-[40px] shadow-2xl transform rotate-[-6deg] hover:rotate-0 transition-transform duration-500">
+                <div className="text-3xl md:text-4xl font-black leading-none mb-2">98%</div>
                 <div className="text-[10px] font-black uppercase tracking-widest opacity-60">Client Satisfaction</div>
               </div>
             </motion.div>
@@ -171,38 +171,38 @@ export const PortfolioPage = () => {
       </section>
 
       {/* About & Skills Bento Grid */}
-      <section className="py-32 bg-[#0a0a0a]">
+      <section className="py-20 md:py-32 bg-[#0a0a0a]">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
             {/* Bio Card */}
-            <div className="md:col-span-2 lg:col-span-2 bg-white/5 border border-white/10 rounded-[50px] p-12 md:p-16 flex flex-col justify-between">
+            <div className="md:col-span-2 lg:col-span-2 bg-white/5 border border-white/10 rounded-[40px] md:rounded-[50px] p-8 md:p-16 flex flex-col justify-between">
               <div>
-                <h3 className="text-3xl font-bold mb-8">The Strategy</h3>
-                <p className="text-xl text-gray-400 leading-relaxed font-medium">
+                <h3 className="text-2xl md:text-3xl font-bold mb-6 md:mb-8">The Strategy</h3>
+                <p className="text-lg md:text-xl text-gray-400 leading-relaxed font-medium">
                   {BIO}
                 </p>
               </div>
-              <div className="flex gap-6 mt-16">
-                <a href={`mailto:${CONTACT_INFO.email}`} className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all group">
-                  <Mail size={28} className="group-hover:scale-110 transition-transform" />
+              <div className="flex gap-4 md:gap-6 mt-12 md:mt-16">
+                <a href={`mailto:${CONTACT_INFO.email}`} className="w-14 h-14 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all group">
+                  <Mail size={24} className="group-hover:scale-110 transition-transform md:size-28" />
                 </a>
-                <a href={`https://wa.me/${CONTACT_INFO.phone.replace(/\D/g, '')}`} className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all group">
-                  <Phone size={28} className="group-hover:scale-110 transition-transform" />
+                <a href={`https://wa.me/${CONTACT_INFO.phone.replace(/\D/g, '')}`} className="w-14 h-14 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all group">
+                  <Phone size={24} className="group-hover:scale-110 transition-transform md:size-28" />
                 </a>
-                <a href={`https://instagram.com/${CONTACT_INFO.instagram.replace('@', '')}`} className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all group">
-                  <Instagram size={28} className="group-hover:scale-110 transition-transform" />
+                <a href={`https://instagram.com/${CONTACT_INFO.instagram.replace('@', '')}`} className="w-14 h-14 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all group">
+                  <Instagram size={24} className="group-hover:scale-110 transition-transform md:size-28" />
                 </a>
               </div>
             </div>
 
             {/* Tech Stack Card */}
-            <div className="bg-brand-red p-12 md:p-16 rounded-[50px] flex flex-col justify-between text-white relative overflow-hidden group">
-              <Code size={64} className="mb-12 opacity-20 group-hover:opacity-40 transition-opacity" />
+            <div className="bg-brand-red p-8 md:p-16 rounded-[40px] md:rounded-[50px] flex flex-col justify-between text-white relative overflow-hidden group">
+              <Code size={48} className="mb-8 md:mb-12 opacity-20 group-hover:opacity-40 transition-opacity md:size-64" />
               <div>
-                <h4 className="text-4xl font-black uppercase leading-none mb-8">Tech <br />Stack</h4>
-                <div className="flex flex-wrap gap-3">
+                <h4 className="text-3xl md:text-4xl font-black uppercase leading-none mb-6 md:mb-8">Tech <br />Stack</h4>
+                <div className="flex flex-wrap gap-2 md:gap-3">
                   {SKILLS.map(skill => (
-                    <span key={skill} className="text-[10px] font-black uppercase tracking-widest bg-white/20 px-4 py-2 rounded-full backdrop-blur-md">
+                    <span key={skill} className="text-[8px] md:text-[10px] font-black uppercase tracking-widest bg-white/20 px-3 md:px-4 py-1.5 md:py-2 rounded-full backdrop-blur-md">
                       {skill}
                     </span>
                   ))}
@@ -211,16 +211,16 @@ export const PortfolioPage = () => {
             </div>
 
             {/* Tools Card */}
-            <div className="bg-white/5 border border-white/10 p-12 md:p-16 rounded-[50px] flex flex-col justify-between">
-              <h4 className="text-2xl font-bold mb-8">Tools of Trade</h4>
-              <div className="space-y-6">
+            <div className="bg-white/5 border border-white/10 p-8 md:p-16 rounded-[40px] md:rounded-[50px] flex flex-col justify-between">
+              <h4 className="text-xl md:text-2xl font-bold mb-6 md:mb-8">Tools of Trade</h4>
+              <div className="space-y-4 md:space-y-6">
                 {TOOLS.map((tool, i) => (
                   <div key={i}>
-                    <div className="flex justify-between mb-2 text-[10px] font-black uppercase tracking-widest text-gray-500">
+                    <div className="flex justify-between mb-2 text-[8px] md:text-[10px] font-black uppercase tracking-widest text-gray-500">
                       <span>{tool.name}</span>
                       <span className="text-brand-red">{tool.proficiency}%</span>
                     </div>
-                    <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                    <div className="h-1 bg-white/5 rounded-full overflow-hidden md:h-1.5">
                       <motion.div 
                         initial={{ width: 0 }}
                         whileInView={{ width: `${tool.proficiency}%` }}
@@ -331,22 +331,22 @@ export const PortfolioPage = () => {
       </section>
 
       {/* Portfolio Categories Section - Dynamic Grid */}
-      <section className="py-32 bg-[#0a0a0a]">
+      <section className="py-20 md:py-32 bg-[#0a0a0a]">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-12">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 gap-8 md:gap-12">
             <div className="max-w-xl">
               <div className="text-brand-red font-black uppercase tracking-[0.4em] text-[10px] mb-4">The Archive</div>
-              <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-none mb-8">Selected <br />Works.</h2>
-              <p className="text-xl text-gray-500 leading-relaxed font-medium">
+              <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-none mb-6 md:mb-8">Selected <br />Works.</h2>
+              <p className="text-lg md:text-xl text-gray-500 leading-relaxed font-medium">
                 Explore my projects categorized by service type. Each piece is crafted with precision and purpose.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3 justify-end">
+            <div className="flex flex-wrap gap-2 md:gap-3 justify-start md:justify-end">
               {PORTFOLIO_CATEGORIES.map((cat) => (
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
+                  className={`px-6 md:px-8 py-2.5 md:py-3 rounded-full text-[8px] md:text-[10px] font-black uppercase tracking-widest transition-all ${
                     activeCategory === cat.id 
                       ? 'bg-brand-red text-white shadow-2xl shadow-brand-red/20' 
                       : 'bg-white/5 text-gray-500 hover:bg-white/10'
@@ -378,7 +378,7 @@ export const PortfolioPage = () => {
       </section>
 
       {/* CTA Section - Minimalist & Bold */}
-      <section className="py-48 relative overflow-hidden">
+      <section className="py-32 md:py-48 relative overflow-hidden">
         <div className="absolute inset-0 bg-brand-red opacity-[0.02]" />
         <div className="container mx-auto px-6 text-center relative z-10">
           <motion.div
@@ -386,13 +386,13 @@ export const PortfolioPage = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-[6rem] md:text-[12rem] font-black uppercase tracking-tighter leading-[0.8] mb-16">
+            <h2 className="text-6xl md:text-[12rem] font-black uppercase tracking-tighter leading-[0.8] mb-12 md:mb-16">
               Let's build <br />
               <span className="text-brand-red">Legendary.</span>
             </h2>
             <Link 
               to="/contact"
-              className="inline-flex items-center gap-6 bg-white text-brand-dark px-16 py-8 rounded-full text-xs font-black uppercase tracking-[0.3em] hover:bg-brand-red hover:text-white transition-all hover:scale-105 shadow-2xl"
+              className="inline-flex items-center gap-4 md:gap-6 bg-white text-brand-dark px-10 md:px-16 py-6 md:py-8 rounded-full text-[10px] md:text-xs font-black uppercase tracking-[0.3em] hover:bg-brand-red hover:text-white transition-all hover:scale-105 shadow-2xl"
             >
               Start A Project <ChevronRight size={20} />
             </Link>
