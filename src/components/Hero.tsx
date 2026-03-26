@@ -11,8 +11,11 @@ const words = [
   "Business Strategy"
 ];
 
+import { useAnalytics } from '../hooks/useAnalytics';
+
 export const Hero = () => {
   const [index, setIndex] = useState(0);
+  const { trackEvent } = useAnalytics();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -65,7 +68,11 @@ export const Hero = () => {
           className="flex flex-col sm:flex-row justify-center gap-6 mb-20 items-center"
         >
           <Magnetic>
-            <Link to="/portfolio" className="bg-brand-dark text-white px-10 py-4 rounded-full font-bold hover:bg-brand-blue transition-all shadow-xl hover:shadow-brand-blue/30 block">
+            <Link 
+              to="/portfolio" 
+              onClick={() => trackEvent('Engagement', 'Click', 'View Our Work')}
+              className="bg-brand-dark text-white px-10 py-4 rounded-full font-bold hover:bg-brand-blue transition-all shadow-xl hover:shadow-brand-blue/30 block"
+            >
               View Our Work
             </Link>
           </Magnetic>

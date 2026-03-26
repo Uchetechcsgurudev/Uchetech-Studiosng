@@ -30,99 +30,154 @@ export const Services = () => {
   }, []);
 
   return (
-    <section id="services" className="py-24 bg-gray-50">
+    <section id="services" className="py-32 bg-white overflow-hidden">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-serif mb-6">Our Services – Engineered for Results</h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            We combine creativity, code, and strategy to deliver measurable growth for ambitious Nigerian businesses.
-          </p>
+        {/* Editorial Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12 mb-32">
+          <div className="max-w-4xl">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="inline-flex items-center gap-2 text-brand-blue font-bold uppercase tracking-[0.2em] text-sm mb-6"
+            >
+              <div className="w-12 h-[1px] bg-brand-blue" />
+              Our Expertise
+            </motion.div>
+            <motion.h2 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-6xl md:text-8xl lg:text-9xl font-black uppercase leading-[0.85] tracking-tighter text-brand-dark"
+            >
+              Engineered <br />
+              <span className="text-brand-blue italic font-serif lowercase">for</span> Results.
+            </motion.h2>
+          </div>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+            className="text-xl text-gray-500 max-w-md lg:mb-4 font-medium leading-relaxed"
+          >
+            We combine creativity, code, and strategy to deliver measurable growth for ambitious brands worldwide.
+          </motion.p>
         </div>
 
-        <div className="space-y-32 mb-32">
+        {/* Services Grid - Bento Style */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-32">
           {SERVICES.map((service, index) => {
             const Icon = IconMap[service.icon];
+            const isLarge = index === 0;
+            
             return (
               <motion.div 
                 key={service.id}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className={`flex flex-col lg:flex-row items-center gap-16 ${
-                  index % 2 !== 0 ? 'lg:flex-row-reverse' : ''
+                transition={{ delay: index * 0.1 }}
+                className={`group relative overflow-hidden rounded-[40px] bg-brand-cream border border-black/5 p-10 md:p-14 flex flex-col justify-between transition-all hover:shadow-2xl hover:-translate-y-2 ${
+                  isLarge ? 'md:col-span-8 md:min-h-[600px]' : 'md:col-span-4 md:min-h-[600px]'
                 }`}
               >
-                <div className="flex-1 w-full">
-                  <div className="rounded-2xl overflow-hidden shadow-xl">
-                    <img 
-                      src={service.imageUrl} 
-                      alt={service.title}
-                      className="w-full h-auto hover:scale-105 transition-transform duration-500"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </div>
-                
-                <div className="flex-1">
-                  <div className="w-14 h-14 bg-brand-blue/10 rounded-2xl flex items-center justify-center text-brand-blue mb-8">
+                <div className="relative z-10">
+                  <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-brand-blue mb-10 shadow-sm group-hover:scale-110 transition-transform duration-500">
                     <Icon size={32} />
                   </div>
-                  <h3 className="text-3xl md:text-4xl font-bold mb-6">{service.title}</h3>
-                  <p className="text-gray-600 text-lg mb-8">{service.description}</p>
+                  <h3 className="text-4xl md:text-5xl font-black uppercase mb-6 tracking-tight leading-none">
+                    {service.title.split(' ').map((word, i) => (
+                      <span key={i} className={i === 1 ? 'text-brand-blue' : ''}>{word} </span>
+                    ))}
+                  </h3>
+                  <p className="text-gray-600 text-lg mb-10 max-w-md leading-relaxed">
+                    {service.description}
+                  </p>
                   
-                  <ul className="space-y-4 mb-8">
+                  <ul className="space-y-4 mb-10">
                     {service.features.map(feature => (
-                      <li key={feature} className="flex items-start gap-3 text-gray-700">
-                        <Check className="text-brand-blue mt-1 shrink-0" size={20} />
-                        <span className="font-medium">{feature}</span>
+                      <li key={feature} className="flex items-center gap-3 text-brand-dark/80 font-bold text-sm uppercase tracking-wider">
+                        <div className="w-1.5 h-1.5 rounded-full bg-brand-blue" />
+                        {feature}
                       </li>
                     ))}
                   </ul>
-                  
-                  <div className="p-6 bg-white rounded-xl border-l-4 border-brand-blue shadow-sm">
-                    <p className="font-bold text-brand-dark italic">
-                      Result: <span className="font-normal text-gray-600 not-italic">{service.result}</span>
+                </div>
+
+                <div className="relative z-10 mt-auto">
+                  <div className="inline-block p-6 bg-white/80 backdrop-blur-sm rounded-2xl border-l-4 border-brand-blue shadow-sm">
+                    <p className="font-bold text-brand-dark italic text-sm">
+                      Impact: <span className="font-medium text-gray-600 not-italic">{service.result}</span>
                     </p>
                   </div>
+                </div>
+
+                {/* Background Image Overlay */}
+                <div className="absolute top-0 right-0 w-1/2 h-full opacity-0 group-hover:opacity-10 transition-opacity duration-700 pointer-events-none">
+                  <img 
+                    src={service.imageUrl} 
+                    alt=""
+                    className="w-full h-full object-cover grayscale"
+                    referrerPolicy="no-referrer"
+                  />
                 </div>
               </motion.div>
             );
           })}
         </div>
 
-        {/* Testimonials */}
-        <div className="pt-24 border-t border-gray-200">
-          <h3 className="text-4xl font-serif italic text-center mb-20">Real Results from Real Clients</h3>
-          <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+        {/* Testimonials - Editorial Layout */}
+        <div className="pt-32 border-t border-black/5">
+          <div className="flex flex-col md:flex-row justify-between items-center mb-24 gap-8">
+            <h3 className="text-5xl md:text-7xl font-black uppercase tracking-tighter text-center md:text-left">
+              Voices of <br />
+              <span className="text-brand-blue italic font-serif lowercase">Success.</span>
+            </h3>
+            <div className="flex gap-4">
+              <div className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center text-brand-dark/40">
+                <Check size={20} />
+              </div>
+              <p className="text-sm font-bold uppercase tracking-widest text-brand-dark/40 max-w-[200px]">
+                Trusted by 50+ Global Brands
+              </p>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-16">
             {testimonials.map((testimonial, index) => (
               <motion.div 
                 key={testimonial.id || index}
-                whileHover={{ y: -10 }}
-                className="bg-white p-10 rounded-3xl shadow-xl relative"
+                initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="relative p-12 lg:p-16 rounded-[48px] bg-brand-cream border border-black/5"
               >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2">
+                <div className="flex items-center gap-6 mb-10">
                   <img 
                     src={testimonial.avatarUrl} 
                     alt={testimonial.name}
-                    className="w-20 h-20 rounded-full border-4 border-brand-blue object-cover shadow-lg"
+                    className="w-20 h-20 rounded-2xl object-cover grayscale hover:grayscale-0 transition-all duration-500 shadow-xl"
                     referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
                   />
-                </div>
-                <div className="pt-10 text-center">
-                  <div className="flex justify-center gap-1 mb-6">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <span key={i} className="text-brand-gold text-2xl">★</span>
-                    ))}
+                  <div>
+                    <h4 className="font-black uppercase text-xl tracking-tight">{testimonial.name}</h4>
+                    <p className="text-sm font-bold text-brand-blue uppercase tracking-widest">{testimonial.role}, {testimonial.company}</p>
                   </div>
-                  <p className="text-gray-600 italic mb-8 relative z-10">
-                    "{testimonial.content}"
+                </div>
+                
+                <div className="relative">
+                  <span className="absolute -top-10 -left-6 text-9xl font-serif text-brand-blue/10 pointer-events-none">“</span>
+                  <p className="text-2xl lg:text-3xl font-medium text-brand-dark leading-tight relative z-10 italic font-serif">
+                    {testimonial.content}
                   </p>
-                  <h4 className="font-bold text-xl">{testimonial.name}</h4>
-                  <p className="text-sm text-gray-500">{testimonial.role}, {testimonial.company}</p>
+                </div>
+
+                <div className="mt-10 flex gap-1">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <div key={i} className="w-2 h-2 rounded-full bg-brand-blue" />
+                  ))}
                 </div>
               </motion.div>
             ))}

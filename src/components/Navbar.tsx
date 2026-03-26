@@ -4,11 +4,14 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
 import { useStudioStats } from '../hooks/useStudioStats';
 
+import { useAnalytics } from '../hooks/useAnalytics';
+
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const { activeUsers } = useStudioStats();
+  const { trackEvent } = useAnalytics();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,6 +34,11 @@ export const Navbar = () => {
   ];
 
   const handleNavClick = (href: string) => {
+    setIsMobileMenuOpen(false);
+  };
+
+  const handleDiscoveryCallClick = () => {
+    trackEvent('Engagement', 'Click', 'Book Discovery Call');
     setIsMobileMenuOpen(false);
   };
 
@@ -82,7 +90,7 @@ export const Navbar = () => {
           ))}
           <Link 
             to="/contact" 
-            onClick={() => setIsMobileMenuOpen(false)}
+            onClick={handleDiscoveryCallClick}
             className="bg-brand-dark text-white px-8 py-3 rounded-full text-sm font-bold hover:bg-brand-blue hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-brand-blue/40 active:scale-95"
           >
             Book Discovery Call
@@ -120,7 +128,7 @@ export const Navbar = () => {
               ))}
               <Link 
                 to="/contact"
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={handleDiscoveryCallClick}
                 className="bg-brand-blue text-white text-center py-4 rounded-xl font-bold mt-4 hover:bg-brand-dark hover:scale-[1.02] transition-all active:scale-95 shadow-lg"
               >
                 Book Discovery Call

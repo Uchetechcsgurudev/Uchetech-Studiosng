@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
 import ReactGA from 'react-ga4';
 
@@ -29,4 +29,16 @@ export const useAnalytics = () => {
       body: JSON.stringify({ path: location.pathname + location.search })
     }).catch(err => console.error('Tracking error:', err));
   }, [location]);
+
+  const trackEvent = useCallback((category: string, action: string, label?: string) => {
+    if (GA_MEASUREMENT_ID) {
+      ReactGA.event({
+        category,
+        action,
+        label,
+      });
+    }
+  }, []);
+
+  return { trackEvent };
 };

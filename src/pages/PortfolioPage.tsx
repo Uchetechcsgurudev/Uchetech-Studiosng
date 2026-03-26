@@ -27,11 +27,15 @@ import {
 } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
+import { useAnalytics } from '../hooks/useAnalytics';
+
 interface ProjectCardProps {
   project: any;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
+  const { trackEvent } = useAnalytics();
+  
   return (
     <motion.div
       layout
@@ -63,7 +67,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           <p className="text-gray-400 text-sm line-clamp-2 mb-8 font-medium leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
             {project.description}
           </p>
-          <button className="w-full bg-white text-brand-dark py-5 rounded-[30px] font-black uppercase tracking-[0.2em] text-[10px] flex items-center justify-center gap-3 hover:bg-brand-red hover:text-white transition-all active:scale-95 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-300">
+          <button 
+            onClick={() => trackEvent('Portfolio', 'Click', `Case Study: ${project.title}`)}
+            className="w-full bg-white text-brand-dark py-5 rounded-[30px] font-black uppercase tracking-[0.2em] text-[10px] flex items-center justify-center gap-3 hover:bg-brand-red hover:text-white transition-all active:scale-95 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-300"
+          >
             Case Study
             <ExternalLink size={14} />
           </button>
@@ -76,6 +83,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 export const PortfolioPage = () => {
   const [activeCategory, setActiveCategory] = useState(PORTFOLIO_CATEGORIES[0].id);
   const navigate = useNavigate();
+  const { trackEvent } = useAnalytics();
 
   const filteredProjects = PROJECTS.filter(p => p.category === activeCategory);
 
@@ -309,6 +317,7 @@ export const PortfolioPage = () => {
                       href={client.website}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackEvent('Portfolio', 'External Click', `Explore Project: ${client.title}`)}
                       className="inline-flex items-center gap-4 text-brand-dark font-black uppercase tracking-[0.2em] text-[10px] group-hover:text-brand-red transition-colors"
                     >
                       Explore Project <ExternalLink size={14} />
