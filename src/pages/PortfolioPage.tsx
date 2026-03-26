@@ -20,7 +20,10 @@ import {
   Instagram, 
   ExternalLink, 
   ChevronRight,
-  ArrowLeft
+  ArrowLeft,
+  Code,
+  Layout,
+  Globe
 } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
@@ -29,49 +32,42 @@ interface ProjectCardProps {
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
-  const [isLoaded, setIsLoaded] = useState(false);
-
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.9 }}
-      whileHover={{ y: -10 }}
-      className="group relative bg-[#1a1a1a] rounded-3xl overflow-hidden border border-white/5"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      className="group relative bg-[#0a0a0a] rounded-[60px] overflow-hidden border border-white/5 hover:border-brand-red/30 transition-all duration-700"
     >
-      <div className="aspect-[4/3] overflow-hidden relative">
-        {!isLoaded && (
-          <div className="absolute inset-0 animate-shimmer z-10" />
-        )}
+      <div className="aspect-[4/5] overflow-hidden relative">
         <img 
           src={project.imageUrl} 
           alt={project.title}
-          onLoad={() => setIsLoaded(true)}
-          className={`w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 ${
-            isLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
+          className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out"
           referrerPolicy="no-referrer"
         />
-      </div>
-      <div className="p-8">
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.tags.map((tag: string) => (
-            <span key={tag} className="text-[10px] uppercase tracking-widest font-black text-brand-red bg-brand-red/10 px-3 py-1 rounded-full">
-              {tag}
-            </span>
-          ))}
+        
+        {/* Subtle Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/20 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-700" />
+        
+        <div className="absolute inset-0 p-12 flex flex-col justify-end transform translate-y-4 group-hover:translate-y-0 transition-transform duration-700">
+          <div className="flex flex-wrap gap-2 mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+            {project.tags.map((tag: string) => (
+              <span key={tag} className="text-[8px] uppercase tracking-[0.3em] font-black text-white bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10">
+                {tag}
+              </span>
+            ))}
+          </div>
+          <h3 className="text-4xl font-black uppercase tracking-tighter mb-4 leading-none group-hover:text-brand-red transition-colors">{project.title}</h3>
+          <p className="text-gray-400 text-sm line-clamp-2 mb-8 font-medium leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+            {project.description}
+          </p>
+          <button className="w-full bg-white text-brand-dark py-5 rounded-[30px] font-black uppercase tracking-[0.2em] text-[10px] flex items-center justify-center gap-3 hover:bg-brand-red hover:text-white transition-all active:scale-95 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-300">
+            Case Study
+            <ExternalLink size={14} />
+          </button>
         </div>
-        <h3 className="text-2xl font-bold mb-2">{project.title}</h3>
-        <p className="text-gray-500 text-sm line-clamp-2">
-          {project.description}
-        </p>
-      </div>
-      <div className="absolute inset-0 bg-brand-red/90 opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center gap-4">
-        <button className="bg-white text-brand-red px-6 py-3 rounded-full font-bold shadow-xl transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 flex items-center gap-2 hover:scale-105 active:scale-95">
-          <span>View Case Study</span>
-          <ExternalLink size={18} />
-        </button>
       </div>
     </motion.div>
   );
@@ -103,279 +99,219 @@ export const PortfolioPage = () => {
         </button>
       </div>
 
-      {/* Header Section */}
-      <section className="py-20 border-b border-white/10">
-        <div className="container mx-auto px-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-block relative"
-          >
-            <h1 className="text-7xl md:text-9xl font-bold tracking-tighter">
-              Portfolio
-            </h1>
-            <span className="absolute -top-2 -right-12 text-2xl font-light text-brand-red rotate-12">
-              2025
-            </span>
-            <div className="w-24 h-1 bg-brand-red mx-auto mt-4 rounded-full" />
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Hero Section */}
-      <section className="py-24 relative overflow-hidden">
-        {/* Background Text */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] select-none">
-          <span className="text-[20vw] font-black tracking-[0.2em]">PORTFOLIO</span>
-        </div>
-
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
-            {/* Photo Container */}
-            <motion.div 
+      {/* Hero Section - Editorial Style */}
+      <section className="pt-40 pb-24 relative overflow-hidden">
+        <div className="container mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-24 items-end">
+            <motion.div
               initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="relative group lg:w-1/2"
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1, ease: "easeOut" }}
             >
-              <div className="relative z-10 rounded-3xl overflow-hidden border-2 border-white/10 aspect-[4/5] bg-gradient-to-b from-brand-red/20 to-transparent">
+              <div className="inline-flex items-center gap-3 bg-white/5 border border-white/10 px-6 py-2 rounded-full mb-12">
+                <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">Available for 2026 Projects</span>
+              </div>
+              
+              <h1 className="text-[6rem] md:text-[12rem] font-black leading-[0.82] tracking-tighter uppercase mb-16">
+                Digital <br />
+                <span className="text-brand-red">Architect.</span>
+              </h1>
+              
+              <div className="max-w-xl">
+                <p className="text-2xl md:text-3xl text-gray-400 leading-tight font-medium mb-12">
+                  Engineering high-performance digital ecosystems for ambitious brands across Africa and beyond.
+                </p>
+                
+                <div className="flex flex-wrap gap-12">
+                  <div>
+                    <div className="text-5xl font-black text-brand-red mb-2">150+</div>
+                    <div className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Projects Delivered</div>
+                  </div>
+                  <div>
+                    <div className="text-5xl font-black text-brand-red mb-2">5+</div>
+                    <div className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Years Experience</div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.2, ease: "easeOut" }}
+              className="relative group"
+            >
+              <div className="aspect-[4/5] rounded-[60px] overflow-hidden border border-white/10 relative">
                 <img 
                   src={USER_INFO.imageUrl} 
                   alt={USER_INFO.name}
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 ease-out"
                   referrerPolicy="no-referrer"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-60" />
               </div>
-              {/* Decorative elements */}
-              <div className="absolute -bottom-6 -right-6 w-full h-full border-2 border-brand-red/30 rounded-3xl -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform" />
+              
+              {/* Floating Badge */}
+              <div className="absolute -bottom-10 -left-10 bg-white text-brand-dark p-10 rounded-[40px] shadow-2xl transform rotate-[-6deg] hover:rotate-0 transition-transform duration-500">
+                <div className="text-4xl font-black leading-none mb-2">98%</div>
+                <div className="text-[10px] font-black uppercase tracking-widest opacity-60">Client Satisfaction</div>
+              </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
 
-            {/* Info Container */}
-            <motion.div 
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:w-1/2"
-            >
-              <h2 className="text-5xl md:text-7xl font-black mb-4 leading-tight">
-                {USER_INFO.name.split(' ').map((part, i) => (
-                  <React.Fragment key={i}>
-                    {part}{i === 1 ? <br /> : ' '}
-                  </React.Fragment>
+      {/* About & Skills Bento Grid */}
+      <section className="py-32 bg-[#0a0a0a]">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            {/* Bio Card */}
+            <div className="md:col-span-2 lg:col-span-2 bg-white/5 border border-white/10 rounded-[50px] p-12 md:p-16 flex flex-col justify-between">
+              <div>
+                <h3 className="text-3xl font-bold mb-8">The Strategy</h3>
+                <p className="text-xl text-gray-400 leading-relaxed font-medium">
+                  {BIO}
+                </p>
+              </div>
+              <div className="flex gap-6 mt-16">
+                <a href={`mailto:${CONTACT_INFO.email}`} className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all group">
+                  <Mail size={28} className="group-hover:scale-110 transition-transform" />
+                </a>
+                <a href={`https://wa.me/${CONTACT_INFO.phone.replace(/\D/g, '')}`} className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all group">
+                  <Phone size={28} className="group-hover:scale-110 transition-transform" />
+                </a>
+                <a href={`https://instagram.com/${CONTACT_INFO.instagram.replace('@', '')}`} className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all group">
+                  <Instagram size={28} className="group-hover:scale-110 transition-transform" />
+                </a>
+              </div>
+            </div>
+
+            {/* Tech Stack Card */}
+            <div className="bg-brand-red p-12 md:p-16 rounded-[50px] flex flex-col justify-between text-white relative overflow-hidden group">
+              <Code size={64} className="mb-12 opacity-20 group-hover:opacity-40 transition-opacity" />
+              <div>
+                <h4 className="text-4xl font-black uppercase leading-none mb-8">Tech <br />Stack</h4>
+                <div className="flex flex-wrap gap-3">
+                  {SKILLS.map(skill => (
+                    <span key={skill} className="text-[10px] font-black uppercase tracking-widest bg-white/20 px-4 py-2 rounded-full backdrop-blur-md">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Tools Card */}
+            <div className="bg-white/5 border border-white/10 p-12 md:p-16 rounded-[50px] flex flex-col justify-between">
+              <h4 className="text-2xl font-bold mb-8">Tools of Trade</h4>
+              <div className="space-y-6">
+                {TOOLS.map((tool, i) => (
+                  <div key={i}>
+                    <div className="flex justify-between mb-2 text-[10px] font-black uppercase tracking-widest text-gray-500">
+                      <span>{tool.name}</span>
+                      <span className="text-brand-red">{tool.proficiency}%</span>
+                    </div>
+                    <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                      <motion.div 
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${tool.proficiency}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1.5, ease: "easeOut", delay: i * 0.1 }}
+                        className="h-full bg-brand-red rounded-full"
+                      />
+                    </div>
+                  </div>
                 ))}
-              </h2>
-              <div className="relative inline-block mb-12">
-                <div className="bg-brand-red px-8 py-3 rounded-lg transform -skew-x-12 shadow-[0_10px_30px_rgba(239,68,68,0.3)]">
-                  <span className="text-2xl md:text-3xl font-bold italic block transform skew-x-12">
-                    {USER_INFO.title}
-                  </span>
-                </div>
-                {/* Brush stroke underline */}
-                <div className="absolute -bottom-6 left-0 w-full">
-                  <svg className="w-full h-6 text-brand-red opacity-80" viewBox="0 0 200 20" preserveAspectRatio="none">
-                    <path d="M0,10 Q50,0 100,10 T200,10" stroke="currentColor" strokeWidth="6" fill="none" strokeLinecap="round" />
-                  </svg>
-                </div>
               </div>
-
-              <div className="grid md:grid-cols-2 gap-12 mt-20">
-                {/* About Me */}
-                <div className="bg-white/5 p-8 rounded-3xl border border-white/10">
-                  <h3 className="text-3xl font-bold mb-8 flex items-center gap-2 text-brand-red">
-                    About Me:
-                  </h3>
-                  <div className="space-y-6 text-gray-300 leading-relaxed text-lg font-light">
-                    {BIO.split('\n\n').map((para, i) => (
-                      <p key={i}>{para}</p>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Skills & Tools */}
-                <div className="space-y-8">
-                  <div className="bg-white/5 p-8 rounded-3xl border border-white/10">
-                    <h3 className="text-3xl font-bold mb-8 text-brand-red">
-                      Skills
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {SKILLS.map((skill, i) => (
-                        <div key={i} className="flex items-center gap-3 text-gray-300">
-                          <div className="w-2 h-2 rounded-full bg-brand-red shadow-[0_0_10px_rgba(239,68,68,0.8)]" />
-                          <span className="font-medium">{skill}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="bg-white/5 p-8 rounded-3xl border border-white/10">
-                    <h3 className="text-3xl font-bold mb-8 text-brand-red">
-                      Tools
-                    </h3>
-                    <div className="space-y-8">
-                      {TOOLS.map((tool, i) => (
-                        <div key={i}>
-                          <div className="flex justify-between mb-3 text-sm font-black uppercase tracking-widest">
-                            <span>{tool.name}</span>
-                            <span className="text-brand-red">{tool.proficiency}%</span>
-                          </div>
-                          <div className="h-3 bg-white/10 rounded-full overflow-hidden p-0.5">
-                            <motion.div 
-                              initial={{ width: 0 }}
-                              whileInView={{ width: `${tool.proficiency}%` }}
-                              viewport={{ once: true }}
-                              transition={{ duration: 1.5, ease: "easeOut", delay: i * 0.1 }}
-                              className="h-full bg-brand-red rounded-full shadow-[0_0_15px_rgba(239,68,68,0.5)]"
-                            />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Contact Info */}
-              <div className="mt-16 p-8 bg-white/5 rounded-2xl border border-white/10 grid md:grid-cols-3 gap-8">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-brand-red/20 flex items-center justify-center text-brand-red">
-                    <Mail size={20} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-gray-500 uppercase font-bold">Email</p>
-                    <p className="text-sm font-medium">{CONTACT_INFO.email}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-brand-red/20 flex items-center justify-center text-brand-red">
-                    <Phone size={20} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-gray-500 uppercase font-bold">Phone</p>
-                    <p className="text-sm font-medium">{CONTACT_INFO.phone}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-brand-red/20 flex items-center justify-center text-brand-red">
-                    <Instagram size={20} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-gray-500 uppercase font-bold">Instagram</p>
-                    <p className="text-sm font-medium">{CONTACT_INFO.instagram}</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Lentimorgan Gallery Section */}
-      <section className="py-24 border-t border-white/10">
-        <div className="container mx-auto px-6">
-          <div className="mb-16">
-            <h2 className="text-4xl md:text-6xl font-black uppercase mb-4">Brand Identity Design for Lentimorgan Travels</h2>
-            <div className="w-24 h-1 bg-brand-red rounded-full" />
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {LENTIMORGAN_GALLERY.map((item) => (
-              <div key={item.id} className="rounded-3xl overflow-hidden border border-white/10 bg-white/5">
-                <img 
-                  src={item.imageUrl} 
-                  alt={item.alt}
-                  className="w-full h-auto object-cover"
-                  referrerPolicy="no-referrer"
-                />
+      {/* Client Gallery Sections - Modern Grid */}
+      {[
+        { title: "Lentimorgan Travels", gallery: LENTIMORGAN_GALLERY, color: "brand-red" },
+        { title: "Melisstorez", gallery: MELISSTOREZ_GALLERY, color: "brand-red" },
+        { title: "Earthic Energy Ltd", gallery: EARTHIC_ENERGY_GALLERY, color: "brand-red" }
+      ].map((section, idx) => (
+        <section key={idx} className="py-32 border-t border-white/5">
+          <div className="container mx-auto px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
+              <div className="max-w-2xl">
+                <div className="text-brand-red font-black uppercase tracking-[0.4em] text-[10px] mb-4">Brand Identity Case Study</div>
+                <h2 className="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9]">
+                  {section.title}
+                </h2>
               </div>
-            ))}
+              <div className="w-32 h-[1px] bg-white/10 hidden md:block" />
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+              {section.gallery.map((item, i) => (
+                <motion.div 
+                  key={item.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="rounded-[60px] overflow-hidden border border-white/10 bg-white/5 group relative"
+                >
+                  <img 
+                    src={item.imageUrl} 
+                    alt={item.alt}
+                    className="w-full h-auto object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 ease-out"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute inset-0 bg-brand-red/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
 
-      {/* Melisstorez Gallery Section */}
-      <section className="py-24 border-t border-white/10">
+      {/* Web Development Section - Clean List */}
+      <section className="py-32 bg-white text-brand-dark">
         <div className="container mx-auto px-6">
-          <div className="mb-16">
-            <h2 className="text-4xl md:text-6xl font-black uppercase mb-4">Brand Identity Design for melisstorez</h2>
-            <div className="w-24 h-1 bg-brand-red rounded-full" />
+          <div className="mb-24">
+            <div className="text-brand-red font-black uppercase tracking-[0.4em] text-[10px] mb-4">Engineering Excellence</div>
+            <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-none">
+              Web <br />
+              <span className="text-brand-red">Development.</span>
+            </h2>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {MELISSTOREZ_GALLERY.map((item) => (
-              <div key={item.id} className="rounded-3xl overflow-hidden border border-white/10 bg-white/5">
-                <img 
-                  src={item.imageUrl} 
-                  alt={item.alt}
-                  className="w-full h-auto object-cover"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Earthic Energy Gallery Section */}
-      <section className="py-24 border-t border-white/10">
-        <div className="container mx-auto px-6">
-          <div className="mb-16">
-            <h2 className="text-4xl md:text-6xl font-black uppercase mb-4">Social Media Content Design for Earthic Energy Ltd</h2>
-            <div className="w-24 h-1 bg-brand-red rounded-full" />
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {EARTHIC_ENERGY_GALLERY.map((item) => (
-              <div key={item.id} className="rounded-3xl overflow-hidden border border-white/10 bg-white/5">
-                <img 
-                  src={item.imageUrl} 
-                  alt={item.alt}
-                  className="w-full h-auto object-cover"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Web Development Section */}
-      <section className="py-24 border-t border-white/10">
-        <div className="container mx-auto px-6">
-          <div className="mb-16">
-            <h2 className="text-4xl md:text-6xl font-black uppercase mb-4">Web Development Projects</h2>
-            <div className="w-24 h-1 bg-brand-red rounded-full" />
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             {WEB_DEVELOPMENT_CLIENTS.map((client) => (
               <motion.div 
                 key={client.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="bg-white/5 rounded-[40px] p-10 border border-white/10 hover:border-brand-red/30 transition-all group"
+                className="group border-b border-gray-100 pb-16 last:border-0"
               >
-                <div className="flex flex-col md:flex-row items-center gap-8">
-                  <div className="w-32 h-32 bg-white rounded-3xl p-4 flex items-center justify-center overflow-hidden shrink-0 group-hover:scale-105 transition-transform duration-500">
+                <div className="flex flex-col md:flex-row items-start gap-12">
+                  <div className="w-24 h-24 bg-gray-50 rounded-[30px] p-6 flex items-center justify-center overflow-hidden shrink-0 group-hover:bg-brand-red/5 transition-colors">
                     <img 
                       src={client.logoUrl} 
                       alt={client.title}
-                      className="w-full h-full object-contain"
+                      className="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all"
                       referrerPolicy="no-referrer"
                     />
                   </div>
-                  <div className="flex-1 text-center md:text-left">
-                    <h3 className="text-2xl font-bold mb-3">{client.title}</h3>
-                    <p className="text-gray-400 mb-6 leading-relaxed">
+                  <div className="flex-1">
+                    <h3 className="text-3xl font-black uppercase tracking-tighter mb-4">{client.title}</h3>
+                    <p className="text-gray-500 mb-8 leading-relaxed text-lg font-medium">
                       {client.description}
                     </p>
                     <a 
                       href={client.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-brand-red font-black uppercase tracking-widest text-sm hover:gap-4 transition-all"
+                      className="inline-flex items-center gap-4 text-brand-dark font-black uppercase tracking-[0.2em] text-[10px] group-hover:text-brand-red transition-colors"
                     >
-                      Visit Website <ExternalLink size={16} />
+                      Explore Project <ExternalLink size={14} />
                     </a>
                   </div>
                 </div>
@@ -385,25 +321,26 @@ export const PortfolioPage = () => {
         </div>
       </section>
 
-      {/* Portfolio Categories Section */}
-      <section className="py-24 bg-white/5">
+      {/* Portfolio Categories Section - Dynamic Grid */}
+      <section className="py-32 bg-[#0a0a0a]">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-            <div>
-              <h2 className="text-4xl md:text-6xl font-black uppercase mb-4">My Work</h2>
-              <p className="text-gray-400 max-w-md">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-12">
+            <div className="max-w-xl">
+              <div className="text-brand-red font-black uppercase tracking-[0.4em] text-[10px] mb-4">The Archive</div>
+              <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-none mb-8">Selected <br />Works.</h2>
+              <p className="text-xl text-gray-500 leading-relaxed font-medium">
                 Explore my projects categorized by service type. Each piece is crafted with precision and purpose.
               </p>
             </div>
-            <div className="flex flex-wrap gap-4 justify-end">
+            <div className="flex flex-wrap gap-3 justify-end">
               {PORTFOLIO_CATEGORIES.map((cat) => (
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-6 py-2 rounded-full text-sm font-bold transition-all ${
+                  className={`px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${
                     activeCategory === cat.id 
-                      ? 'bg-brand-red text-white' 
-                      : 'bg-white/10 text-gray-400 hover:bg-white/20'
+                      ? 'bg-brand-red text-white shadow-2xl shadow-brand-red/20' 
+                      : 'bg-white/5 text-gray-500 hover:bg-white/10'
                   }`}
                 >
                   {cat.title}
@@ -414,7 +351,7 @@ export const PortfolioPage = () => {
 
           <motion.div 
             layout
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-10"
           >
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project) => (
@@ -424,26 +361,33 @@ export const PortfolioPage = () => {
           </motion.div>
 
           {filteredProjects.length === 0 && (
-            <div className="text-center py-20 bg-white/5 rounded-3xl border border-dashed border-white/10">
-              <p className="text-gray-500">No projects found in this category yet.</p>
+            <div className="text-center py-32 bg-white/5 rounded-[60px] border border-dashed border-white/10">
+              <p className="text-gray-500 font-medium italic">No projects found in this category yet.</p>
             </div>
           )}
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-32">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-5xl md:text-7xl font-black uppercase mb-8">
-            Let's create something<br />
-            <span className="text-brand-red">Legendary</span> together.
-          </h2>
-          <Link 
-            to="/contact"
-            className="inline-flex items-center gap-4 bg-brand-red text-white px-12 py-6 rounded-full text-xl font-black hover:scale-105 transition-transform shadow-2xl shadow-brand-red/20"
+      {/* CTA Section - Minimalist & Bold */}
+      <section className="py-48 relative overflow-hidden">
+        <div className="absolute inset-0 bg-brand-red opacity-[0.02]" />
+        <div className="container mx-auto px-6 text-center relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
           >
-            Start A Project <ChevronRight size={24} />
-          </Link>
+            <h2 className="text-[6rem] md:text-[12rem] font-black uppercase tracking-tighter leading-[0.8] mb-16">
+              Let's build <br />
+              <span className="text-brand-red">Legendary.</span>
+            </h2>
+            <Link 
+              to="/contact"
+              className="inline-flex items-center gap-6 bg-white text-brand-dark px-16 py-8 rounded-full text-xs font-black uppercase tracking-[0.3em] hover:bg-brand-red hover:text-white transition-all hover:scale-105 shadow-2xl"
+            >
+              Start A Project <ChevronRight size={20} />
+            </Link>
+          </motion.div>
         </div>
       </section>
     </div>
