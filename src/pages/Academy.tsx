@@ -17,7 +17,7 @@ export const Academy = () => {
       title: 'Visual Identity Mastery',
       duration: '6 Weeks',
       level: 'Intermediate',
-      description: 'A deep dive into brand strategy, typography, and professional design principles for non-designers.',
+      description: 'A deep dive into brand strategy, typography, and professional engineering-led design principles for non-engineers.',
       icon: BookOpen,
       color: 'bg-brand-blue'
     },

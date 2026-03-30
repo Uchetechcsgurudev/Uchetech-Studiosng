@@ -131,14 +131,14 @@ export const PortfolioPage = () => {
                   Engineering high-performance digital ecosystems for ambitious brands across Africa and beyond.
                 </p>
                 
-                <div className="flex flex-wrap gap-8 md:gap-12">
+                <div className="flex flex-wrap gap-6 md:gap-12">
                   <div>
-                    <div className="text-4xl md:text-5xl font-black text-brand-red mb-2">150+</div>
-                    <div className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Projects Delivered</div>
+                    <div className="text-3xl md:text-5xl font-black text-brand-red mb-1 md:mb-2">150+</div>
+                    <div className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Projects Delivered</div>
                   </div>
                   <div>
-                    <div className="text-4xl md:text-5xl font-black text-brand-red mb-2">5+</div>
-                    <div className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Years Experience</div>
+                    <div className="text-3xl md:text-5xl font-black text-brand-red mb-1 md:mb-2">5+</div>
+                    <div className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Years Experience</div>
                   </div>
                 </div>
               </div>

@@ -5,7 +5,7 @@ import { Newsletter } from './Newsletter';
 
 export const Footer = () => {
   return (
-    <footer className="bg-brand-dark text-white pt-20 pb-10">
+    <footer className="bg-brand-deep text-white pt-20 pb-10">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div>
@@ -23,27 +23,27 @@ export const Footer = () => {
                 <span className="absolute inset-0 flex items-center justify-center text-white font-black text-xs">US</span>
               </div>
               <h4 className="text-2xl font-extrabold tracking-tighter">
-                Uchetech<span className="text-brand-blue"> Studiosng</span>.
+                Uchetech<span className="text-brand-primary"> Studiosng</span>.
               </h4>
             </Link>
             <p className="text-gray-400 leading-relaxed mb-6">
               Engineering digital success for Wedding Planners, Fashion Brands, and Educational SMEs through branding, development, and strategic growth.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-blue transition-all">
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-primary transition-all">
                 <Instagram size={20} />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-blue transition-all">
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-primary transition-all">
                 <Linkedin size={20} />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-blue transition-all">
+              <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-primary transition-all">
                 <Twitter size={20} />
               </a>
             </div>
           </div>
           
           <div>
-            <h5 className="text-brand-gold font-bold uppercase tracking-widest text-sm mb-6">Quick Links</h5>
+            <h5 className="text-brand-primary font-bold uppercase tracking-widest text-sm mb-6">Quick Links</h5>
             <ul className="space-y-4">
               <li><Link to="/" className="text-gray-400 hover:text-white transition-colors">Home</Link></li>
               <li><Link to="/jobs" className="text-gray-400 hover:text-white transition-colors">Our Jobs</Link></li>
@@ -56,7 +56,7 @@ export const Footer = () => {
           </div>
           
           <div>
-            <h5 className="text-brand-gold font-bold uppercase tracking-widest text-sm mb-6">Contact</h5>
+            <h5 className="text-brand-primary font-bold uppercase tracking-widest text-sm mb-6">Contact</h5>
             <ul className="space-y-4">
               <li>
                 <a href="https://wa.me/2347040996704" className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors">

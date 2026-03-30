@@ -275,17 +275,17 @@ export const SKILLS = [
   'Web Design', 'Web Applications', 'Software Development'
 ];
 
-export const BIO = `I am a passionate and dedicated graphic and web designer with 7+ years of professional experience, specializing in creating visually compelling and strategically effective designs and tools for businesses, organizations, and companies.
+export const BIO = `I am a passionate and dedicated Engineering Partner with 7+ years of professional experience, specializing in creating visually compelling and strategically engineered solutions for businesses, organizations, and companies.
 
-Over the years, I've had the privilege of helping multiple brands and startups elevate their presence with designs that not only stand out but also boost engagement and increase sales.
+Over the years, I've had the privilege of helping multiple brands and startups elevate their presence with systems that not only stand out but also boost engagement and increase sales through robust engineering.
 
-Every project I take on is approached with a commitment to delivering high-quality, impactful results, with meticulous attention to detail and refined aesthetics.
+Every project I take on is approached with a commitment to delivering high-quality, impactful results, with meticulous attention to detail and refined aesthetics backed by engineering principles.
 
-I thrive on transforming complex ideas into clear, engaging visual solutions, whether through branding, logo design, social media content or web applications and softwares.`;
+I thrive on transforming complex ideas into clear, engaging digital solutions, whether through branding, strategic identity, or full-scale web applications and software systems.`;
 
 export const USER_INFO = {
   name: 'Ikechukwu Uche Jemimah',
-  title: 'Graphic & Web Designer',
+  title: 'Engineering Partner',
   imageUrl: 'https://i.ibb.co/pBNXymTD/643924675-2121597138655956-2305447218069450719-n.jpg',
   yearsOfExperience: '7+'
 };

@@ -90,7 +90,7 @@ export const Hero = () => {
           className="relative max-w-5xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-gray-100"
         >
           <img 
-            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200" 
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=60&w=1200" 
             alt="Uchetech Studiosng Work" 
             className="w-full h-auto"
             referrerPolicy="no-referrer"

@@ -140,25 +140,25 @@ export const WhyChooseUs = () => (
           </div>
         </motion.div>
         
-        <div className="grid grid-cols-2 gap-6">
-          <div className="space-y-6">
-            <div className="bg-brand-dark text-white p-8 rounded-[40px] aspect-square flex flex-col justify-end">
-              <Users size={40} className="mb-6 text-brand-blue" />
-              <h4 className="text-2xl font-bold">Community Driven</h4>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+          <div className="space-y-4 md:space-y-6">
+            <div className="bg-brand-dark text-white p-6 md:p-8 rounded-[40px] aspect-square flex flex-col justify-end">
+              <Users size={32} className="mb-4 md:mb-6 text-brand-blue" />
+              <h4 className="text-xl md:text-2xl font-bold">Community Driven</h4>
             </div>
-            <div className="bg-brand-blue p-8 rounded-[40px] aspect-[4/5] flex flex-col justify-end text-white">
-              <h4 className="text-3xl font-black uppercase leading-none mb-4">98% Retention</h4>
-              <p className="opacity-80 text-sm">Our clients stay with us because we deliver consistent results.</p>
+            <div className="bg-brand-blue p-6 md:p-8 rounded-[40px] aspect-[4/5] flex flex-col justify-end text-white">
+              <h4 className="text-2xl md:text-3xl font-black uppercase leading-none mb-3 md:mb-4">98% Retention</h4>
+              <p className="opacity-80 text-xs md:text-sm">Our clients stay with us because we deliver consistent results.</p>
             </div>
           </div>
-          <div className="space-y-6 pt-12">
-            <div className="bg-brand-gold p-8 rounded-[40px] aspect-[4/5] flex flex-col justify-end text-brand-dark">
-              <h4 className="text-3xl font-black uppercase leading-none mb-4">150+ Brands</h4>
-              <p className="opacity-80 text-sm">From startups to established enterprises across Africa.</p>
+          <div className="space-y-4 md:space-y-6 sm:pt-12">
+            <div className="bg-brand-gold p-6 md:p-8 rounded-[40px] aspect-[4/5] flex flex-col justify-end text-brand-dark">
+              <h4 className="text-2xl md:text-3xl font-black uppercase leading-none mb-3 md:mb-4">150+ Brands</h4>
+              <p className="opacity-80 text-xs md:text-sm">From startups to established enterprises across Africa.</p>
             </div>
-            <div className="bg-white p-8 rounded-[40px] aspect-square flex flex-col justify-end border border-gray-100 shadow-xl">
-              <TrendingUp size={40} className="mb-6 text-brand-red" />
-              <h4 className="text-2xl font-bold text-brand-dark">Scalable Solutions</h4>
+            <div className="bg-white p-6 md:p-8 rounded-[40px] aspect-square flex flex-col justify-end border border-gray-100 shadow-xl">
+              <TrendingUp size={32} className="mb-4 md:mb-6 text-brand-red" />
+              <h4 className="text-xl md:text-2xl font-bold text-brand-dark">Scalable Solutions</h4>
             </div>
           </div>
         </div>

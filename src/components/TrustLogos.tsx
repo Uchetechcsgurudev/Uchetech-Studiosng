@@ -35,6 +35,8 @@ export const TrustLogos = () => {
                 alt={logo.name} 
                 className="max-w-full max-h-full object-contain"
                 referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
               />
             </motion.div>
           ))}
