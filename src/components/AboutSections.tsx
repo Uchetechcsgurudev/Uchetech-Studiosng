@@ -7,8 +7,8 @@ const VALUES = [
     icon: Shield,
     title: 'Precision Engineering',
     description: 'We don\'t just build; we engineer. Every pixel and line of code is optimized for performance and scalability.',
-    color: 'text-blue-500',
-    bg: 'bg-blue-50'
+    color: 'text-brand-blue',
+    bg: 'bg-brand-blue/10'
   },
   {
     icon: Zap,
@@ -28,8 +28,8 @@ const VALUES = [
     icon: Heart,
     title: 'Client Centric',
     description: 'We treat your business like our own, providing personalized strategies and 24/7 support.',
-    color: 'text-emerald-500',
-    bg: 'bg-emerald-50'
+    color: 'text-brand-red',
+    bg: 'bg-brand-red/10'
   }
 ];
 

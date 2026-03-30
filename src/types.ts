@@ -1,14 +1,14 @@
 export interface Project {
   id: string;
   title: string;
-  category: string;
-  imageUrl: string;
-  tools: string[];
-  challenge: string;
-  solution: string;
-  description: string;
   tags: string[];
+  description: string;
+  imageUrl: string;
+  category: string;
   caseStudyUrl?: string;
+  challenge?: string;
+  solution?: string;
+  tools?: string[];
 }
 
 export interface Service {

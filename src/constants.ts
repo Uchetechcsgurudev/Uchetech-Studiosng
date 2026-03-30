@@ -7,7 +7,10 @@ export const PROJECTS: Project[] = [
     tags: ['EdTech', 'Branding', 'Web Dev'],
     description: 'A comprehensive digital ecosystem empowering parents and educators. We engineered a resource-rich platform for early childhood development, featuring interactive tools and a vibrant community library.',
     imageUrl: 'https://i.ibb.co/YFKZPjJH/IMG-20250716-WA0023-removebg-preview.png',
-    category: 'brand-identity'
+    category: 'brand-identity',
+    challenge: 'Creating a visual language that speaks to both children\'s wonder and parents\' trust.',
+    solution: 'Developed a vibrant, friendly identity with a robust digital library for educational resources.',
+    tools: ['Adobe Illustrator', 'Figma', 'Next.js']
   },
   {
     id: 'md-care',
@@ -15,7 +18,10 @@ export const PROJECTS: Project[] = [
     tags: ['Healthcare', 'Service Design'],
     description: 'We developed a professional digital presence for MD CARE, focusing on trust, accessibility, and seamless service coordination for healthcare staffing and care management.',
     imageUrl: 'https://i.ibb.co/C3nH78Np/MD-CARE12143.png',
-    category: 'brand-identity'
+    category: 'brand-identity',
+    challenge: 'Communicating reliability and empathy in a high-stakes healthcare environment.',
+    solution: 'A clean, professional brand system with a focus on user-centric service coordination.',
+    tools: ['Figma', 'Adobe Photoshop']
   },
   {
     id: 'nurture-future',
@@ -23,7 +29,10 @@ export const PROJECTS: Project[] = [
     tags: ['Non-Profit', 'Social Impact'],
     description: 'A brand identity and digital platform designed to amplify social impact. We created a visual system that communicates hope, growth, and sustainable community development.',
     imageUrl: 'https://i.ibb.co/60gqCZZC/Whats-App-Image-2025-08-16-at-11-58-10-PM.jpg',
-    category: 'brand-identity'
+    category: 'brand-identity',
+    challenge: 'Designing a brand that resonates with global donors while remaining local in impact.',
+    solution: 'A visual system centered on growth, using organic shapes and a hopeful color palette.',
+    tools: ['Adobe Illustrator', 'Corel Draw']
   },
   {
     id: 'kay-tech',
@@ -31,15 +40,32 @@ export const PROJECTS: Project[] = [
     tags: ['Tech', 'Software Solutions'],
     description: 'Engineering excellence for a rising tech powerhouse. We delivered a modern, high-performance web experience that showcases their cutting-edge software and hardware solutions.',
     imageUrl: 'https://i.ibb.co/NgRqmr0c/Screenshot-20250817-001950.png',
-    category: 'brand-identity'
+    category: 'brand-identity',
+    challenge: 'Positioning a local tech firm as a global competitor through high-end design.',
+    solution: 'A sleek, tech-forward identity with a high-performance digital showcase.',
+    tools: ['Figma', 'VS Code', 'React']
   },
   {
     id: 'deheritage',
-    title: 'Deheritage Event',
+    title: 'Deheritage Brand Identity',
     tags: ['Events', 'Luxury Branding'],
-    description: 'Visual identity and digital management for premium event planning. We created an elegant brand system that reflects sophistication and flawless execution.',
+    description: 'A premium visual identity system for Deheritage, focusing on cultural legacy and modern elegance.',
     imageUrl: 'https://i.ibb.co/bjX7RXg3/DGER-removebg-preview.png',
-    category: 'brand-identity'
+    category: 'brand-identity',
+    challenge: 'Creating a timeless mark that resonates with heritage while appearing contemporary.',
+    solution: 'Developed a sophisticated logo and color palette that balances tradition with modern design principles.',
+    tools: ['Adobe Illustrator', 'Figma']
+  },
+  {
+    id: 'privacy-masters',
+    title: 'Privacy Masters Limited',
+    tags: ['Branding', 'Data Privacy'],
+    description: 'Corporate identity design for a leading data privacy and security firm.',
+    imageUrl: 'https://i.ibb.co/vx4XBfRw/dzrgrgffvz.png',
+    category: 'brand-identity',
+    challenge: 'Communicating trust, security, and professional authority through visual design.',
+    solution: 'Utilized bold typography and a secure color scheme to establish a strong market presence.',
+    tools: ['Illustrator', 'CorelDraw']
   },
   {
     id: 'logo-1',
@@ -47,7 +73,10 @@ export const PROJECTS: Project[] = [
     tags: ['Logo', 'Minimalist'],
     description: 'A sleek, modern logo for a tech startup.',
     imageUrl: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&q=80&w=800',
-    category: 'logo-design'
+    category: 'logo-design',
+    challenge: 'Simplifying complex tech concepts into a single, memorable mark.',
+    solution: 'A minimalist geometric icon that represents connectivity and speed.',
+    tools: ['Adobe Illustrator', 'Figma']
   },
   {
     id: 'flyer-1',
@@ -55,7 +84,10 @@ export const PROJECTS: Project[] = [
     tags: ['Flyer', 'Event'],
     description: 'Vibrant flyer for a music festival.',
     imageUrl: 'https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?auto=format&fit=crop&q=80&w=800',
-    category: 'flyer-design'
+    category: 'flyer-design',
+    challenge: 'Capturing the energy of a live music event in a static medium.',
+    solution: 'Used high-contrast colors and dynamic typography to create a sense of rhythm.',
+    tools: ['Photoshop', 'InDesign']
   },
   {
     id: 'ppt-1',
@@ -63,7 +95,10 @@ export const PROJECTS: Project[] = [
     tags: ['PowerPoint', 'Corporate'],
     description: 'Professional PowerPoint design for a corporate pitch.',
     imageUrl: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800',
-    category: 'powerpoint-design'
+    category: 'powerpoint-design',
+    challenge: 'Presenting dense data in a way that is engaging and easy to digest.',
+    solution: 'A clean, modular slide system with custom data visualizations.',
+    tools: ['PowerPoint', 'Illustrator']
   },
   {
     id: 'profile-1',
@@ -71,7 +106,10 @@ export const PROJECTS: Project[] = [
     tags: ['Print', 'Branding'],
     description: 'Elegant company profile design for a real estate firm.',
     imageUrl: 'https://images.unsplash.com/photo-1586717791821-3f44a563dc4c?auto=format&fit=crop&q=80&w=800',
-    category: 'company-profile'
+    category: 'company-profile',
+    challenge: 'Establishing a sense of luxury and permanence for a property developer.',
+    solution: 'A high-end editorial layout with premium photography and refined typography.',
+    tools: ['InDesign', 'Photoshop']
   },
   {
     id: 'proposal-1',
@@ -79,7 +117,10 @@ export const PROJECTS: Project[] = [
     tags: ['Document', 'Professional'],
     description: 'Winning project proposal design for a construction company.',
     imageUrl: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=800',
-    category: 'proposal-work'
+    category: 'proposal-work',
+    challenge: 'Creating a document that is both technically detailed and visually persuasive.',
+    solution: 'A structured, professional layout that highlights key milestones and expertise.',
+    tools: ['InDesign', 'Word']
   },
   {
     id: 'flyer-2',
@@ -87,7 +128,10 @@ export const PROJECTS: Project[] = [
     tags: ['Flyer', 'Marketing'],
     description: 'Sleek flyer design for a new smartphone launch.',
     imageUrl: 'https://images.unsplash.com/photo-1626785774625-ddc7c82a1e5e?auto=format&fit=crop&q=80&w=800',
-    category: 'flyer-design'
+    category: 'flyer-design',
+    challenge: 'Highlighting key product features without cluttering the design.',
+    solution: 'A minimalist approach focusing on the product\'s sleek form and core benefits.',
+    tools: ['Photoshop', 'Illustrator']
   },
   {
     id: 'logo-2',
@@ -95,7 +139,10 @@ export const PROJECTS: Project[] = [
     tags: ['Logo', 'Green'],
     description: 'Organic logo design for a sustainable fashion brand.',
     imageUrl: 'https://images.unsplash.com/photo-1572044162444-ad60f128bde7?auto=format&fit=crop&q=80&w=800',
-    category: 'logo-design'
+    category: 'logo-design',
+    challenge: 'Avoiding eco-clichés while still communicating sustainability.',
+    solution: 'An abstract mark inspired by natural growth patterns and circularity.',
+    tools: ['Adobe Illustrator']
   },
   {
     id: 'ppt-2',
@@ -103,7 +150,10 @@ export const PROJECTS: Project[] = [
     tags: ['PowerPoint', 'Startup'],
     description: 'High-impact presentation for a Series A funding round.',
     imageUrl: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=800',
-    category: 'powerpoint-design'
+    category: 'powerpoint-design',
+    challenge: 'Telling a compelling growth story that justifies a high valuation.',
+    solution: 'A narrative-driven deck with clear, high-impact data visualizations.',
+    tools: ['PowerPoint', 'Figma']
   },
   {
     id: 'profile-2',
@@ -111,7 +161,10 @@ export const PROJECTS: Project[] = [
     tags: ['Print', 'Corporate'],
     description: 'Comprehensive annual report design for a multinational corporation.',
     imageUrl: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800',
-    category: 'company-profile'
+    category: 'company-profile',
+    challenge: 'Organizing complex financial data into a readable and brand-aligned document.',
+    solution: 'A clean, grid-based layout with clear hierarchy and consistent branding.',
+    tools: ['InDesign', 'Excel']
   },
   {
     id: 'genius-child-web-project',
@@ -119,7 +172,10 @@ export const PROJECTS: Project[] = [
     tags: ['Web Development', 'Education', 'Next.js'],
     description: 'A comprehensive digital ecosystem for early childhood development.',
     imageUrl: 'https://i.ibb.co/YFKZPjJH/IMG-20250716-WA0023-removebg-preview.png',
-    category: 'web-development'
+    category: 'web-development',
+    challenge: 'Building a complex educational portal that remains intuitive for busy parents.',
+    solution: 'A high-performance Next.js application with a custom CMS for resource management.',
+    tools: ['Next.js', 'Tailwind CSS', 'Figma']
   },
   {
     id: 'fezgee-fashion-web-project',
@@ -127,7 +183,10 @@ export const PROJECTS: Project[] = [
     tags: ['Web Development', 'Fashion', 'React'],
     description: 'A modern platform for fashion education and showcase.',
     imageUrl: 'https://i.ibb.co/rGCGk8tp/480281551-1245641393739590-8295610538218086732-n.jpg',
-    category: 'web-development'
+    category: 'web-development',
+    challenge: 'Showcasing high-fashion aesthetics while maintaining fast load times.',
+    solution: 'A visually rich but optimized React platform with seamless navigation.',
+    tools: ['React', 'Framer Motion', 'Tailwind CSS']
   },
   {
     id: 'fosea-web-project',
@@ -135,15 +194,54 @@ export const PROJECTS: Project[] = [
     tags: ['Web Development', 'Sustainability', 'Environment'],
     description: 'Pioneers of Sustainable Planet - A digital platform for environmental advocacy.',
     imageUrl: 'https://i.ibb.co/RktmWX7X/logof-1.png',
-    category: 'web-development'
+    category: 'web-development',
+    challenge: 'Creating an impactful digital presence for environmental advocacy.',
+    solution: 'A clean, nature-inspired design with robust content management for advocacy news.',
+    tools: ['WordPress', 'PHP', 'Custom CSS']
   },
   {
     id: 'jamanda-web-project',
     title: 'JAMANDA LUXURY HUB',
     tags: ['Web Development', 'Beauty', 'Luxury'],
-    description: 'We created a space where beauty meets relaxation, and every client is treated like royalty. From luxury pedicures to flawless lashes and intimate wellness products, everything we offer is designed to help you feel confident, clean, and completely taken care of.',
+    description: 'We created a space where beauty meets relaxation, and every client is treated like royalty.',
     imageUrl: 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&q=80&w=800',
-    category: 'web-development'
+    category: 'web-development',
+    challenge: 'Translating an in-person luxury experience into a digital interface.',
+    solution: 'A high-end, minimalist web experience with integrated booking systems.',
+    tools: ['React', 'Tailwind CSS', 'Figma']
+  },
+  {
+    id: 'lentimorgan-travels',
+    title: 'Lentimorgan Travels',
+    tags: ['Branding', 'Travel', 'Identity'],
+    description: 'A premium brand identity for a global travel logistics firm. We engineered a visual system that communicates reliability, global reach, and seamless travel experiences.',
+    imageUrl: 'https://i.ibb.co/3ywSpfR7/LENTIMORGAN-page-0001.jpg',
+    category: 'brand-identity',
+    challenge: 'Developing a trustworthy visual language for a high-stakes international travel brand.',
+    solution: 'A sophisticated brand system with a focus on clarity, trust, and professional authority.',
+    tools: ['Adobe Illustrator', 'Corel Draw', 'Figma']
+  },
+  {
+    id: 'melisstorez',
+    title: 'Melisstorez',
+    tags: ['Branding', 'Retail', 'Fashion'],
+    description: 'Modern retail identity for a growing fashion brand. We created a vibrant and memorable visual system that resonates with a style-conscious audience.',
+    imageUrl: 'https://i.ibb.co/21WjSk00/melisstorez-page-0001.jpg',
+    category: 'brand-identity',
+    challenge: 'Creating a stand-out retail brand in a highly competitive fashion market.',
+    solution: 'A bold, elegant identity system that balances modern aesthetics with retail functionality.',
+    tools: ['Adobe Illustrator', 'Photoshop']
+  },
+  {
+    id: 'earthic-energy',
+    title: 'Earthic Energy Ltd',
+    tags: ['Branding', 'Energy', 'Sustainability'],
+    description: 'A robust corporate identity for a sustainable energy pioneer. We engineered a visual language that reflects innovation, reliability, and environmental stewardship.',
+    imageUrl: 'https://i.ibb.co/23m9rsLw/EARTHIC-ENERGY-page-0001.jpg',
+    category: 'brand-identity',
+    challenge: 'Positioning a sustainable energy firm as a modern, high-tech engineering leader.',
+    solution: 'A clean, tech-forward brand system centered on innovation and sustainability.',
+    tools: ['Figma', 'Adobe Illustrator', 'Corel Draw']
   }
 ];
 
@@ -260,19 +358,19 @@ export const EARTHIC_ENERGY_GALLERY: GalleryItem[] = [
 ];
 
 export const PORTFOLIO_CATEGORIES = [
-  { id: 'brand-identity', title: 'Brand Identity Design' },
-  { id: 'logo-design', title: 'Logo Design' },
-  { id: 'flyer-design', title: 'Flyer Design' },
-  { id: 'powerpoint-design', title: 'Power Point Design' },
-  { id: 'company-profile', title: 'Company Profile Design' },
+  { id: 'brand-identity', title: 'Brand Identity Engineering' },
+  { id: 'logo-design', title: 'Logo Engineering' },
+  { id: 'flyer-design', title: 'Flyer Engineering' },
+  { id: 'powerpoint-design', title: 'Power Point Engineering' },
+  { id: 'company-profile', title: 'Company Profile Engineering' },
   { id: 'proposal-work', title: 'Proposal Work' },
   { id: 'web-development', title: 'Web Development' },
 ];
 
 export const SKILLS = [
-  'Logo design', 'Branding', 'Video editing', 'Social media designs',
-  'Flyer designs', 'Music or movie posters', 'Event souvenir designs',
-  'Web Design', 'Web Applications', 'Software Development'
+  'Logo Engineering', 'Branding', 'Video editing', 'Social media engineering',
+  'Flyer engineering', 'Music or movie posters', 'Event souvenir engineering',
+  'Web Engineering', 'Web Applications', 'Software Development'
 ];
 
 export const BIO = `I am a passionate and dedicated Engineering Partner with 7+ years of professional experience, specializing in creating visually compelling and strategically engineered solutions for businesses, organizations, and companies.

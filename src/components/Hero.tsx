@@ -25,59 +25,69 @@ export const Hero = () => {
   }, []);
 
   return (
-    <section id="home" className="pt-40 pb-20 overflow-hidden bg-white">
+    <section id="home" className="pt-40 pb-20 overflow-hidden bg-[#0a0a0a] text-white">
       <div className="container mx-auto px-6 text-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1 }}
+          className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-white/5 border border-white/10 mb-12"
+        >
+          <div className="w-2 h-2 rounded-full bg-brand-red animate-pulse" />
+          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-red">Available for 2026 Projects</span>
+        </motion.div>
+
         <motion.h1 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[0.9] mb-8 text-balance"
+          className="text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[0.85] mb-12 text-balance uppercase"
         >
           We Build <br className="md:hidden" />
           <div className="inline-block relative h-[1.1em] align-top overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.span
                 key={words[index]}
-                initial={{ y: 40, opacity: 0 }}
+                initial={{ y: 60, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -40, opacity: 0 }}
+                exit={{ y: -60, opacity: 0 }}
                 transition={{ duration: 0.5, ease: "easeInOut" }}
-                className="inline-block text-brand-blue"
+                className="inline-block text-brand-red"
               >
                 {words[index]}
               </motion.span>
             </AnimatePresence>
           </div>
           <br />
-          <span className="text-brand-dark">That Scale Business.</span>
+          <span className="text-white">That Scale.</span>
         </motion.h1>
         
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-12 text-balance"
+          className="text-lg md:text-2xl text-gray-400 max-w-3xl mx-auto mb-16 text-balance font-medium leading-relaxed"
         >
-          Engineering growth for SMEs. We help Wedding/Event Planners, Fashion Brands, and Educational Platforms start, grow, and scale with precision.
+          Strategic Design & Engineering for high-growth SMEs. We help visionary brands start, grow, and scale with precision and aesthetic excellence.
         </motion.p>
         
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="flex flex-col sm:flex-row justify-center gap-6 mb-20 items-center"
+          className="flex flex-col sm:flex-row justify-center gap-8 mb-24 items-center"
         >
           <Magnetic>
             <Link 
               to="/portfolio" 
               onClick={() => trackEvent('Engagement', 'Click', 'View Our Work')}
-              className="bg-brand-dark text-white px-10 py-4 rounded-full font-bold hover:bg-brand-blue transition-all shadow-xl hover:shadow-brand-blue/30 block"
+              className="bg-brand-red text-brand-dark px-12 py-5 rounded-full font-black uppercase tracking-widest text-xs hover:bg-white transition-all shadow-2xl shadow-brand-red/20 block"
             >
-              View Our Work
+              View Portfolio
             </Link>
           </Magnetic>
           <Magnetic>
-            <Link to="/contact" className="border-2 border-brand-dark text-brand-dark px-10 py-4 rounded-full font-bold hover:bg-brand-dark hover:text-white transition-all block">
+            <Link to="/contact" className="border border-white/20 text-white px-12 py-5 rounded-full font-black uppercase tracking-widest text-xs hover:bg-white hover:text-brand-dark transition-all block">
               Get Started
             </Link>
           </Magnetic>
@@ -87,17 +97,19 @@ export const Hero = () => {
           initial={{ opacity: 0, y: 100 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.6 }}
-          className="relative max-w-5xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-gray-100"
+          className="relative max-w-6xl mx-auto rounded-[48px] overflow-hidden shadow-2xl border border-white/5 bg-white/5 p-4"
         >
-          <img 
-            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=60&w=1200" 
-            alt="Uchetech Studiosng Work" 
-            className="w-full h-auto"
-            referrerPolicy="no-referrer"
-            fetchPriority="high"
-            loading="eager"
-            decoding="async"
-          />
+          <div className="rounded-[32px] overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200" 
+              alt="Uchetech Studiosng Work" 
+              className="w-full h-auto grayscale hover:grayscale-0 transition-all duration-1000"
+              referrerPolicy="no-referrer"
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
         </motion.div>
       </div>
     </section>

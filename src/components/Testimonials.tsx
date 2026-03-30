@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Star, Quote } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { TESTIMONIALS as STATIC_TESTIMONIALS } from '../constants';
 
 export const Testimonials = () => {
@@ -24,53 +24,69 @@ export const Testimonials = () => {
   }, []);
 
   return (
-    <section id="testimonials" className="py-24 bg-brand-dark text-white overflow-hidden">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-serif mb-6">What Our Partners Say</h2>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Real results from businesses that trusted our engineering-first approach.
-          </p>
+    <section id="testimonials" className="py-24 bg-brand-dark text-white relative overflow-hidden">
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+          <div className="max-w-2xl">
+            <h2 className="text-4xl md:text-5xl font-black mb-6">
+              Trusted by businesses in <span className="text-brand-red">Nigeria & beyond.</span>
+            </h2>
+            <p className="text-gray-400 text-lg">
+              We've helped over 50+ brands scale their digital presence through precision design and engineering.
+            </p>
+          </div>
+          
+          <div className="flex items-center gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
+            <div className="flex -space-x-3">
+              {[1, 2, 3, 4].map((i) => (
+                <img
+                  key={i}
+                  src={`https://picsum.photos/seed/user${i}/100/100`}
+                  alt="Client"
+                  className="w-10 h-10 rounded-full border-2 border-brand-dark"
+                  referrerPolicy="no-referrer"
+                />
+              ))}
+              <div className="w-10 h-10 rounded-full bg-brand-red flex items-center justify-center text-[10px] font-black border-2 border-brand-dark">
+                +50
+              </div>
+            </div>
+            <div className="text-sm font-bold">Happy Clients</div>
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {testimonials.map((testimonial, index) => (
-            <motion.div 
+            <motion.div
               key={testimonial.id || index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="bg-white/5 backdrop-blur-sm p-10 rounded-[40px] border border-white/10 relative group hover:bg-white/10 transition-all duration-500"
+              transition={{ delay: index * 0.1 }}
+              className="bg-white/5 border border-white/10 p-8 rounded-[32px] hover:bg-white/10 transition-colors group"
             >
-              <Quote className="absolute top-8 right-8 text-brand-blue/20 group-hover:text-brand-blue/40 transition-colors" size={60} />
-              
               <div className="flex gap-1 mb-6">
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} size={18} className="fill-brand-gold text-brand-gold" />
+                  <Star key={i} size={16} className="fill-brand-red text-brand-red" />
                 ))}
               </div>
-
-              <p className="text-xl md:text-2xl leading-relaxed mb-10 italic text-gray-200">
+              
+              <p className="text-gray-300 mb-8 italic leading-relaxed">
                 "{testimonial.content}"
               </p>
-
-              <div className="flex items-center gap-5">
-                <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-brand-blue/30 shadow-lg">
-                  <img 
-                    src={testimonial.avatarUrl} 
-                    alt={testimonial.name}
-                    className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+              
+              <div className="flex items-center gap-4">
+                <img
+                  src={testimonial.avatarUrl}
+                  alt={testimonial.name}
+                  className="w-12 h-12 rounded-full grayscale group-hover:grayscale-0 transition-all object-cover"
+                  referrerPolicy="no-referrer"
+                />
                 <div>
-                  <h4 className="text-xl font-bold text-white">{testimonial.name}</h4>
-                  <p className="text-brand-blue text-sm font-semibold uppercase tracking-widest">
+                  <div className="font-black text-sm uppercase tracking-tight">{testimonial.name}</div>
+                  <div className="text-brand-red text-[10px] font-bold uppercase tracking-widest">
                     {testimonial.role}, {testimonial.company}
-                  </p>
+                  </div>
                 </div>
               </div>
             </motion.div>

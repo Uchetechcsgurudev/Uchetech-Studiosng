@@ -269,7 +269,7 @@ export const AdminDashboard = () => {
                   <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center">
                     <Eye size={24} />
                   </div>
-                  <span className="flex items-center gap-1 text-green-500 text-sm font-bold">
+                  <span className="flex items-center gap-1 text-brand-red text-sm font-bold">
                     <ArrowUpRight size={16} /> +12%
                   </span>
                 </div>
@@ -284,10 +284,10 @@ export const AdminDashboard = () => {
                 className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100"
               >
                 <div className="flex justify-between items-start mb-4">
-                  <div className="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand-blue/10 text-brand-blue rounded-2xl flex items-center justify-center">
                     <Users size={24} />
                   </div>
-                  <span className="flex items-center gap-1 text-green-500 text-sm font-bold">
+                  <span className="flex items-center gap-1 text-brand-red text-sm font-bold">
                     <ArrowUpRight size={16} /> +5%
                   </span>
                 </div>
@@ -323,7 +323,7 @@ export const AdminDashboard = () => {
                   <div className="w-12 h-12 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center">
                     <Clock size={24} />
                   </div>
-                  <span className="flex items-center gap-1 text-green-500 text-sm font-bold">
+                  <span className="flex items-center gap-1 text-brand-red text-sm font-bold">
                     <ArrowUpRight size={16} /> +18%
                   </span>
                 </div>
@@ -346,7 +346,7 @@ export const AdminDashboard = () => {
                       <span className="text-xs font-bold text-gray-500 uppercase">Visits</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 bg-emerald-500 rounded-full" />
+                      <div className="w-3 h-3 bg-brand-red rounded-full" />
                       <span className="text-xs font-bold text-gray-500 uppercase">Leads</span>
                     </div>
                   </div>
@@ -360,8 +360,8 @@ export const AdminDashboard = () => {
                           <stop offset="95%" stopColor="#0066FF" stopOpacity={0}/>
                         </linearGradient>
                         <linearGradient id="colorLeads" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#10b981" stopOpacity={0.1}/>
-                          <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                          <stop offset="5%" stopColor="#FF3B30" stopOpacity={0.1}/>
+                          <stop offset="95%" stopColor="#FF3B30" stopOpacity={0}/>
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
@@ -391,7 +391,7 @@ export const AdminDashboard = () => {
                       <Area 
                         type="monotone" 
                         dataKey="leads" 
-                        stroke="#10b981" 
+                        stroke="#FF3B30" 
                         strokeWidth={3}
                         fillOpacity={1} 
                         fill="url(#colorLeads)" 
@@ -475,7 +475,7 @@ export const AdminDashboard = () => {
                             <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${
                               lead.status === 'New' ? 'bg-blue-100 text-blue-600' :
                               lead.status === 'Contacted' ? 'bg-orange-100 text-orange-600' :
-                              'bg-green-100 text-green-600'
+                              'bg-brand-red/10 text-brand-red'
                             }`}>
                               {lead.status}
                             </span>
@@ -527,7 +527,7 @@ export const AdminDashboard = () => {
                   <h3 className="text-xl font-bold mb-2">System Health</h3>
                   <p className="text-white/80 text-sm mb-6">All systems are operational. Tracking is active across 12 endpoints.</p>
                   <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+                    <div className="w-2 h-2 bg-brand-red rounded-full animate-pulse" />
                     <span className="text-xs font-bold uppercase tracking-widest">Live Monitoring</span>
                   </div>
                 </div>
@@ -621,7 +621,7 @@ export const AdminDashboard = () => {
                         <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${
                           lead.status === 'New' ? 'bg-blue-100 text-blue-600' :
                           lead.status === 'Contacted' ? 'bg-orange-100 text-orange-600' :
-                          'bg-green-100 text-green-600'
+                          'bg-brand-red/10 text-brand-red'
                         }`}>
                           {lead.status}
                         </span>

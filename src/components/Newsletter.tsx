@@ -27,7 +27,7 @@ export const Newsletter = () => {
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="flex items-center gap-3 text-emerald-500 font-bold bg-emerald-500/10 p-4 rounded-xl"
+          className="flex items-center gap-3 text-brand-red font-bold bg-brand-red/10 p-4 rounded-xl"
         >
           <CheckCircle2 size={20} />
           <span>You're in! Welcome to the circle.</span>

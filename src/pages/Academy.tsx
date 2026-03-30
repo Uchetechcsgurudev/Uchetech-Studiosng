@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { GraduationCap, BookOpen, Users, Zap, ArrowRight, Star, Globe, ShieldCheck } from 'lucide-react';
 import { SEO } from '../components/SEO';
+import { Counter } from '../components/Counter';
 
 export const Academy = () => {
   const courses = [
@@ -73,7 +74,9 @@ export const Academy = () => {
                       <Users size={24} className="text-brand-red md:size-32" />
                     </div>
                     <div>
-                      <div className="text-2xl md:text-3xl font-black">500+</div>
+                      <div className="text-2xl md:text-3xl font-black">
+                        <Counter value={500} suffix="+" />
+                      </div>
                       <div className="text-[10px] font-black uppercase tracking-widest opacity-40">Alumni</div>
                     </div>
                   </div>
@@ -82,7 +85,9 @@ export const Academy = () => {
                       <Star size={24} className="text-brand-red md:size-32" />
                     </div>
                     <div>
-                      <div className="text-2xl md:text-3xl font-black">4.9/5</div>
+                      <div className="text-2xl md:text-3xl font-black">
+                        <Counter value={4.9} decimals={1} suffix="/5" />
+                      </div>
                       <div className="text-[10px] font-black uppercase tracking-widest opacity-40">Rating</div>
                     </div>
                   </div>

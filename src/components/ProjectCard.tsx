@@ -1,0 +1,79 @@
+import React from 'react';
+import { motion } from 'motion/react';
+import { useAnalytics } from '../hooks/useAnalytics';
+
+interface ProjectCardProps {
+  project: any;
+  lightMode?: boolean;
+}
+
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, lightMode = false }) => {
+  const { trackEvent } = useAnalytics();
+  
+  const textColor = lightMode ? 'text-brand-dark' : 'text-white';
+  const mutedColor = lightMode ? 'text-gray-500' : 'text-gray-400';
+  const borderColor = lightMode ? 'border-gray-100' : 'border-white/10';
+  const bgColor = lightMode ? 'bg-gray-50' : 'bg-white/5';
+  const hoverBgColor = lightMode ? 'hover:bg-gray-100' : 'hover:bg-white/10';
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="group flex flex-col h-full"
+    >
+      {/* Image Container */}
+      <div className={`aspect-[4/3] rounded-[32px] overflow-hidden relative mb-6 ${bgColor} border ${borderColor} group-hover:border-brand-red/30 transition-all duration-500`}>
+        <img 
+          src={project.imageUrl} 
+          alt={project.title}
+          className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out"
+          referrerPolicy="no-referrer"
+          loading="lazy"
+        />
+      </div>
+
+      {/* Content */}
+      <div className="flex flex-col flex-1">
+        <div className="flex items-center justify-between mb-4">
+          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-red">
+            {project.category.replace('-', ' ')}
+          </span>
+          <div className="flex gap-2">
+            {project.tools?.slice(0, 2).map((tool: string) => (
+              <span key={tool} className={`text-[8px] font-bold uppercase tracking-widest ${bgColor} border ${borderColor} px-2 py-1 rounded-md ${mutedColor}`}>
+                {tool}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <h3 className={`text-2xl md:text-3xl font-black uppercase tracking-tighter mb-3 group-hover:text-brand-red transition-colors ${textColor}`}>
+          {project.title}
+        </h3>
+        
+        <p className={`${mutedColor} text-sm mb-8 font-medium leading-relaxed line-clamp-3`}>
+          {project.description}
+        </p>
+
+        {/* Challenge & Solution Boxes */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-auto">
+          <div className={`${bgColor} border ${borderColor} rounded-2xl p-5 ${hoverBgColor} transition-colors`}>
+            <div className="text-[8px] font-black uppercase tracking-[0.3em] text-brand-red mb-2">Challenge</div>
+            <p className={`text-[11px] ${mutedColor} leading-relaxed font-medium line-clamp-3`}>
+              {project.challenge || "Engineering a solution that balances aesthetic excellence with functional performance."}
+            </p>
+          </div>
+          <div className={`${bgColor} border ${borderColor} rounded-2xl p-5 ${hoverBgColor} transition-colors`}>
+            <div className="text-[8px] font-black uppercase tracking-[0.3em] text-brand-red mb-2">Solution</div>
+            <p className={`text-[11px] ${mutedColor} leading-relaxed font-medium line-clamp-3`}>
+              {project.solution || "Developed a robust digital system centered on user experience and brand integrity."}
+            </p>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};

@@ -6,6 +6,7 @@ import { CoreValues, Journey, WhyChooseUs } from '../components/AboutSections';
 import { SEO } from '../components/SEO';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Rocket } from 'lucide-react';
+import { Counter } from '../components/Counter';
 
 export const About = () => {
   return (
@@ -51,7 +52,7 @@ export const About = () => {
                 To empower SMEs across Africa with high-performance digital assets and AI-driven strategies that level the playing field against global competitors.
               </p>
               <p className="text-xl text-gray-600 leading-relaxed mb-12">
-                We believe in the power of engineering combined with creativity. Every line of code we write and every brand we design is built to withstand the pressures of a scaling business.
+                We believe in the power of engineering combined with creativity. Every line of code we write and every brand we engineer is built to withstand the pressures of a scaling business.
               </p>
               
               <div className="flex flex-wrap gap-6">
@@ -73,31 +74,37 @@ export const About = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
               <motion.div 
                 whileHover={{ y: -10 }}
-                className="bg-blue-500/10 p-6 md:p-10 rounded-[40px] border border-blue-500/20 shadow-xl"
+                className="bg-brand-blue/10 p-6 md:p-10 rounded-[40px] border border-brand-blue/20 shadow-xl"
               >
-                <div className="text-3xl md:text-5xl font-black text-blue-600 mb-2">150+</div>
-                <div className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-blue-900/40">Projects Delivered</div>
+                <div className="text-3xl md:text-5xl font-black text-brand-blue mb-2">
+                  <Counter value={150} suffix="+" />
+                </div>
+                <div className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-brand-blue/40">Projects Delivered</div>
               </motion.div>
               <motion.div 
                 whileHover={{ y: -10 }}
-                className="bg-amber-500/10 p-6 md:p-10 rounded-[40px] border border-amber-500/20 shadow-xl sm:mt-12"
+                className="bg-brand-gold/10 p-6 md:p-10 rounded-[40px] border border-brand-gold/20 shadow-xl sm:mt-12"
               >
-                <div className="text-3xl md:text-5xl font-black text-amber-600 mb-2">98%</div>
-                <div className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-amber-900/40">Client Satisfaction</div>
+                <div className="text-3xl md:text-5xl font-black text-brand-gold mb-2">
+                  <Counter value={98} suffix="%" />
+                </div>
+                <div className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-brand-gold/40">Client Satisfaction</div>
               </motion.div>
               <motion.div 
                 whileHover={{ y: -10 }}
-                className="bg-rose-500/10 p-6 md:p-10 rounded-[40px] border border-rose-500/20 shadow-xl"
+                className="bg-brand-red/10 p-6 md:p-10 rounded-[40px] border border-brand-red/20 shadow-xl"
               >
-                <div className="text-3xl md:text-5xl font-black text-rose-600 mb-2">10M+</div>
-                <div className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-rose-900/40">Revenue Generated</div>
+                <div className="text-3xl md:text-5xl font-black text-brand-red mb-2">
+                  <Counter value={10} suffix="M+" />
+                </div>
+                <div className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-brand-red/40">Revenue Generated</div>
               </motion.div>
               <motion.div 
                 whileHover={{ y: -10 }}
-                className="bg-emerald-500/10 p-6 md:p-10 rounded-[40px] border border-emerald-500/20 shadow-xl sm:mt-12"
+                className="bg-brand-red/10 p-6 md:p-10 rounded-[40px] border border-brand-red/20 shadow-xl sm:mt-12"
               >
-                <div className="text-3xl md:text-5xl font-black text-emerald-600 mb-2">24/7</div>
-                <div className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-emerald-900/40">Support & Monitoring</div>
+                <div className="text-3xl md:text-5xl font-black text-brand-red mb-2">24/7</div>
+                <div className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-brand-red/40">Support & Monitoring</div>
               </motion.div>
             </div>
           </div>

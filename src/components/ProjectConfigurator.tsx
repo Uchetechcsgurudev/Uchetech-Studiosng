@@ -14,11 +14,11 @@ import {
 } from 'lucide-react';
 
 const SERVICES = [
-  { id: 'web', name: 'Web Engineering', icon: Globe, baseTime: 4, complexity: 60, color: 'text-blue-500' },
+  { id: 'web', name: 'Web Engineering', icon: Globe, baseTime: 4, complexity: 60, color: 'text-brand-blue' },
   { id: 'app', name: 'Mobile App Dev', icon: Smartphone, baseTime: 8, complexity: 85, color: 'text-brand-red' },
   { id: 'ai', name: 'AI Integration', icon: Cpu, baseTime: 3, complexity: 75, color: 'text-brand-gold' },
-  { id: 'security', name: 'Cyber Security', icon: Shield, baseTime: 2, complexity: 90, color: 'text-emerald-500' },
-  { id: 'seo', name: 'Growth Engine (SEO)', icon: BarChart3, baseTime: 2, complexity: 40, color: 'text-indigo-500' },
+  { id: 'security', name: 'Cyber Security', icon: Shield, baseTime: 2, complexity: 90, color: 'text-brand-red' },
+  { id: 'seo', name: 'Growth Engine (SEO)', icon: BarChart3, baseTime: 2, complexity: 40, color: 'text-brand-blue' },
 ];
 
 export const ProjectConfigurator = () => {

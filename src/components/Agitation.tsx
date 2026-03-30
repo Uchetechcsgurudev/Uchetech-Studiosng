@@ -27,7 +27,7 @@ export const Agitation = () => {
               That’s where Uchetech Studiosng comes in.
             </p>
             <p>
-              We are Engineers & Creatives. We don't just "make logos." We build systems—combining Design, Code, and Strategy to ensure your SME dominates its niche and scales sustainably.
+              We are Engineers & Creatives. We don't just "make logos." We build systems—combining Engineering, Code, and Strategy to ensure your SME dominates its niche and scales sustainably.
             </p>
           </div>
         </div>

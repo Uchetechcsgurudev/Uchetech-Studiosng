@@ -1,47 +1,69 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { PROJECTS } from '../constants';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { PROJECTS, PORTFOLIO_CATEGORIES } from '../constants';
+import { ProjectCard } from './ProjectCard';
 
 export const CaseStudies = () => {
+  const [activeCategory, setActiveCategory] = useState('all');
+
+  const filteredProjects = activeCategory === 'all' 
+    ? PROJECTS.slice(0, 6) 
+    : PROJECTS.filter(p => p.category === activeCategory).slice(0, 6);
+
   return (
-    <section id="case-studies" className="py-24 bg-brand-cream border-y border-black/5">
+    <section id="case-studies" className="py-24 bg-brand-dark text-white overflow-hidden">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-serif mb-6 text-brand-dark">Case Studies</h2>
-          <p className="text-xl text-brand-dark/60 max-w-2xl mx-auto">
-            Dive deep into how we transformed these businesses with design, code, and strategy.
-          </p>
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 md:mb-24 gap-8 md:gap-12">
+          <div className="max-w-2xl">
+            <div className="text-brand-red font-black uppercase tracking-[0.4em] text-[10px] mb-4">Selected Work</div>
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none mb-6">
+              Crafting <span className="text-brand-red">Digital Excellence</span> in Nigeria.
+            </h2>
+          </div>
+          
+          <div className="flex flex-wrap gap-2 md:gap-3">
+            <button
+              onClick={() => setActiveCategory('all')}
+              className={`px-6 py-2 rounded-full text-[8px] font-black uppercase tracking-widest transition-all ${
+                activeCategory === 'all' 
+                  ? 'bg-brand-red text-brand-dark' 
+                  : 'bg-white/5 text-gray-500 hover:bg-white/10'
+              }`}
+            >
+              All
+            </button>
+            {PORTFOLIO_CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`px-6 py-2 rounded-full text-[8px] font-black uppercase tracking-widest transition-all ${
+                  activeCategory === cat.id 
+                    ? 'bg-brand-red text-brand-dark' 
+                    : 'bg-white/5 text-gray-500 hover:bg-white/10'
+                }`}
+              >
+                {cat.title.replace(' Engineering', '')}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {PROJECTS.map((project) => (
-            <motion.div 
-              key={project.id}
-              whileHover={{ y: -10 }}
-              className="bg-white rounded-3xl overflow-hidden shadow-lg border border-black/5"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <img 
-                  src={project.imageUrl} 
-                  alt={project.title}
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute top-4 left-4 bg-brand-blue text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full">
-                  {project.tags[0]}
-                </div>
-              </div>
-              <div className="p-8">
-                <h3 className="text-2xl font-bold mb-4 text-brand-dark">{project.title}</h3>
-                <p className="text-brand-dark/60 mb-8 line-clamp-3">
-                  {project.description}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        <motion.div 
+          layout
+          className="grid md:grid-cols-2 gap-12 lg:gap-16"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {filteredProjects.length === 0 && (
+          <div className="text-center py-24 bg-white/5 rounded-[40px] border border-dashed border-white/10">
+            <p className="text-gray-500 font-medium italic">No projects found in this category yet.</p>
+          </div>
+        )}
       </div>
     </section>
   );

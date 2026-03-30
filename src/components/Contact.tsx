@@ -36,7 +36,7 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-32 bg-brand-cream border-t border-black/5 overflow-hidden">
+    <section id="contact" className="py-32 bg-[#0a0a0a] text-white overflow-hidden">
       <div className="container mx-auto px-6">
         <div className="flex flex-col lg:flex-row gap-20">
           {/* Left Side: Editorial Content */}
@@ -45,32 +45,32 @@ export const Contact = () => {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 text-brand-blue font-bold uppercase tracking-[0.2em] text-sm mb-8"
+              className="inline-flex items-center gap-2 text-brand-red font-black uppercase tracking-[0.2em] text-[10px] mb-8"
             >
-              <div className="w-12 h-[1px] bg-brand-blue" />
+              <div className="w-12 h-[1px] bg-brand-red" />
               Inquiry
             </motion.div>
-            <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-8 leading-[0.9]">
+            <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter mb-8 leading-[0.85]">
               Ready to <br />
-              <span className="text-brand-blue italic font-serif lowercase">scale</span> Your <br />
+              <span className="text-brand-red italic font-serif lowercase">scale</span> Your <br />
               Business?
             </h2>
-            <p className="text-xl text-gray-500 font-medium leading-relaxed mb-12">
-              Tell us about your project. All inquiries are managed through our <a href="https://uchetech-lead-flow.base44.app" className="text-brand-blue font-bold hover:underline">Lead Flow System</a> for lightning-fast response times.
+            <p className="text-xl text-gray-400 font-medium leading-relaxed mb-12">
+              Tell us about your project. All inquiries are managed through our <a href="https://uchetech-lead-flow.base44.app" className="text-brand-red font-bold hover:underline">Lead Flow System</a> for lightning-fast response times.
             </p>
             
-            <div className="space-y-6">
-              <div className="flex items-center gap-4 group cursor-pointer">
-                <div className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center group-hover:bg-brand-blue group-hover:border-brand-blue group-hover:text-white transition-all duration-300">
-                  <MessageSquare size={20} />
+            <div className="space-y-8">
+              <div className="flex items-center gap-6 group cursor-pointer">
+                <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-brand-red group-hover:border-brand-red group-hover:text-brand-dark transition-all duration-300">
+                  <MessageSquare size={24} />
                 </div>
-                <span className="text-lg font-bold uppercase tracking-widest">Direct Chat Available</span>
+                <span className="text-sm font-black uppercase tracking-[0.2em]">Direct Chat Available</span>
               </div>
-              <div className="flex items-center gap-4 group cursor-pointer">
-                <div className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center group-hover:bg-brand-blue group-hover:border-brand-blue group-hover:text-white transition-all duration-300">
-                  <CheckCircle2 size={20} />
+              <div className="flex items-center gap-6 group cursor-pointer">
+                <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-brand-red group-hover:border-brand-red group-hover:text-brand-dark transition-all duration-300">
+                  <CheckCircle2 size={24} />
                 </div>
-                <span className="text-lg font-bold uppercase tracking-widest">24h Response Time</span>
+                <span className="text-sm font-black uppercase tracking-[0.2em]">24h Response Time</span>
               </div>
             </div>
           </div>
@@ -85,65 +85,65 @@ export const Contact = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   onSubmit={handleSubmit}
-                  className="bg-white p-10 md:p-16 rounded-[48px] shadow-2xl border border-black/5"
+                  className="bg-white/5 p-10 md:p-16 rounded-[60px] border border-white/10 backdrop-blur-xl"
                 >
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="space-y-3">
-                      <label className="text-xs font-black uppercase tracking-widest text-brand-dark/40 ml-1">Full Name</label>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div className="space-y-4">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-1">Full Name</label>
                       <input 
                         name="name"
                         type="text" 
                         placeholder="John Doe"
-                        className="w-full px-8 py-5 rounded-3xl bg-brand-cream border-transparent focus:bg-white focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/5 outline-none transition-all font-medium"
+                        className="w-full px-8 py-6 rounded-3xl bg-white/5 border border-white/10 text-white placeholder:text-gray-600 focus:bg-white/10 focus:border-brand-red outline-none transition-all font-medium"
                         required
                       />
                     </div>
-                    <div className="space-y-3">
-                      <label className="text-xs font-black uppercase tracking-widest text-brand-dark/40 ml-1">Email Address</label>
+                    <div className="space-y-4">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-1">Email Address</label>
                       <input 
                         name="email"
                         type="email" 
                         placeholder="john@example.com"
-                        className="w-full px-8 py-5 rounded-3xl bg-brand-cream border-transparent focus:bg-white focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/5 outline-none transition-all font-medium"
+                        className="w-full px-8 py-6 rounded-3xl bg-white/5 border border-white/10 text-white placeholder:text-gray-600 focus:bg-white/10 focus:border-brand-red outline-none transition-all font-medium"
                         required
                       />
                     </div>
-                    <div className="space-y-3">
-                      <label className="text-xs font-black uppercase tracking-widest text-brand-dark/40 ml-1">Phone Number</label>
+                    <div className="space-y-4">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-1">Phone Number</label>
                       <input 
                         name="phone"
                         type="tel" 
                         placeholder="+234..."
-                        className="w-full px-8 py-5 rounded-3xl bg-brand-cream border-transparent focus:bg-white focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/5 outline-none transition-all font-medium"
+                        className="w-full px-8 py-6 rounded-3xl bg-white/5 border border-white/10 text-white placeholder:text-gray-600 focus:bg-white/10 focus:border-brand-red outline-none transition-all font-medium"
                       />
                     </div>
-                    <div className="space-y-3">
-                      <label className="text-xs font-black uppercase tracking-widest text-brand-dark/40 ml-1">Service Interest</label>
+                    <div className="space-y-4">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-1">Service Interest</label>
                       <div className="relative">
                         <select 
                           name="service"
-                          className="w-full px-8 py-5 rounded-3xl bg-brand-cream border-transparent focus:bg-white focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/5 outline-none transition-all appearance-none font-medium"
+                          className="w-full px-8 py-6 rounded-3xl bg-white/5 border border-white/10 text-white focus:bg-white/10 focus:border-brand-red outline-none transition-all appearance-none font-medium"
                           required
                           defaultValue=""
                         >
-                          <option value="" disabled>Select a Service</option>
-                          <option value="branding">Visual Identity / Branding</option>
-                          <option value="dev">Front-end Development</option>
-                          <option value="growth">Growth Strategy & AI Training</option>
-                          <option value="mega">2026 Mega Offer</option>
+                          <option value="" disabled className="bg-[#0a0a0a]">Select a Service</option>
+                          <option value="branding" className="bg-[#0a0a0a]">Visual Identity / Branding</option>
+                          <option value="dev" className="bg-[#0a0a0a]">Front-end Development</option>
+                          <option value="growth" className="bg-[#0a0a0a]">Growth Strategy & AI Training</option>
+                          <option value="mega" className="bg-[#0a0a0a]">2026 Mega Offer</option>
                         </select>
-                        <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-brand-dark/20">
+                        <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500">
                           <Send size={16} className="rotate-90" />
                         </div>
                       </div>
                     </div>
-                    <div className="space-y-3 md:col-span-2">
-                      <label className="text-xs font-black uppercase tracking-widest text-brand-dark/40 ml-1">Project Details</label>
+                    <div className="space-y-4 md:col-span-2">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-1">Project Details</label>
                       <textarea 
                         name="details"
                         placeholder="Tell us about your project goals..."
                         rows={5}
-                        className="w-full px-8 py-6 rounded-3xl bg-brand-cream border-transparent focus:bg-white focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/5 outline-none transition-all resize-none font-medium"
+                        className="w-full px-8 py-8 rounded-3xl bg-white/5 border border-white/10 text-white placeholder:text-gray-600 focus:bg-white/10 focus:border-brand-red outline-none transition-all resize-none font-medium"
                         required
                       ></textarea>
                     </div>
@@ -152,7 +152,7 @@ export const Contact = () => {
                   <div className="mt-12">
                     <button 
                       type="submit"
-                      className="w-full md:w-auto bg-brand-dark text-white px-16 py-6 rounded-full font-black uppercase tracking-widest text-sm hover:bg-brand-blue transition-all shadow-xl flex items-center justify-center gap-3 group"
+                      className="w-full md:w-auto bg-brand-red text-brand-dark px-16 py-6 rounded-full font-black uppercase tracking-widest text-xs hover:bg-white transition-all shadow-2xl shadow-brand-red/20 flex items-center justify-center gap-4 group"
                     >
                       Initialize Project <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                     </button>
@@ -163,18 +163,18 @@ export const Contact = () => {
                   key="success-message"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="bg-white p-16 md:p-24 rounded-[48px] shadow-2xl text-center border border-black/5"
+                  className="bg-white/5 p-16 md:p-24 rounded-[60px] text-center border border-white/10 backdrop-blur-xl"
                 >
-                  <div className="w-24 h-24 bg-brand-blue/10 text-brand-blue rounded-3xl flex items-center justify-center mx-auto mb-10 rotate-12">
+                  <div className="w-24 h-24 bg-brand-red/10 text-brand-red rounded-[32px] flex items-center justify-center mx-auto mb-10 rotate-12">
                     <CheckCircle2 size={48} />
                   </div>
-                  <h3 className="text-4xl font-black uppercase tracking-tight mb-6 text-brand-dark">Transmission Received.</h3>
-                  <p className="text-xl text-gray-500 font-medium mb-12 max-w-md mx-auto leading-relaxed">
+                  <h3 className="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-6 text-white">Transmission Received.</h3>
+                  <p className="text-xl text-gray-400 font-medium mb-12 max-w-md mx-auto leading-relaxed">
                     Thank you for reaching out. We've received your message and will get back to you within 24 hours.
                   </p>
                   <button 
                     onClick={() => setIsSubmitted(false)}
-                    className="text-brand-blue font-black uppercase tracking-widest text-sm hover:underline"
+                    className="text-brand-red font-black uppercase tracking-widest text-xs hover:underline"
                   >
                     Send another message
                   </button>
