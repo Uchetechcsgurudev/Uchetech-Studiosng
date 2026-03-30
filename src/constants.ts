@@ -296,6 +296,7 @@ export const TOOLS = [
   { name: 'Adobe Illustrator', proficiency: 70 },
   { name: 'Figma', proficiency: 90 },
   { name: 'VS Code', proficiency: 85 },
+  { name: 'WordPress', proficiency: 90 },
   { name: 'AI Tools', proficiency: 90 },
 ];
 
