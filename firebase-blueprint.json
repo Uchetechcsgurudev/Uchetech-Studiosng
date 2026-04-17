@@ -1,0 +1,169 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered user of the platform",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "format": "email", "description": "Login email" },
+        "role": { "type": "string", "enum": ["Super Admin", "Admin", "Support", "User"], "description": "RBAC role" },
+        "plan": { "type": "string", "enum": ["free", "premium"], "description": "Subscription tier" },
+        "credits": { "type": "number", "description": "Current credit balance" },
+        "signup_date": { "type": "string", "format": "date-time", "description": "ISO date of registration" },
+        "last_login": { "type": "string", "format": "date-time", "description": "ISO date of last session" },
+        "is_banned": { "type": "boolean", "description": "Banned status" }
+      },
+      "required": ["email", "role"]
+    },
+    "AuthLog": {
+      "title": "AuthLog",
+      "description": "Log of authentication events",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string", "description": "Reference to user UID" },
+        "type": { "type": "string", "enum": ["signup", "login", "logout", "failed"], "description": "Event type" },
+        "ip_address": { "type": "string", "description": "Client IP" },
+        "device": { "type": "string", "description": "User agent / device info" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "User actions within the app",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "action": { "type": "string", "description": "e.g. upload, remove_bg, upscale, download" },
+        "metadata": { "type": "object", "description": "Optional details like file size, type" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ProcessingJob": {
+      "title": "ProcessingJob",
+      "description": "AI processing tasks",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "processing", "success", "failed"] },
+        "processing_time": { "type": "number", "description": "Time in seconds" },
+        "file_url": { "type": "string" },
+        "error_message": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "User subscription details",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "plan": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "cancelled", "expired"] },
+        "start_date": { "type": "string", "format": "date-time" },
+        "expiry_date": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Financial transactions",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "status": { "type": "string", "enum": ["succeeded", "failed", "pending"] },
+        "payment_method": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Credit": {
+      "title": "Credit",
+      "description": "User credit management",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "total_credits": { "type": "number" },
+        "used_credits": { "type": "number" },
+        "remaining_credits": { "type": "number" }
+      }
+    },
+    "File": {
+      "title": "File",
+      "description": "Files stored in storage",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "original_file_url": { "type": "string" },
+        "processed_file_url": { "type": "string" },
+        "file_size": { "type": "number" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "SystemLog": {
+      "title": "SystemLog",
+      "description": "System errors and server events",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["error", "api", "server"] },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Announcements and user messages",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "target_users": { "type": "string", "description": "Can be 'all' or specific UID" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/auth_logs/{logId}": {
+      "schema": "AuthLog",
+      "description": "Logs for auth events"
+    },
+    "/activity_logs/{logId}": {
+      "schema": "ActivityLog",
+      "description": "Logs for user activity"
+    },
+    "/processing_jobs/{jobId}": {
+      "schema": "ProcessingJob",
+      "description": "AI processing tasks"
+    },
+    "/subscriptions/{subId}": {
+      "schema": "Subscription",
+      "description": "User subscriptions"
+    },
+    "/payments/{payId}": {
+      "schema": "Payment",
+      "description": "Payment records"
+    },
+    "/credits/{userId}": {
+      "schema": "Credit",
+      "description": "Credit balances"
+    },
+    "/files/{fileId}": {
+      "schema": "File",
+      "description": "File metadata"
+    },
+    "/system_logs/{logId}": {
+      "schema": "SystemLog",
+      "description": "System health logs"
+    },
+    "/notifications/{noteId}": {
+      "schema": "Notification",
+      "description": "System notifications"
+    }
+  }
+}

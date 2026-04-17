@@ -1,0 +1,182 @@
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users
+// Document ID: {userId}
+// Fields:
+//   - name: string
+//   - email: string (required, email format)
+//   - role: string (required, enum: Super Admin, Admin, Support, User)
+//   - plan: string (enum: free, premium)
+//   - credits: number
+//   - signup_date: timestamp
+//   - last_login: timestamp
+//   - is_banned: bool
+//
+// Collection: auth_logs
+// Document ID: auto-generated
+// Fields:
+//   - user_id: string
+//   - type: string (signup/login/logout/failed)
+//   - ip_address: string
+//   - device: string
+//   - timestamp: timestamp
+//
+// [Other collections follow similar structures defined in blueprint]
+//
+// ===============================================================
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['Super Admin', 'Admin'] ||
+        (request.auth.token.email == "foreverreal103@gmail.com" && request.auth.token.email_verified == true)
+      );
+    }
+    
+    function isSuperAdmin() {
+      return isAuthenticated() && (
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'Super Admin' ||
+        (request.auth.token.email == "foreverreal103@gmail.com" && request.auth.token.email_verified == true)
+      );
+    }
+    
+    function isSupport() {
+      return isAuthenticated() && (
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['Super Admin', 'Admin', 'Support'] ||
+        (request.auth.token.email == "foreverreal103@gmail.com" && request.auth.token.email_verified == true)
+      );
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data) {
+      return data.email is string && isValidEmail(data.email) &&
+             data.role in ['Super Admin', 'Admin', 'Support', 'User'] &&
+             (!('name' in data) || data.name is string) &&
+             (!('plan' in data) || data.plan in ['free', 'premium']) &&
+             (!('credits' in data) || data.credits is number) &&
+             (!('is_banned' in data) || data.is_banned is bool);
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    // Users collection
+    match /users/{userId} {
+      // Users can only read their own profile. Admins/Support can read all profiles.
+      // PII Protection: Non-owners cannot read if we don't need public profiles yet.
+      allow read: if isOwner(userId) || isSupport();
+      
+      // Creating a profile: Users can create their own as 'User' role only.
+      // Admins can create any role.
+      allow create: if isAuthenticated() && isValidUser(request.resource.data) && (
+        (isOwner(userId) && request.resource.data.role == 'User') || 
+        isAdmin()
+      );
+      
+      // Updating: Users can only update non-sensitive fields.
+      // Roles, credits, plan, and ban status are protected.
+      allow update: if isAuthenticated() && isValidUser(request.resource.data) && (
+        (isOwner(userId) && 
+         request.resource.data.role == resource.data.role &&
+         request.resource.data.credits == resource.data.credits &&
+         request.resource.data.plan == resource.data.plan &&
+         request.resource.data.is_banned == resource.data.is_banned
+        ) || 
+        isAdmin()
+      );
+      
+      allow delete: if isAdmin();
+    }
+
+    // Auth Logs & Activity Logs (Audit trails)
+    match /auth_logs/{logId} {
+      allow read: if isSupport();
+      allow create: if isAuthenticated(); // Should technically be done by Cloud Functions or user on login
+      allow update, delete: if isSuperAdmin();
+    }
+    
+    match /activity_logs/{logId} {
+      allow read: if isSupport();
+      allow create: if isAuthenticated();
+      allow update, delete: if isSuperAdmin();
+    }
+
+    // Processing Jobs
+    match /processing_jobs/{jobId} {
+      allow read: if isOwner(resource.data.user_id) || isSupport();
+      allow create: if isAuthenticated();
+      allow update: if isOwner(resource.data.user_id) || isSupport();
+      allow delete: if isAdmin();
+    }
+
+    // Subscriptions, Payments, Credits
+    match /subscriptions/{subId} {
+      allow read: if isOwner(resource.data.user_id) || isSupport();
+      allow write: if isAdmin();
+    }
+    
+    match /payments/{payId} {
+      allow read: if isOwner(resource.data.user_id) || isSupport();
+      allow write: if isAdmin();
+    }
+    
+    match /credits/{userId} {
+      allow read: if isOwner(userId) || isSupport();
+      allow write: if isAdmin();
+    }
+
+    // Files
+    match /files/{fileId} {
+      allow read: if isOwner(resource.data.user_id) || isSupport();
+      allow create: if isAuthenticated();
+      allow update: if isOwner(resource.data.user_id) || isSupport();
+      allow delete: if isAdmin();
+    }
+
+    // System Logs
+    match /system_logs/{logId} {
+      allow read: if isSupport();
+      allow write: if isSuperAdmin();
+    }
+
+    // Notifications
+    match /notifications/{noteId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Default deny for anything else
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}
