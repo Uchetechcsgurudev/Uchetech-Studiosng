@@ -26,10 +26,12 @@ interface FirebaseContextType {
   profile: UserProfile | null;
   loading: boolean;
   login: () => Promise<void>;
+  mockLogin: (username: string, password: string) => Promise<boolean>;
   logout: () => Promise<void>;
   isAdmin: boolean;
   isSuperAdmin: boolean;
   isSupport: boolean;
+  isMocked: boolean;
 }
 
 const FirebaseContext = createContext<FirebaseContextType | undefined>(undefined);
@@ -38,8 +40,27 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isMocked, setIsMocked] = useState(() => {
+    return localStorage.getItem('isMockedAdmin') === 'true';
+  });
 
   useEffect(() => {
+    if (isMocked) {
+      setProfile({
+        uid: 'mock_admin_uid',
+        email: 'admin@uchetech.com',
+        name: 'Legacy Admin',
+        role: 'Super Admin',
+        plan: 'premium',
+        credits: 9999,
+        signup_date: new Date(),
+        last_login: new Date(),
+        is_banned: false
+      });
+      setLoading(false);
+      return;
+    }
+
     const unsubscribeAuth = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
       
@@ -96,8 +117,34 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   };
 
+  const mockLogin = async (username: string, password: string) => {
+    if (username === 'admin' && password === 'admin') {
+      localStorage.setItem('isMockedAdmin', 'true');
+      setIsMocked(true);
+      setProfile({
+        uid: 'mock_admin_uid',
+        email: 'admin@uchetech.com',
+        name: 'Legacy Admin',
+        role: 'Super Admin',
+        plan: 'premium',
+        credits: 9999,
+        signup_date: new Date(),
+        last_login: new Date(),
+        is_banned: false
+      });
+      return true;
+    }
+    return false;
+  };
+
   const logout = async () => {
     try {
+      if (isMocked) {
+        localStorage.removeItem('isMockedAdmin');
+        setIsMocked(false);
+        setProfile(null);
+        return;
+      }
       await signOut(auth);
     } catch (error) {
       console.error("Logout failed:", error);
@@ -115,10 +162,12 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       profile, 
       loading, 
       login, 
+      mockLogin,
       logout,
       isAdmin,
       isSuperAdmin,
-      isSupport
+      isSupport,
+      isMocked
     }}>
       {children}
     </FirebaseContext.Provider>

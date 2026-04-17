@@ -6,7 +6,7 @@ export const ProtectedRoute: React.FC<{
   children: React.ReactNode;
   requiredRole?: 'Super Admin' | 'Admin' | 'Support';
 }> = ({ children, requiredRole = 'Support' }) => {
-  const { user, profile, loading, isSupport, isAdmin, isSuperAdmin } = useFirebase();
+  const { user, profile, loading, isSupport, isAdmin, isSuperAdmin, isMocked } = useFirebase();
   const location = useLocation();
 
   if (loading) {
@@ -17,7 +17,7 @@ export const ProtectedRoute: React.FC<{
     );
   }
 
-  if (!user) {
+  if (!user && !isMocked) {
     return <Navigate to="/admin/login" state={{ from: location }} replace />;
   }
 

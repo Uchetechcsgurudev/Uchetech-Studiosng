@@ -6,18 +6,29 @@ import { useFirebase } from '../../components/FirebaseProvider';
 import { SEO } from '../../components/SEO';
 
 export const AdminLogin = () => {
-  const { user, login, loading, isAdmin, profile } = useFirebase();
+  const { user, login, mockLogin, loading, isAdmin, profile, isMocked } = useFirebase();
   const navigate = useNavigate();
   const location = useLocation();
+  const [username, setUsername] = React.useState('');
+  const [password, setPassword] = React.useState('');
+  const [error, setError] = React.useState('');
   const from = (location.state as any)?.from?.pathname || '/admin';
 
   useEffect(() => {
-    if (user && profile) {
+    if ((user || isMocked) && profile) {
       if (isAdmin) {
         navigate(from, { replace: true });
       }
     }
-  }, [user, profile, isAdmin, navigate, from]);
+  }, [user, profile, isAdmin, isMocked, navigate, from]);
+
+  const handleMockLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const success = await mockLogin(username, password);
+    if (!success) {
+      setError('Invalid admin credentials');
+    }
+  };
 
   if (loading) {
     return (
@@ -85,6 +96,43 @@ export const AdminLogin = () => {
                   <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" className="w-6 h-6" />
                   <span>Sign in with Google</span>
                 </button>
+
+                <div className="relative py-4">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-white/10" />
+                  </div>
+                  <div className="relative flex justify-center text-xs uppercase">
+                    <span className="bg-transparent px-2 text-gray-500 font-bold">Or legacy login</span>
+                  </div>
+                </div>
+
+                <form onSubmit={handleMockLogin} className="space-y-4">
+                  <div>
+                    <input
+                      type="text"
+                      placeholder="Username"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-blue/50"
+                    />
+                  </div>
+                  <div>
+                    <input
+                      type="password"
+                      placeholder="Password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-blue/50"
+                    />
+                  </div>
+                  {error && <p className="text-red-500 text-xs text-center font-bold">{error}</p>}
+                  <button
+                    type="submit"
+                    className="w-full bg-brand-blue/20 text-brand-blue py-3 rounded-xl font-bold hover:bg-brand-blue hover:text-white transition-all border border-brand-blue/30"
+                  >
+                    Login with Credentials
+                  </button>
+                </form>
               </div>
 
               <div className="mt-10 pt-8 border-t border-white/10 text-center">
