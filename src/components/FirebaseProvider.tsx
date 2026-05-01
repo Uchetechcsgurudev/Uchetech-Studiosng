@@ -106,7 +106,7 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     });
 
     return () => unsubscribeAuth();
-  }, []);
+  }, [isMocked]);
 
   const login = async () => {
     const provider = new GoogleAuthProvider();
