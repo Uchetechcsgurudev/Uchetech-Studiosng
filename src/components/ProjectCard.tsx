@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { ExternalLink } from 'lucide-react';
 import { useAnalytics } from '../hooks/useAnalytics';
 
 interface ProjectCardProps {
@@ -54,9 +55,23 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, lightMode = f
           {project.title}
         </h3>
         
-        <p className={`${mutedColor} text-sm mb-8 font-medium leading-relaxed line-clamp-3`}>
+        <p className={`${mutedColor} text-sm mb-4 font-medium leading-relaxed line-clamp-3`}>
           {project.description}
         </p>
+
+        {project.website && (
+          <a
+            href={project.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent('click_visit_site', { project_title: project.title })}
+            className={`inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest ${
+              lightMode ? 'text-brand-dark hover:text-brand-red' : 'text-white hover:text-brand-red'
+            } transition-colors mb-6 border-b border-current pb-0.5 w-fit`}
+          >
+            Visit Live Site <ExternalLink size={12} className="animate-pulse" />
+          </a>
+        )}
 
         {/* Challenge & Solution Boxes */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-auto">

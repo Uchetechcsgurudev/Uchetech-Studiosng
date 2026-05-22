@@ -211,6 +211,18 @@ export const PROJECTS: Project[] = [
     tools: ['React', 'Tailwind CSS', 'Figma']
   },
   {
+    id: 'greenhouse-travels',
+    title: 'Greenhouse Travels & Logistics Website',
+    tags: ['Web Development', 'Travels & Logistics', 'React'],
+    description: 'A premium, high-performance web platform for Greenhouse Travels and Logistics Ltd, showcasing their global travel bookings, visa assistance, corporate tours, and seamless logistic solutions.',
+    imageUrl: 'https://i.ibb.co/Vcpj0N1n/thenwoin.webp',
+    category: 'web-development',
+    challenge: 'Creating an intuitive logistics tracking structure and travel ticket reservation experience.',
+    solution: 'Designed and engineered a hyper-interactive, premium, mobile-responsive Web App integrated with real-time consultation pathways.',
+    tools: ['React', 'Vite', 'Tailwind CSS', 'Figma'],
+    website: 'https://green-house-t-l.vercel.app'
+  },
+  {
     id: 'lentimorgan-travels',
     title: 'Lentimorgan Travels',
     tags: ['Branding', 'Travel', 'Identity'],
@@ -432,5 +444,12 @@ export const WEB_DEVELOPMENT_CLIENTS = [
     logoUrl: 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&q=80&w=200',
     website: 'https://jamanda.vercel.app',
     description: 'A space where beauty meets relaxation, and every client is treated like royalty.'
+  },
+  {
+    id: 'greenhouse-travels-web',
+    title: 'GREENHOUSE TRAVELS & LOGISTICS LTD',
+    logoUrl: 'https://i.ibb.co/Vcpj0N1n/thenwoin.webp',
+    website: 'https://green-house-t-l.vercel.app',
+    description: 'A premium, high-performance web platform for global travel bookings, visa support, and seamless logistics services.'
   }
 ];

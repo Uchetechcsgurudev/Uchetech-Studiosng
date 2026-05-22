@@ -9,6 +9,7 @@ export interface Project {
   challenge?: string;
   solution?: string;
   tools?: string[];
+  website?: string;
 }
 
 export interface Service {

@@ -14,9 +14,6 @@ import { useAnalytics } from './hooks/useAnalytics';
 import { CookieConsent } from './components/CookieConsent';
 import { ExitIntentPopup } from './components/ExitIntentPopup';
 import { FirebaseProvider } from './components/FirebaseProvider';
-import { ProtectedRoute } from './components/ProtectedRoute';
-import { AdminLayout } from './components/Admin/AdminLayout';
-import { AdminLogin } from './pages/Admin/AdminLogin';
 
 // Lazy load pages for performance
 const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
@@ -27,22 +24,10 @@ const PortfolioPage = lazy(() => import('./pages/PortfolioPage').then(m => ({ de
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then(m => ({ default: m.ServicesPage })));
 const OfferPage = lazy(() => import('./pages/OfferPage').then(m => ({ default: m.OfferPage })));
-const AdminDashboard = lazy(() => import('./pages/Admin/Dashboard').then(m => ({ default: m.AdminDashboard })));
 const Legal = lazy(() => import('./pages/Legal').then(m => ({ default: m.Legal })));
 const NotFound = lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
 const Blog = lazy(() => import('./pages/Blog').then(m => ({ default: m.Blog })));
 const BlogPost = lazy(() => import('./pages/BlogPost').then(m => ({ default: m.BlogPost })));
-
-// Admin Pages
-const UsersPage = lazy(() => import('./pages/Admin/UsersPage').then(m => ({ default: m.UsersPage })));
-const LogsPage = lazy(() => import('./pages/Admin/LogsPage').then(m => ({ default: m.LogsPage })));
-const ProcessingPage = lazy(() => import('./pages/Admin/ProcessingPage').then(m => ({ default: m.ProcessingPage })));
-const PaymentsPage = lazy(() => import('./pages/Admin/PaymentsPage').then(m => ({ default: m.PaymentsPage })));
-const CreditsPage = lazy(() => import('./pages/Admin/CreditsPage').then(m => ({ default: m.CreditsPage })));
-const FilesPage = lazy(() => import('./pages/Admin/FilesPage').then(m => ({ default: m.FilesPage })));
-const AnalyticsPage = lazy(() => import('./pages/Admin/AnalyticsPage').then(m => ({ default: m.AnalyticsPage })));
-const NotificationsPage = lazy(() => import('./pages/Admin/NotificationsPage').then(m => ({ default: m.NotificationsPage })));
-const SettingsPage = lazy(() => import('./pages/Admin/SettingsPage').then(m => ({ default: m.SettingsPage })));
 
 const LoadingFallback = () => (
   <div className="min-h-screen flex items-center justify-center bg-brand-light">
@@ -57,7 +42,6 @@ const LoadingFallback = () => (
 const AppContent = () => {
   useAnalytics();
   const location = useLocation();
-  const isAdminPage = location.pathname.startsWith('/admin');
   
   React.useEffect(() => {
     if (location.hash) {
@@ -75,7 +59,7 @@ const AppContent = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {!isAdminPage && <Navbar />}
+      <Navbar />
       <main>
         <Suspense fallback={<LoadingFallback />}>
           <PageTransition>
@@ -94,76 +78,16 @@ const AppContent = () => {
               <Route path="/privacy" element={<Legal type="privacy" />} />
               <Route path="/terms" element={<Legal type="terms" />} />
               
-              {/* Admin Auth */}
-              <Route path="/admin/login" element={<AdminLogin />} />
-
-              {/* Admin Protected Routes */}
-              <Route path="/admin" element={
-                <ProtectedRoute requiredRole="Support">
-                  <AdminLayout><AdminDashboard /></AdminLayout>
-                </ProtectedRoute>
-              } />
-              <Route path="/admin/users" element={
-                <ProtectedRoute requiredRole="Support">
-                  <AdminLayout><UsersPage /></AdminLayout>
-                </ProtectedRoute>
-              } />
-              <Route path="/admin/auth-logs" element={
-                <ProtectedRoute requiredRole="Admin">
-                  <AdminLayout><LogsPage type="auth" /></AdminLayout>
-                </ProtectedRoute>
-              } />
-              <Route path="/admin/activity-logs" element={
-                <ProtectedRoute requiredRole="Support">
-                  <AdminLayout><LogsPage type="activity" /></AdminLayout>
-                </ProtectedRoute>
-              } />
-              <Route path="/admin/processing" element={
-                <ProtectedRoute requiredRole="Support">
-                  <AdminLayout><ProcessingPage /></AdminLayout>
-                </ProtectedRoute>
-              } />
-              <Route path="/admin/payments" element={
-                <ProtectedRoute requiredRole="Admin">
-                  <AdminLayout><PaymentsPage /></AdminLayout>
-                </ProtectedRoute>
-              } />
-              <Route path="/admin/credits" element={
-                <ProtectedRoute requiredRole="Admin">
-                  <AdminLayout><CreditsPage /></AdminLayout>
-                </ProtectedRoute>
-              } />
-              <Route path="/admin/files" element={
-                <ProtectedRoute requiredRole="Support">
-                  <AdminLayout><FilesPage /></AdminLayout>
-                </ProtectedRoute>
-              } />
-              <Route path="/admin/analytics" element={
-                <ProtectedRoute requiredRole="Support">
-                  <AdminLayout><AnalyticsPage /></AdminLayout>
-                </ProtectedRoute>
-              } />
-              <Route path="/admin/notifications" element={
-                <ProtectedRoute requiredRole="Admin">
-                  <AdminLayout><NotificationsPage /></AdminLayout>
-                </ProtectedRoute>
-              } />
-              <Route path="/admin/settings" element={
-                <ProtectedRoute requiredRole="Super Admin">
-                  <AdminLayout><SettingsPage /></AdminLayout>
-                </ProtectedRoute>
-              } />
-
               <Route path="*" element={<NotFound />} />
             </Routes>
           </PageTransition>
         </Suspense>
       </main>
-      {!isAdminPage && <Footer />}
-      {!isAdminPage && <WhatsAppWidget />}
-      {!isAdminPage && <AIConsultant />}
-      {!isAdminPage && <CookieConsent />}
-      {!isAdminPage && <ExitIntentPopup />}
+      <Footer />
+      <WhatsAppWidget />
+      <AIConsultant />
+      <CookieConsent />
+      <ExitIntentPopup />
     </div>
   );
 };

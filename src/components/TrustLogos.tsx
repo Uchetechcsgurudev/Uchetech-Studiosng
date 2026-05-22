@@ -8,6 +8,7 @@ const LOGOS = [
   { name: 'FOSEA', url: 'https://i.ibb.co/RktmWX7X/logof-1.png' },
   { name: 'Deheritage', url: 'https://i.ibb.co/bjX7RXg3/DGER-removebg-preview.png' },
   { name: 'Nurture Future', url: 'https://i.ibb.co/60gqCZZC/Whats-App-Image-2025-08-16-at-11-58-10-PM.jpg' },
+  { name: 'Greenhouse Travels', url: 'https://i.ibb.co/Vcpj0N1n/thenwoin.webp' },
 ];
 
 export const TrustLogos = () => {
