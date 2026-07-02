@@ -126,56 +126,58 @@ export const PortfolioPage = () => {
       </section>
 
       {/* About & Skills Bento Grid */}
-      <section className="py-20 md:py-32 bg-[#0a0a0a]">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
+      <section className="py-24 bg-[#050505]">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
             {/* Bio Card */}
-            <div className="md:col-span-2 lg:col-span-2 bg-white/5 border border-white/10 rounded-[40px] md:rounded-[50px] p-8 md:p-16 flex flex-col justify-between">
+            <div className="lg:col-span-6 bg-[#0f0f0f] border border-white/5 rounded-3xl p-8 lg:p-12 flex flex-col justify-between">
               <div>
-                <h3 className="text-2xl md:text-3xl font-bold mb-6 md:mb-8">The Strategy</h3>
-                <p className="text-lg md:text-xl text-gray-400 leading-relaxed font-medium">
-                  {BIO}
-                </p>
+                <h3 className="text-2xl font-bold mb-6 text-white tracking-tight">The Strategy</h3>
+                <div className="text-sm text-gray-400 leading-relaxed space-y-4">
+                  {BIO.split('\n\n').map((paragraph, idx) => (
+                    <p key={idx}>{paragraph}</p>
+                  ))}
+                </div>
               </div>
-              <div className="flex gap-4 md:gap-6 mt-12 md:mt-16">
-                <a href={`mailto:${CONTACT_INFO.email}`} className="w-14 h-14 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all group">
-                  <Mail size={24} className="group-hover:scale-110 transition-transform md:size-28" />
+              <div className="flex gap-3 mt-10">
+                <a href={`mailto:${CONTACT_INFO.email}`} className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-red hover:border-brand-red hover:text-brand-dark text-white transition-all">
+                  <Mail size={16} />
                 </a>
-                <a href={`https://wa.me/${CONTACT_INFO.phone.replace(/\D/g, '')}`} className="w-14 h-14 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all group">
-                  <Phone size={24} className="group-hover:scale-110 transition-transform md:size-28" />
+                <a href={`https://wa.me/${CONTACT_INFO.phone.replace(/\D/g, '')}`} className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-red hover:border-brand-red hover:text-brand-dark text-white transition-all">
+                  <Phone size={16} />
                 </a>
-                <a href={`https://instagram.com/${CONTACT_INFO.instagram.replace('@', '')}`} className="w-14 h-14 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all group">
-                  <Instagram size={24} className="group-hover:scale-110 transition-transform md:size-28" />
+                <a href={`https://instagram.com/${CONTACT_INFO.instagram.replace('@', '')}`} className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-red hover:border-brand-red hover:text-brand-dark text-white transition-all">
+                  <Instagram size={16} />
                 </a>
               </div>
             </div>
 
             {/* Tech Stack Card */}
-            <div className="bg-brand-red p-8 md:p-16 rounded-[40px] md:rounded-[50px] flex flex-col justify-between text-brand-dark relative overflow-hidden group">
-              <Code size={48} className="mb-8 md:mb-12 opacity-20 group-hover:opacity-40 transition-opacity md:size-64" />
-              <div>
-                <h4 className="text-3xl md:text-4xl font-black uppercase leading-none mb-6 md:mb-8">Tech <br />Stack</h4>
-                <div className="flex flex-wrap gap-2 md:gap-3">
-                  {SKILLS.map(skill => (
-                    <span key={skill} className="text-[8px] md:text-[10px] font-black uppercase tracking-widest bg-brand-dark/10 px-3 md:px-4 py-1.5 md:py-2 rounded-full backdrop-blur-md">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+            <div className="lg:col-span-3 bg-brand-dark border border-white/5 rounded-3xl p-8 lg:p-10 flex flex-col relative overflow-hidden group">
+              <div className="absolute top-0 right-0 p-6 opacity-20 group-hover:opacity-100 transition-opacity duration-500">
+                <Code size={40} className="text-brand-red" />
+              </div>
+              <h4 className="text-xl font-bold text-white tracking-tight mb-8 relative z-10">Tech<br/>Stack</h4>
+              <div className="flex flex-wrap gap-2 relative z-10 mt-auto">
+                {SKILLS.map(skill => (
+                  <span key={skill} className="text-[10px] font-bold uppercase tracking-wider bg-brand-red/10 text-brand-red px-3 py-1.5 rounded-lg border border-brand-red/20">
+                    {skill}
+                  </span>
+                ))}
               </div>
             </div>
 
             {/* Tools Card */}
-            <div className="bg-white/5 border border-white/10 p-8 md:p-16 rounded-[40px] md:rounded-[50px] flex flex-col justify-between">
-              <h4 className="text-xl md:text-2xl font-bold mb-6 md:mb-8">Tools of Trade</h4>
-              <div className="space-y-4 md:space-y-6">
+            <div className="lg:col-span-3 bg-[#0f0f0f] border border-white/5 rounded-3xl p-8 lg:p-10 flex flex-col">
+              <h4 className="text-xl font-bold text-white tracking-tight mb-8">Tools of Trade</h4>
+              <div className="space-y-5 mt-auto">
                 {TOOLS.map((tool, i) => (
                   <div key={i}>
-                    <div className="flex justify-between mb-2 text-[8px] md:text-[10px] font-black uppercase tracking-widest text-gray-500">
+                    <div className="flex justify-between mb-2 text-[10px] font-bold uppercase tracking-wider text-gray-500">
                       <span>{tool.name}</span>
-                      <span className="text-brand-red">{tool.proficiency}%</span>
+                      <span className="text-white">{tool.proficiency}%</span>
                     </div>
-                    <div className="h-1 bg-white/5 rounded-full overflow-hidden md:h-1.5">
+                    <div className="h-1 bg-white/5 rounded-full overflow-hidden">
                       <motion.div 
                         initial={{ width: 0 }}
                         whileInView={{ width: `${tool.proficiency}%` }}
