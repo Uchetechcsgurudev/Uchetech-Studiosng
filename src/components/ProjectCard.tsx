@@ -59,6 +59,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, lightMode = f
           {project.description}
         </p>
 
+        <div className="mb-6">
+          <span className={`inline-block text-xs ${lightMode ? 'text-gray-500' : 'text-gray-400'} font-medium`}>
+            Lead Engineer: <strong className={textColor}>Ikechukwu Uche Jemimah</strong>
+          </span>
+        </div>
+
         {project.website && (
           <a
             href={project.website}

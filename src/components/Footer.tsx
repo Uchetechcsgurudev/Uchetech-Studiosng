@@ -77,7 +77,7 @@ export const Footer = () => {
         </div>
         
         <div className="pt-10 border-t border-white/10 text-center text-gray-500 text-sm">
-          <p>© {new Date().getFullYear()} Uchetech Studiosng. Built with passion in Nigeria. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Uchetech Studiosng. Engineered and Designed by Ikechukwu Uche Jemimah in Nigeria. All rights reserved.</p>
         </div>
       </div>
     </footer>

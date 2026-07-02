@@ -1,6 +1,7 @@
 import React from 'react';
 import { Hero } from '../components/Hero';
 import { Agitation } from '../components/Agitation';
+import { Founder } from '../components/Founder';
 import { CaseStudies } from '../components/CaseStudies';
 import { Testimonials } from '../components/Testimonials';
 import { ProjectConfigurator } from '../components/ProjectConfigurator';
@@ -20,6 +21,7 @@ export const Home = () => {
       <Hero />
       <TrustLogos />
       <Agitation />
+      <Founder />
       <Process />
       <CaseStudies />
       <Testimonials />
