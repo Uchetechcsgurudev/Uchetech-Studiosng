@@ -10,41 +10,60 @@ import "dotenv/config";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const db = new Database("uchetech.db");
+const dbPath = path.join(__dirname, "uchetech.db");
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+function initDatabase() {
+  const schema = `
+    CREATE TABLE IF NOT EXISTS visits (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      path TEXT,
+      timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+      ip TEXT
+    );
+    
+    CREATE TABLE IF NOT EXISTS leads (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT,
+      email TEXT,
+      phone TEXT,
+      service TEXT,
+      details TEXT,
+      status TEXT DEFAULT 'New',
+      timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
 
-// Initialize DB
-db.exec(`
-  CREATE TABLE IF NOT EXISTS visits (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    path TEXT,
-    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
-    ip TEXT
-  );
-  
-  CREATE TABLE IF NOT EXISTS leads (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT,
-    email TEXT,
-    phone TEXT,
-    service TEXT,
-    details TEXT,
-    status TEXT DEFAULT 'New',
-    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
-  );
+    CREATE TABLE IF NOT EXISTS testimonials (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT,
+      role TEXT,
+      company TEXT,
+      content TEXT,
+      avatarUrl TEXT,
+      rating INTEGER,
+      timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+  `;
 
-  CREATE TABLE IF NOT EXISTS testimonials (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT,
-    role TEXT,
-    company TEXT,
-    content TEXT,
-    avatarUrl TEXT,
-    rating INTEGER,
-    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
-  );
-`);
+  try {
+    const instance = new Database(dbPath);
+    instance.exec(schema);
+    return instance;
+  } catch (err: any) {
+    console.error("Database error during init, recovering:", err);
+    if (fs.existsSync(dbPath)) {
+      try {
+        fs.unlinkSync(dbPath);
+      } catch (unlinkErr) {
+        console.error("Failed to delete corrupted database file:", unlinkErr);
+      }
+    }
+    const instance = new Database(dbPath);
+    instance.exec(schema);
+    return instance;
+  }
+}
+
+const db = initDatabase();
 
 async function startServer() {
   const app = express();
