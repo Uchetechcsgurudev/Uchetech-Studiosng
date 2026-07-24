@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://uchetech-studiosng.vercel.app/sitemap.xml
+Sitemap: https://www.uchetechstudiosng.com.ng/sitemap.xml
