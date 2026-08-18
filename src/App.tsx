@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
@@ -15,47 +15,36 @@ import { CookieConsent } from './components/CookieConsent';
 import { ExitIntentPopup } from './components/ExitIntentPopup';
 import { FirebaseProvider } from './components/FirebaseProvider';
 
-// Lazy load pages for performance
-const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
-const OurJobs = lazy(() => import('./pages/OurJobs').then(m => ({ default: m.OurJobs })));
-const About = lazy(() => import('./pages/About').then(m => ({ default: m.About })));
-const Academy = lazy(() => import('./pages/Academy').then(m => ({ default: m.Academy })));
-const PortfolioPage = lazy(() => import('./pages/PortfolioPage').then(m => ({ default: m.PortfolioPage })));
-const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
-const ServicesPage = lazy(() => import('./pages/ServicesPage').then(m => ({ default: m.ServicesPage })));
-const OfferPage = lazy(() => import('./pages/OfferPage').then(m => ({ default: m.OfferPage })));
-const Legal = lazy(() => import('./pages/Legal').then(m => ({ default: m.Legal })));
-const NotFound = lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
-const Blog = lazy(() => import('./pages/Blog').then(m => ({ default: m.Blog })));
-const BlogPost = lazy(() => import('./pages/BlogPost').then(m => ({ default: m.BlogPost })));
-const AuditReportPage = lazy(() => import('./pages/AuditReportPage').then(m => ({ default: m.AuditReportPage })));
+// Direct page imports for zero chunk latency & instant SEO rendering (eliminating Soft 404 risk)
+import { Home } from './pages/Home';
+import { About } from './pages/About';
+import { Academy } from './pages/Academy';
+import { PortfolioPage } from './pages/PortfolioPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { OfferPage } from './pages/OfferPage';
+import { Legal } from './pages/Legal';
+import { NotFound } from './pages/NotFound';
+import { Blog } from './pages/Blog';
+import { BlogPost } from './pages/BlogPost';
+import { AuditReportPage } from './pages/AuditReportPage';
 
-// 6 Core Service Pages (SEO Optimized)
-const WebDesignAbuja = lazy(() => import('./pages/services/WebDesignAbuja').then(m => ({ default: m.WebDesignAbuja })));
-const WebDevelopmentAbuja = lazy(() => import('./pages/services/WebDevelopmentAbuja').then(m => ({ default: m.WebDevelopmentAbuja })));
-const SoftwareDevelopmentAbuja = lazy(() => import('./pages/services/SoftwareDevelopmentAbuja').then(m => ({ default: m.SoftwareDevelopmentAbuja })));
-const BrandingGraphicDesignAbuja = lazy(() => import('./pages/services/BrandingGraphicDesignAbuja').then(m => ({ default: m.BrandingGraphicDesignAbuja })));
-const AISolutionsNigeria = lazy(() => import('./pages/services/AISolutionsNigeria').then(m => ({ default: m.AISolutionsNigeria })));
-const BusinessConsultingAbuja = lazy(() => import('./pages/services/BusinessConsultingAbuja').then(m => ({ default: m.BusinessConsultingAbuja })));
+// 6 Core Service Pages (SEO Landing Pages)
+import { WebDesignAbuja } from './pages/services/WebDesignAbuja';
+import { WebDevelopmentAbuja } from './pages/services/WebDevelopmentAbuja';
+import { SoftwareDevelopmentAbuja } from './pages/services/SoftwareDevelopmentAbuja';
+import { BrandingGraphicDesignAbuja } from './pages/services/BrandingGraphicDesignAbuja';
+import { AISolutionsNigeria } from './pages/services/AISolutionsNigeria';
+import { BusinessConsultingAbuja } from './pages/services/BusinessConsultingAbuja';
 
-// 6 Core Industry Pages + Hub (SEO Optimized)
-const IndustriesIndex = lazy(() => import('./pages/industries/IndustriesIndex').then(m => ({ default: m.IndustriesIndex })));
-const IndustryChurches = lazy(() => import('./pages/industries/IndustryChurches').then(m => ({ default: m.IndustryChurches })));
-const IndustrySchools = lazy(() => import('./pages/industries/IndustrySchools').then(m => ({ default: m.IndustrySchools })));
-const IndustryEventPlanners = lazy(() => import('./pages/industries/IndustryEventPlanners').then(m => ({ default: m.IndustryEventPlanners })));
-const IndustryRealEstate = lazy(() => import('./pages/industries/IndustryRealEstate').then(m => ({ default: m.IndustryRealEstate })));
-const IndustrySMEs = lazy(() => import('./pages/industries/IndustrySMEs').then(m => ({ default: m.IndustrySMEs })));
-const IndustryEcommerce = lazy(() => import('./pages/industries/IndustryEcommerce').then(m => ({ default: m.IndustryEcommerce })));
-
-const LoadingFallback = () => (
-  <div className="min-h-screen flex items-center justify-center bg-brand-light">
-    <motion.div
-      animate={{ rotate: 360 }}
-      transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-      className="w-12 h-12 border-4 border-brand-red border-t-transparent rounded-full"
-    />
-  </div>
-);
+// 6 Core Industry Pages + Hub (SEO Landing Pages)
+import { IndustriesIndex } from './pages/industries/IndustriesIndex';
+import { IndustryChurches } from './pages/industries/IndustryChurches';
+import { IndustrySchools } from './pages/industries/IndustrySchools';
+import { IndustryEventPlanners } from './pages/industries/IndustryEventPlanners';
+import { IndustryRealEstate } from './pages/industries/IndustryRealEstate';
+import { IndustrySMEs } from './pages/industries/IndustrySMEs';
+import { IndustryEcommerce } from './pages/industries/IndustryEcommerce';
+import { ContactPage } from './pages/ContactPage';
 
 const AppContent = () => {
   useAnalytics();
@@ -79,46 +68,44 @@ const AppContent = () => {
     <div className="min-h-screen bg-white">
       <Navbar />
       <main>
-        <Suspense fallback={<LoadingFallback />}>
-          <PageTransition>
-            <Routes>
-              {/* Public Core Routes */}
-              <Route path="/" element={<Home />} />
-              <Route path="/jobs" element={<Navigate to="/portfolio" replace />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/academy" element={<Academy />} />
-              <Route path="/portfolio" element={<PortfolioPage />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:id" element={<BlogPost />} />
-              <Route path="/2026-offer" element={<OfferPage />} />
-              <Route path="/audit-report" element={<AuditReportPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/privacy" element={<Legal type="privacy" />} />
-              <Route path="/terms" element={<Legal type="terms" />} />
-              
-              {/* 6 Dedicated Service SEO Routes */}
-              <Route path="/web-design-abuja" element={<WebDesignAbuja />} />
-              <Route path="/web-development-abuja" element={<WebDevelopmentAbuja />} />
-              <Route path="/software-development-abuja" element={<SoftwareDevelopmentAbuja />} />
-              <Route path="/branding-graphic-design-abuja" element={<BrandingGraphicDesignAbuja />} />
-              <Route path="/ai-solutions-nigeria" element={<AISolutionsNigeria />} />
-              <Route path="/business-consulting-abuja" element={<BusinessConsultingAbuja />} />
+        <PageTransition>
+          <Routes>
+            {/* Public Core Routes */}
+            <Route path="/" element={<Home />} />
+            <Route path="/jobs" element={<Navigate to="/portfolio" replace />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/academy" element={<Academy />} />
+            <Route path="/portfolio" element={<PortfolioPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:id" element={<BlogPost />} />
+            <Route path="/2026-offer" element={<OfferPage />} />
+            <Route path="/audit-report" element={<AuditReportPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy" element={<Legal type="privacy" />} />
+            <Route path="/terms" element={<Legal type="terms" />} />
+            
+            {/* 6 Dedicated Service SEO Routes */}
+            <Route path="/web-design-abuja" element={<WebDesignAbuja />} />
+            <Route path="/web-development-abuja" element={<WebDevelopmentAbuja />} />
+            <Route path="/software-development-abuja" element={<SoftwareDevelopmentAbuja />} />
+            <Route path="/branding-graphic-design-abuja" element={<BrandingGraphicDesignAbuja />} />
+            <Route path="/ai-solutions-nigeria" element={<AISolutionsNigeria />} />
+            <Route path="/business-consulting-abuja" element={<BusinessConsultingAbuja />} />
 
-              {/* 6 Dedicated Industry SEO Routes */}
-              <Route path="/industries" element={<IndustriesIndex />} />
-              <Route path="/industries/churches" element={<IndustryChurches />} />
-              <Route path="/industries/schools" element={<IndustrySchools />} />
-              <Route path="/industries/event-planners" element={<IndustryEventPlanners />} />
-              <Route path="/industries/real-estate" element={<IndustryRealEstate />} />
-              <Route path="/industries/smes" element={<IndustrySMEs />} />
-              <Route path="/industries/ecommerce" element={<IndustryEcommerce />} />
+            {/* 6 Dedicated Industry SEO Routes */}
+            <Route path="/industries" element={<IndustriesIndex />} />
+            <Route path="/industries/churches" element={<IndustryChurches />} />
+            <Route path="/industries/schools" element={<IndustrySchools />} />
+            <Route path="/industries/event-planners" element={<IndustryEventPlanners />} />
+            <Route path="/industries/real-estate" element={<IndustryRealEstate />} />
+            <Route path="/industries/smes" element={<IndustrySMEs />} />
+            <Route path="/industries/ecommerce" element={<IndustryEcommerce />} />
 
-              {/* Fallback */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </PageTransition>
-        </Suspense>
+            {/* Fallback */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </PageTransition>
       </main>
       <Footer />
       <WhatsAppWidget />

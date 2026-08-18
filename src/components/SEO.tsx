@@ -56,19 +56,43 @@ export const SEO: React.FC<SEOProps> = ({
     // fallback if outside router context
   }
 
-  // Derive precise canonical URL
+  // Derive precise canonical URL as a strictly single string
   let canonicalUrl = "https://www.uchetechstudiosng.com.ng/";
-  if (url) {
-    if (url.startsWith('http')) {
-      canonicalUrl = url;
+  if (typeof url === 'string' && url.trim().length > 0) {
+    const cleanUrl = url.trim();
+    if (cleanUrl.startsWith('http://') || cleanUrl.startsWith('https://')) {
+      canonicalUrl = cleanUrl;
     } else {
-      canonicalUrl = `https://www.uchetechstudiosng.com.ng${url.startsWith('/') ? url : `/${url}`}`;
+      canonicalUrl = `https://www.uchetechstudiosng.com.ng${cleanUrl.startsWith('/') ? cleanUrl : `/${cleanUrl}`}`;
     }
   } else {
     canonicalUrl = locationPath === '/' 
       ? "https://www.uchetechstudiosng.com.ng/" 
       : `https://www.uchetechstudiosng.com.ng${locationPath}`;
   }
+
+  // DOM level guarantee: Exactly one canonical link exists with the exact single string URL
+  React.useEffect(() => {
+    try {
+      const canonicalLinks = document.querySelectorAll("link[rel='canonical']");
+      if (canonicalLinks.length > 1) {
+        canonicalLinks.forEach((link, idx) => {
+          if (idx > 0) link.remove();
+        });
+      }
+      let mainCanonical = document.querySelector("link[rel='canonical']") as HTMLLinkElement | null;
+      if (mainCanonical) {
+        mainCanonical.setAttribute('href', canonicalUrl);
+      } else {
+        const link = document.createElement('link');
+        link.setAttribute('rel', 'canonical');
+        link.setAttribute('href', canonicalUrl);
+        document.head.appendChild(link);
+      }
+    } catch {
+      // Safe fallback
+    }
+  }, [canonicalUrl]);
 
   const siteTitle = title.includes("Uchetech Studios") ? title : `${title} | Uchetech Studios`;
 
@@ -174,21 +198,21 @@ export const SEO: React.FC<SEOProps> = ({
       <meta charSet="utf-8" />
 
       {/* Open Graph / Facebook */}
-      <meta property="og:type" content={type} />
-      <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:title" content={siteTitle} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image" content={image} />
+      <meta key="og:type" property="og:type" content={type} />
+      <meta key="og:url" property="og:url" content={canonicalUrl} />
+      <meta key="og:title" property="og:title" content={siteTitle} />
+      <meta key="og:description" property="og:description" content={description} />
+      <meta key="og:image" property="og:image" content={image} />
 
       {/* Twitter */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:url" content={canonicalUrl} />
-      <meta name="twitter:title" content={siteTitle} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
+      <meta key="twitter:card" name="twitter:card" content="summary_large_image" />
+      <meta key="twitter:url" name="twitter:url" content={canonicalUrl} />
+      <meta key="twitter:title" name="twitter:title" content={siteTitle} />
+      <meta key="twitter:description" name="twitter:description" content={description} />
+      <meta key="twitter:image" name="twitter:image" content={image} />
 
       {/* Canonical URL */}
-      <link rel="canonical" href={canonicalUrl} />
+      <link key="canonical" rel="canonical" href={canonicalUrl} />
 
       {/* Structured Data Scripts */}
       <script type="application/ld+json">
