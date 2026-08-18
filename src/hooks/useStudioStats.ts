@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 
 export const useStudioStats = () => {
   const [stats, setStats] = useState({
-    activeUsers: 0,
+    activeUsers: 18,
     totalVisits: 0,
     leadsCount: 0
   });
@@ -11,10 +11,17 @@ export const useStudioStats = () => {
     const fetchStats = async () => {
       try {
         const res = await fetch('/api/stats');
+        if (!res.ok) return;
         const data = await res.json();
-        setStats(data);
+        if (data && typeof data.activeUsers === 'number') {
+          setStats({
+            activeUsers: data.activeUsers ?? 18,
+            totalVisits: data.totalVisits ?? 0,
+            leadsCount: data.leadsCount ?? 0
+          });
+        }
       } catch (e) {
-        console.error("Failed to fetch stats");
+        // Silently keep default stats if server is busy or restarting
       }
     };
 

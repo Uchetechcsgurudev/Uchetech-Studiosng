@@ -6,6 +6,15 @@ import { Link } from 'react-router-dom';
 
 const POSTS = [
   {
+    id: 4,
+    title: 'Bridging the Gap in Event Logistics: The Event CRM Project',
+    excerpt: 'Current Build: How we are pioneering event management infrastructure with zero-friction intake, instant response loops, and automated trigger sequences.',
+    date: 'August 18, 2026',
+    author: 'Engr. Ikechukwu Uche Jemimah',
+    category: 'Event Tech & CRM',
+    image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=800'
+  },
+  {
     id: 1,
     title: 'How to Scale Your SME in 2026: A Digital Roadmap',
     excerpt: 'Discover the essential digital tools and strategies that are helping Nigerian SMEs double their revenue this year.',

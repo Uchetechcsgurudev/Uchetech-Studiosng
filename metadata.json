@@ -1,5 +1,6 @@
 {
   "name": "Uchetech Studiosng",
-  "description": "Digital assets engineered for business scale. Branding, Front-end Development, and Strategic Consulting.",
-  "requestFramePermissions": []
+  "description": "Digital assets engineered for business scale. Branding, Event Management Infrastructure, Front-end Development, and Strategic Consulting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

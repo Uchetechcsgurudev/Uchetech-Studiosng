@@ -5,6 +5,58 @@ import { SEO } from '../components/SEO';
 import { ArrowLeft, Calendar, User, Share2, Clock } from 'lucide-react';
 
 const POSTS = {
+  '4': {
+    title: 'Bridging the Gap in Event Logistics: The Event CRM Project',
+    sectionTitle: 'Current Build: Pioneering Event Management Infrastructure',
+    content: `
+      <p class="text-xl font-medium text-gray-800 leading-relaxed mb-6">
+        <strong>Right now, at Uchetech Studiosng, I am engineering a specialized, next-generation Customer Relationship Management (CRM) tool tailored explicitly for event planners.</strong>
+      </p>
+      <p class="leading-relaxed mb-8">
+        Traditional CRMs fail to address the fast-paced, highly fragmented reality of event management. This upcoming platform unites the art of client onboarding with the rigid science of workflow automation.
+      </p>
+      
+      <h2 class="text-3xl font-black uppercase tracking-tight text-gray-900 mt-12 mb-6">Key Architecture Pillars:</h2>
+      
+      <div class="space-y-6 my-8">
+        <div class="p-6 bg-gray-50 border border-gray-200 rounded-2xl">
+          <h3 class="text-xl font-bold text-gray-900 mb-2">1. Zero-Friction Intake</h3>
+          <p class="text-gray-700 leading-relaxed">
+            Intelligent forms that instantly parse guest metrics, design themes, and budget constraints directly into structured client profiles.
+          </p>
+        </div>
+        
+        <div class="p-6 bg-gray-50 border border-gray-200 rounded-2xl">
+          <h3 class="text-xl font-bold text-gray-900 mb-2">2. Instant Response Loops</h3>
+          <p class="text-gray-700 leading-relaxed">
+            Embedded API integrations—including my signature Email-to-WhatsApp routing loops—to ensure planners and vendors can align instantly without refreshing dashboards.
+          </p>
+        </div>
+        
+        <div class="p-6 bg-gray-50 border border-gray-200 rounded-2xl">
+          <h3 class="text-xl font-bold text-gray-900 mb-2">3. Automated Trigger Sequences</h3>
+          <p class="text-gray-700 leading-relaxed">
+            Smart background scripts managing booking confirmations, vendor coordination tasks, and client follow-ups on autopilot.
+          </p>
+        </div>
+      </div>
+      
+      <div class="p-8 bg-brand-dark text-white rounded-3xl my-10 shadow-xl border border-gray-800">
+        <p class="text-lg md:text-xl font-semibold italic leading-relaxed">
+          "This is more than a tool; it is a secure digital ecosystem designed to turn event logistics from chaotic to systematic."
+        </p>
+      </div>
+      
+      <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4">Why Event Management Demands Custom Infrastructure</h2>
+      <p class="leading-relaxed mb-6">
+        Off-the-shelf CRM solutions assume a linear sales funnel. Event planning is non-linear, multi-stakeholder, and highly deadline-sensitive. From budget adjustments to vendor coordination and instant mobile notifications, our purpose-built platform ensures event managers retain full control while eliminating manual friction.
+      </p>
+    `,
+    date: 'August 18, 2026',
+    author: 'Engr. Ikechukwu Uche Jemimah',
+    category: 'Event Tech & CRM',
+    image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=1200'
+  },
   '1': {
     title: 'How to Scale Your SME in 2026: A Digital Roadmap',
     content: `
@@ -62,7 +114,14 @@ export const BlogPost = () => {
 
   return (
     <div className="pt-32 pb-24 bg-white">
-      <SEO title={post.title} description={post.title} image={post.image} />
+      <SEO 
+        title={post.title} 
+        description={`Current Build and Insight: ${post.title} at Uchetech Studiosng by ${post.author}.`}
+        image={post.image}
+        url={`https://www.uchetechstudiosng.com.ng/blog/${id}`}
+        type="article"
+        keywords="Event Management Infrastructure, Event CRM Project, Event Planners CRM, Email to WhatsApp routing loops, Automated Trigger Sequences, Uchetech Studiosng"
+      />
       
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto">

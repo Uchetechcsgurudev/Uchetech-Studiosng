@@ -27,7 +27,7 @@ export const Footer = () => {
               </h4>
             </Link>
             <p className="text-gray-400 leading-relaxed mb-6">
-              Engineering digital success for Wedding Planners, Fashion Brands, and Educational SMEs through branding, development, and strategic growth.
+              Engineering digital success for Event Planners, Wedding Planners, Fashion Brands, and Educational SMEs through branding, development, and event management infrastructure.
             </p>
             <div className="flex gap-4">
               <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-primary transition-all">
@@ -46,6 +46,7 @@ export const Footer = () => {
             <h5 className="text-brand-primary font-bold uppercase tracking-widest text-sm mb-6">Quick Links</h5>
             <ul className="space-y-4">
               <li><Link to="/" className="text-gray-400 hover:text-white transition-colors">Home</Link></li>
+              <li><Link to="/#current-build" className="text-gray-400 hover:text-white transition-colors">Current Build: Event CRM</Link></li>
               <li><Link to="/jobs" className="text-gray-400 hover:text-white transition-colors">Our Jobs</Link></li>
               <li><Link to="/contact" className="text-gray-400 hover:text-white transition-colors">Contact Us</Link></li>
               <li><a href="https://uchetech-lead-flow.base44.app" className="text-gray-400 hover:text-white transition-colors">Client Portal</a></li>

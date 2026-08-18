@@ -139,17 +139,19 @@ async function startServer() {
 
   app.get("/api/stats", (req, res) => {
     try {
-      const totalVisits = db.prepare("SELECT COUNT(*) as count FROM visits").get() as { count: number };
+      const totalVisits = db.prepare("SELECT COUNT(*) as count FROM visits").get() as { count: number } | undefined;
       const recentVisits = db.prepare("SELECT * FROM visits ORDER BY timestamp DESC LIMIT 10").all();
-      const leadsCount = db.prepare("SELECT COUNT(*) as count FROM leads").get() as { count: number };
+      const leadsCount = db.prepare("SELECT COUNT(*) as count FROM leads").get() as { count: number } | undefined;
       
-      // Mock some additional stats for the dashboard
+      const total = totalVisits?.count ?? 0;
+      const leads = leadsCount?.count ?? 0;
+
       res.json({
-        totalVisits: totalVisits.count,
-        recentVisits,
-        leadsCount: leadsCount.count,
+        totalVisits: total,
+        recentVisits: recentVisits || [],
+        leadsCount: leads,
         activeUsers: Math.floor(Math.random() * 50) + 10,
-        conversionRate: ((leadsCount.count / (totalVisits.count || 1)) * 100).toFixed(1),
+        conversionRate: ((leads / (total || 1)) * 100).toFixed(1),
         avgSessionTime: "4m 12s"
       });
     } catch (error) {
