@@ -24,9 +24,10 @@ export const Navbar = () => {
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
+    { name: 'Services', href: '/services' },
+    { name: 'Industries', href: '/industries' },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Academy', href: '/academy' },
-    { name: 'Services', href: '/services' },
     { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' },
   ];

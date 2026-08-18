@@ -1,6 +1,16 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
 interface SEOProps {
   title?: string;
   description?: string;
@@ -8,19 +18,123 @@ interface SEOProps {
   author?: string;
   image?: string;
   url?: string;
-  type?: string;
+  type?: 'website' | 'article' | 'service';
+  breadcrumbs?: BreadcrumbItem[];
+  faqs?: FAQItem[];
+  serviceSchema?: {
+    name: string;
+    description: string;
+    serviceType?: string;
+    providerName?: string;
+    areaServed?: string;
+  };
+  customSchema?: Record<string, any>;
 }
 
 export const SEO: React.FC<SEOProps> = ({
-  title = "Uchetech Studiosng | Engineering Digital Success",
-  description = "Engineering digital success for Wedding Planners, Fashion Brands, and Educational SMEs through branding, development, and strategic growth.",
-  keywords = "Uchetech Studiosng, digital agency, web development, branding, wedding planners, fashion brands, SMEs growth, Nigeria digital agency",
-  author = "Engr. Ikechukwu",
+  title = "Uchetech Studios | Website Designer in Abuja | Web Design Company Nigeria",
+  description = "Uchetech Studios is a web design and technology company in Abuja helping businesses, churches, schools and organizations build professional websites, software, brands and AI-powered solutions.",
+  keywords = "Web Design Abuja, Website Designer in Abuja, Web Development Abuja, Software Development Abuja, Branding Abuja, Graphic Design Abuja, AI Solutions Nigeria, Business Consulting Abuja, Uchetech Studios",
+  author = "Engr. Ikechukwu Uche Jemimah",
   image = "https://i.ibb.co/Ndz12Cf1/464676781-1740688160080191-5274370580317505912-n.jpg",
   url = "https://www.uchetechstudiosng.com.ng",
-  type = "website"
+  type = "website",
+  breadcrumbs,
+  faqs,
+  serviceSchema,
+  customSchema
 }) => {
-  const siteTitle = title.includes("Uchetech Studiosng") ? title : `${title} | Uchetech Studiosng`;
+  const siteTitle = title.includes("Uchetech Studios") ? title : `${title} | Uchetech Studios`;
+
+  // Base Organization / LocalBusiness Schema
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Uchetech Studios",
+    "alternateName": "Uchetech Studiosng",
+    "image": image,
+    "@id": url,
+    "url": url,
+    "telephone": "+2347040996704",
+    "email": "foreverreal103@gmail.com",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Abuja",
+      "addressRegion": "Federal Capital Territory",
+      "addressCountry": "NG"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 9.0765,
+      "longitude": 7.3986
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Abuja"
+      },
+      {
+        "@type": "Country",
+        "name": "Nigeria"
+      }
+    ],
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    "sameAs": [
+      "https://x.com/UchetechStudios",
+      "https://www.facebook.com/ikechukwu.uchejeminah",
+      "https://www.instagram.com/uchetech_studiosng?igsh=MXkxbXhjZmE2d2ZtMw=="
+    ]
+  };
+
+  // Breadcrumbs schema
+  const breadcrumbsSchema = breadcrumbs && breadcrumbs.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": breadcrumbs.map((item, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": item.name,
+      "item": item.url.startsWith("http") ? item.url : `https://www.uchetechstudiosng.com.ng${item.url}`
+    }))
+  } : null;
+
+  // FAQ Schema
+  const faqSchema = faqs && faqs.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  } : null;
+
+  // Service Schema
+  const serviceDetailSchema = serviceSchema ? {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": serviceSchema.name,
+    "description": serviceSchema.description,
+    "serviceType": serviceSchema.serviceType || serviceSchema.name,
+    "provider": {
+      "@type": "ProfessionalService",
+      "name": serviceSchema.providerName || "Uchetech Studios",
+      "url": "https://www.uchetechstudiosng.com.ng"
+    },
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": serviceSchema.areaServed || "Abuja, Nigeria"
+    }
+  } : null;
 
   return (
     <Helmet>
@@ -49,47 +163,35 @@ export const SEO: React.FC<SEOProps> = ({
       {/* Canonical URL */}
       <link rel="canonical" href={url} />
 
-      {/* Structured Data */}
+      {/* Structured Data Scripts */}
       <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ProfessionalService",
-          "name": "Uchetech Studiosng",
-          "image": image,
-          "@id": url,
-          "url": url,
-          "telephone": "+2347040996704",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Lagos, Nigeria",
-            "addressLocality": "Lagos",
-            "addressRegion": "Lagos",
-            "postalCode": "100001",
-            "addressCountry": "NG"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 6.5244,
-            "longitude": 3.3792
-          },
-          "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday"
-            ],
-            "opens": "09:00",
-            "closes": "17:00"
-          },
-          "sameAs": [
-            "https://www.instagram.com/uchetechstudiosng",
-            "https://www.linkedin.com/company/uchetechstudiosng"
-          ]
-        })}
+        {JSON.stringify(organizationSchema)}
       </script>
+
+      {breadcrumbsSchema && (
+        <script type="application/ld+json">
+          {JSON.stringify(breadcrumbsSchema)}
+        </script>
+      )}
+
+      {faqSchema && (
+        <script type="application/ld+json">
+          {JSON.stringify(faqSchema)}
+        </script>
+      )}
+
+      {serviceDetailSchema && (
+        <script type="application/ld+json">
+          {JSON.stringify(serviceDetailSchema)}
+        </script>
+      )}
+
+      {customSchema && (
+        <script type="application/ld+json">
+          {JSON.stringify(customSchema)}
+        </script>
+      )}
     </Helmet>
   );
 };
+

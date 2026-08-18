@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+  <!-- Core Pages -->
   <url>
     <loc>https://www.uchetechstudiosng.com.ng/</loc>
     <lastmod>2026-08-18</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
@@ -18,8 +19,15 @@
   <url>
     <loc>https://www.uchetechstudiosng.com.ng/services</loc>
     <lastmod>2026-08-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/industries</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
 
   <url>
@@ -30,38 +38,146 @@
   </url>
 
   <url>
-    <loc>https://www.uchetechstudiosng.com.ng/blog</loc>
+    <loc>https://www.uchetechstudiosng.com.ng/academy</loc>
     <lastmod>2026-08-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://www.uchetechstudiosng.com.ng/blog/4</loc>
+    <loc>https://www.uchetechstudiosng.com.ng/blog</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/contact</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 6 Service SEO Landing Pages -->
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/web-design-abuja</loc>
     <lastmod>2026-08-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
 
   <url>
-    <loc>https://www.uchetechstudiosng.com.ng/blog/1</loc>
+    <loc>https://www.uchetechstudiosng.com.ng/web-development-abuja</loc>
     <lastmod>2026-08-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
 
   <url>
-    <loc>https://www.uchetechstudiosng.com.ng/blog/2</loc>
+    <loc>https://www.uchetechstudiosng.com.ng/software-development-abuja</loc>
     <lastmod>2026-08-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
 
   <url>
-    <loc>https://www.uchetechstudiosng.com.ng/blog/3</loc>
+    <loc>https://www.uchetechstudiosng.com.ng/branding-graphic-design-abuja</loc>
     <lastmod>2026-08-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/ai-solutions-nigeria</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/business-consulting-abuja</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <!-- 6 Industry SEO Landing Pages -->
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/industries/churches</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/industries/schools</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/industries/event-planners</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/industries/real-estate</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/industries/smes</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/industries/ecommerce</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- High Priority Articles -->
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/blog/website-cost-nigeria</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/blog/web-design-abuja</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/blog/ai-for-nigerian-businesses</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/blog/branding-nigeria</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.uchetechstudiosng.com.ng/blog/event-crm-project</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
 
   <url>
@@ -72,17 +188,10 @@
   </url>
 
   <url>
-    <loc>https://www.uchetechstudiosng.com.ng/academy</loc>
+    <loc>https://www.uchetechstudiosng.com.ng/2026-offer</loc>
     <lastmod>2026-08-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.uchetechstudiosng.com.ng/contact</loc>
-    <lastmod>2026-08-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 
   <url>

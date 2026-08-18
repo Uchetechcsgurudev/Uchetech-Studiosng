@@ -1,212 +1,277 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { GraduationCap, BookOpen, Users, Zap, ArrowRight, Star, Globe, ShieldCheck } from 'lucide-react';
+import { 
+  Bot, Code, Palette, FileSpreadsheet, Headphones, Video, 
+  ArrowRight, CheckCircle2, HelpCircle, Sparkles, GraduationCap, ShieldCheck 
+} from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
-import { Counter } from '../components/Counter';
+
+const COURSES = [
+  {
+    id: "ai-content-creation",
+    title: "AI-Driven Content Creation",
+    icon: Bot,
+    tagline: "Master Multimodal AI Production",
+    duration: "4 Weeks",
+    fee: "Affordable SME/Student Plan",
+    description: "Learn how to use modern AI tools to create images, videos, written content, social media content and digital marketing materials.",
+    outcomes: [
+      "Generate high-converting marketing copy & sales funnels with LLMs",
+      "Produce brand photography & visual assets using modern AI image tools",
+      "Automate social media calendars and video script production",
+      "Build custom prompt libraries fine-tuned for businesses"
+    ]
+  },
+  {
+    id: "vibe-coding",
+    title: "Vibe Coding for Beginners",
+    icon: Code,
+    tagline: "Build Real Software With AI Guidance",
+    duration: "6 Weeks",
+    fee: "Hands-on Cohort",
+    description: "Learn how to build websites and digital products using HTML, CSS, JavaScript and modern AI-assisted development tools.",
+    outcomes: [
+      "Understand core web fundamentals (HTML5, Tailwind CSS, JavaScript)",
+      "Use AI coding assistants (Cursor, Claude, Copilot) to build real web apps",
+      "Deploy interactive web projects live on global cloud hosting",
+      "Connect databases and authentication without drowning in syntax"
+    ]
+  },
+  {
+    id: "graphic-design",
+    title: "Graphic Design",
+    icon: Palette,
+    tagline: "Visual Identity & Marketing Graphics",
+    duration: "6 Weeks",
+    fee: "Practical Project Track",
+    description: "Learn the fundamentals of graphic design and create professional marketing and branding materials.",
+    outcomes: [
+      "Master composition, color harmony, and typographic hierarchy",
+      "Design logos, brand guidelines, and executive business cards",
+      "Create high-converting social media creatives and promotional flyers",
+      "Export print-ready CMYK assets and vector formats for real clients"
+    ]
+  },
+  {
+    id: "microsoft-office",
+    title: "Microsoft Office",
+    icon: FileSpreadsheet,
+    tagline: "Essential Productivity & Data Analysis",
+    duration: "4 Weeks",
+    fee: "Foundational Skills Track",
+    description: "Build practical skills in Microsoft Word, Excel, PowerPoint and other productivity tools.",
+    outcomes: [
+      "Master Excel formulas, pivot tables, data visualization, and financial models",
+      "Format executive business proposals and documentation in Word",
+      "Design compelling, animated corporate slide presentations in PowerPoint",
+      "Streamline daily administrative workflows and data management"
+    ]
+  },
+  {
+    id: "virtual-assistance",
+    title: "Virtual Assistance",
+    icon: Headphones,
+    tagline: "Global Remote Career Readiness",
+    duration: "4 Weeks",
+    fee: "Career Accelerator",
+    description: "Learn the tools and workflows required to provide professional virtual assistance services.",
+    outcomes: [
+      "Executive calendar management, inbox zero, and client communication",
+      "Project management software mastery (Notion, Trello, Asana, Slack)",
+      "Travel coordination, research, and business data organization",
+      "How to pitch, onboard, and retain international remote clients"
+    ]
+  },
+  {
+    id: "video-editing",
+    title: "Video Editing",
+    icon: Video,
+    tagline: "Short-Form & Commercial Video Craft",
+    duration: "5 Weeks",
+    fee: "Creative Studio Track",
+    description: "Learn practical video editing for social media, marketing and digital content.",
+    outcomes: [
+      "Master timeline pacing, cuts, transitions, and audio syncing",
+      "Produce viral short-form videos for TikTok, Reels, and YouTube Shorts",
+      "Color grading, motion graphics, and dynamic typography subtitles",
+      "Workflow optimization using Premier Pro, CapCut, and DaVinci Resolve"
+    ]
+  }
+];
+
+const FAQS = [
+  {
+    question: "Do you train people in AI and technology?",
+    answer: "Yes. Uchetech Academy is the learning arm of Uchetech Studios, providing practical, project-focused digital skills and technology training designed for immediate workplace application."
+  },
+  {
+    question: "Are these courses suitable for complete beginners?",
+    answer: "Yes! All our courses start with core foundations and build progressively with guided hands-on exercises, mentorship, and real-world projects."
+  },
+  {
+    question: "Are the training sessions online or physical?",
+    answer: "We offer interactive live online cohorts accessible anywhere in Nigeria, with dedicated project review sessions and community support."
+  },
+  {
+    question: "Do students receive a certificate upon completion?",
+    answer: "Yes. Students who successfully complete all course milestones and present their capstone project receive a verified Uchetech Academy Certificate of Completion."
+  }
+];
 
 export const Academy = () => {
-  const courses = [
-    {
-      title: 'AI for Business Growth',
-      duration: '4 Weeks',
-      level: 'Beginner to Intermediate',
-      description: 'Learn how to leverage ChatGPT, Midjourney, and automation tools to 10x your business productivity.',
-      icon: Zap,
-      color: 'bg-brand-red'
-    },
-    {
-      title: 'Visual Identity Mastery',
-      duration: '6 Weeks',
-      level: 'Intermediate',
-      description: 'A deep dive into brand strategy, typography, and professional engineering-led design principles for non-engineers.',
-      icon: BookOpen,
-      color: 'bg-brand-blue'
-    },
-    {
-      title: 'Digital Asset Engineering',
-      duration: '8 Weeks',
-      level: 'Advanced',
-      description: 'Learn the Uchetech framework for building high-converting websites and scalable digital systems.',
-      icon: GraduationCap,
-      color: 'bg-brand-dark'
-    }
-  ];
+  const [selectedCourse, setSelectedCourse] = useState<string | null>(null);
 
   return (
-    <div className="bg-white text-brand-dark min-h-screen">
+    <div className="bg-white min-h-screen pt-28 pb-24 text-gray-900">
       <SEO 
-        title="Academy | Master Future Skills"
-        description="Join Uchetech Academy to learn AI for business growth, visual identity mastery, and digital asset engineering from industry experts."
-        keywords="Uchetech Academy, AI business training, brand strategy course, digital asset engineering, learn web development Nigeria"
+        title="Uchetech Academy | Practical Technology, AI & Digital Skills Training"
+        description="Learn Technology. Create With AI. Build Digital Skills. Uchetech Academy provides practical digital skills, AI tools, coding, design, and productivity training."
+        keywords="Uchetech Academy, AI Training Nigeria, Learn Web Development Abuja, Graphic Design Training Abuja, Virtual Assistant Course Nigeria, Vibe Coding"
+        url="https://www.uchetechstudiosng.com.ng/academy"
+        type="website"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Academy", url: "/academy" }
+        ]}
+        faqs={FAQS}
+        customSchema={{
+          "@context": "https://schema.org",
+          "@type": "EducationalOrganization",
+          "name": "Uchetech Academy",
+          "url": "https://www.uchetechstudiosng.com.ng/academy",
+          "description": "Practical Technology, AI & Digital Skills Training by Uchetech Studios."
+        }}
       />
 
-      {/* Hero Section - Editorial Style */}
-      <section className="pt-32 md:pt-48 pb-20 md:pb-32 relative overflow-hidden bg-brand-dark text-white">
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none select-none flex items-center justify-center">
-          <span className="text-[40vw] md:text-[30vw] font-black tracking-tighter">ACADEMY</span>
-        </div>
-        
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 md:gap-24 items-end">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1, ease: "easeOut" }}
-            >
-              <div className="inline-flex items-center gap-3 bg-white/5 border border-white/10 px-6 py-2 rounded-full mb-8 md:mb-12">
-                <div className="w-2 h-2 bg-brand-red rounded-full animate-pulse" />
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">2026 Admissions Open</span>
-              </div>
-              
-              <h1 className="text-6xl md:text-[10rem] font-black leading-[0.82] tracking-tighter uppercase mb-12 md:mb-16">
-                Master <br />
-                <span className="text-brand-red">Future.</span>
-              </h1>
-              
-              <div className="max-w-xl">
-                <p className="text-xl md:text-3xl text-gray-400 leading-tight font-medium mb-12">
-                  We don't just build systems; we train the people who run them. Join our academy to learn engineering-first principles.
-                </p>
-                
-                <div className="flex flex-wrap gap-8 md:gap-12">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-white/5 flex items-center justify-center">
-                      <Users size={24} className="text-brand-red md:size-32" />
-                    </div>
-                    <div>
-                      <div className="text-2xl md:text-3xl font-black">
-                        <Counter value={500} suffix="+" />
-                      </div>
-                      <div className="text-[10px] font-black uppercase tracking-widest opacity-40">Alumni</div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-white/5 flex items-center justify-center">
-                      <Star size={24} className="text-brand-red md:size-32" />
-                    </div>
-                    <div>
-                      <div className="text-2xl md:text-3xl font-black">
-                        <Counter value={4.9} decimals={1} suffix="/5" />
-                      </div>
-                      <div className="text-[10px] font-black uppercase tracking-widest opacity-40">Rating</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+      {/* Hero Header */}
+      <section className="bg-[#0a0a0a] text-white py-20 md:py-28 relative overflow-hidden border-b border-white/10">
+        <div className="container mx-auto px-6 max-w-5xl text-center">
+          <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest text-brand-red mb-6">
+            <GraduationCap size={14} /> Practical Tech & AI Training
+          </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, delay: 0.2 }}
-              className="relative"
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-white leading-tight mb-4">
+            Uchetech Academy
+          </h1>
+
+          <p className="text-sm md:text-base font-black uppercase tracking-[0.25em] text-brand-red mb-6">
+            Learn Technology. Create With AI. Build Digital Skills.
+          </p>
+
+          <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed mb-10">
+            Uchetech Academy is the learning and training arm of Uchetech Studios. Our goal is to make practical technology and digital skills easier to understand and apply. Instead of focusing only on theory, our training emphasizes practical skills, real projects and tools that learners can use in real-world situations.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a 
+              href="#courses-grid" 
+              className="px-8 py-4 bg-brand-red hover:bg-red-600 text-white rounded-full font-black text-xs uppercase tracking-widest transition-all shadow-xl"
             >
-              <div className="aspect-[4/3] bg-white/5 border border-white/10 rounded-[40px] md:rounded-[60px] p-8 md:p-20 flex flex-col justify-center">
-                <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-6 md:mb-8 leading-none">
-                  The Uchetech <br />Blueprint.
-                </h2>
-                <p className="text-gray-400 text-base md:text-lg mb-8 md:mb-12 leading-relaxed font-medium">
-                  Our curriculum is built on real-world agency experience. You learn the exact frameworks we use to build brands for global clients.
-                </p>
-                <div className="space-y-4 md:space-y-6">
-                  {[
-                    { icon: ShieldCheck, text: 'Industry Certified Curriculum' },
-                    { icon: Globe, text: 'Global Community Access' },
-                    { icon: Zap, text: 'Direct Mentorship' }
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-center gap-4">
-                      <item.icon size={18} className="text-brand-red" />
-                      <span className="text-[10px] md:text-sm font-black uppercase tracking-widest">{item.text}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
+              Explore All Courses
+            </a>
+            <Link 
+              to="/contact" 
+              className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/15 rounded-full font-black text-xs uppercase tracking-widest transition-all"
+            >
+              Enquire for Corporate Training
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Course Selection - Bento Grid Style */}
-      <section id="courses" className="py-20 md:py-32 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 md:mb-24">
-            <div className="max-w-2xl">
-              <div className="text-brand-red font-black uppercase tracking-[0.4em] text-[10px] mb-4">Curriculum</div>
-              <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-none">
-                Our <span className="text-brand-blue">Programs.</span>
-              </h2>
-            </div>
-            <div className="w-32 h-[1px] bg-gray-100 hidden md:block" />
+      {/* Courses Grid */}
+      <section id="courses-grid" className="py-20 bg-white">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-red block mb-3">Our Curriculum</span>
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900">
+              6 Practical Training Programs for the Future of Work
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-            {courses.map((course, index) => (
-              <motion.div
-                key={course.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="group relative bg-gray-50 rounded-[40px] md:rounded-[60px] p-8 md:p-16 border border-transparent hover:border-brand-red/20 transition-all duration-700 flex flex-col justify-between min-h-[450px] md:min-h-[500px]"
-              >
-                <div>
-                  <div className={`w-16 h-16 md:w-20 md:h-20 ${course.color} rounded-2xl md:rounded-[30px] flex items-center justify-center text-white mb-8 md:mb-12 shadow-2xl group-hover:scale-110 transition-transform duration-500`}>
-                    <course.icon size={28} className="md:size-36" />
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {COURSES.map((course) => {
+              const Icon = course.icon;
+              return (
+                <motion.div
+                  key={course.id}
+                  id={course.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  className="bg-gray-50 hover:bg-white border border-gray-200 hover:border-brand-red/50 rounded-3xl p-8 transition-all hover:shadow-xl flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="w-12 h-12 rounded-2xl bg-brand-dark text-brand-red flex items-center justify-center shadow-sm">
+                        <Icon size={24} />
+                      </div>
+                      <span className="text-xs font-bold px-3 py-1 bg-white border border-gray-200 rounded-full text-gray-700">
+                        {course.duration}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl font-bold text-gray-900 mb-1">{course.title}</h3>
+                    <p className="text-xs font-bold uppercase tracking-wider text-brand-red mb-4">{course.tagline}</p>
+                    <p className="text-sm text-gray-600 leading-relaxed mb-6">{course.description}</p>
+
+                    <div className="pt-4 border-t border-gray-200">
+                      <h4 className="text-xs font-black uppercase tracking-wider text-gray-500 mb-3">What You Will Learn:</h4>
+                      <ul className="space-y-2 mb-6">
+                        {course.outcomes.map((out, oIdx) => (
+                          <li key={oIdx} className="flex items-start gap-2 text-xs text-gray-700">
+                            <CheckCircle2 size={14} className="text-brand-red shrink-0 mt-0.5" />
+                            <span>{out}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                  <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tighter mb-4 md:mb-6 leading-none group-hover:text-brand-red transition-colors">
-                    {course.title}
-                  </h3>
-                  <div className="flex flex-wrap gap-3 md:gap-4 mb-6 md:mb-8">
-                    <span className="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-gray-400 bg-white px-3 md:px-4 py-1.5 md:py-2 rounded-full border border-gray-100">
-                      {course.duration}
-                    </span>
-                    <span className="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-gray-400 bg-white px-3 md:px-4 py-1.5 md:py-2 rounded-full border border-gray-100">
-                      {course.level}
-                    </span>
+
+                  <div className="pt-4 border-t border-gray-200">
+                    <Link
+                      to="/contact"
+                      className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 bg-brand-dark hover:bg-brand-red text-white rounded-full font-bold text-xs uppercase tracking-widest transition-colors"
+                    >
+                      Register For Course <ArrowRight size={14} />
+                    </Link>
                   </div>
-                  <p className="text-gray-500 text-base md:text-lg leading-relaxed font-medium mb-8 md:mb-12">
-                    {course.description}
-                  </p>
-                </div>
-                
-                <button className="w-full bg-brand-dark text-white py-5 md:py-6 rounded-2xl md:rounded-[30px] font-black uppercase tracking-[0.2em] text-[10px] flex items-center justify-center gap-3 hover:bg-brand-red transition-all active:scale-95">
-                  View Syllabus
-                  <ArrowRight size={14} />
-                </button>
-              </motion.div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Academy FAQs */}
+      <section className="py-20 bg-gray-50 border-t border-gray-200">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <div className="text-center mb-12">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-red block mb-3">Student Questions</span>
+            <h2 className="text-3xl font-black text-gray-900">Frequently Asked Questions</h2>
+          </div>
+          <div className="space-y-4">
+            {FAQS.map((faq, idx) => (
+              <div key={idx} className="p-6 bg-white border border-gray-200 rounded-2xl">
+                <h3 className="text-base font-bold text-gray-900 mb-2">{faq.question}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">{faq.answer}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section - Minimalist & Bold */}
-      <section className="py-32 md:py-48 bg-brand-dark text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-brand-red opacity-[0.02]" />
-        <div className="container mx-auto px-6 text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-6xl md:text-[12rem] font-black uppercase tracking-tighter leading-[0.8] mb-12 md:mb-16">
-              Start Your <br />
-              <span className="text-brand-red">Legacy.</span>
-            </h2>
-            <div className="max-w-2xl mx-auto mb-12 md:mb-16">
-              <p className="text-lg md:text-2xl text-gray-400 font-medium leading-relaxed">
-                Join our next cohort and learn directly from industry experts. Limited slots available for the 2026 session.
-              </p>
-            </div>
-            <a 
-              href="https://wa.me/2347040996704?text=I%20want%20to%20enroll%20in%20Uchetech%20Academy" 
-              className="inline-flex items-center gap-4 md:gap-6 bg-white text-brand-dark px-10 md:px-16 py-6 md:py-8 rounded-full text-[10px] md:text-xs font-black uppercase tracking-[0.3em] hover:bg-brand-red hover:text-white transition-all hover:scale-105 shadow-2xl"
-            >
-              Enroll Now <ArrowRight size={20} />
-            </a>
-          </motion.div>
+      {/* Final CTA */}
+      <section className="py-16 bg-brand-dark text-white text-center">
+        <div className="container mx-auto px-6 max-w-3xl">
+          <h2 className="text-3xl font-black mb-4">Ready to accelerate your digital skills?</h2>
+          <p className="text-gray-400 mb-8">Join the upcoming cohort or request custom team training for your organization.</p>
+          <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 bg-brand-red hover:bg-red-600 text-white rounded-full font-black text-xs uppercase tracking-widest shadow-xl">
+            Register With Uchetech Academy <ArrowRight size={16} />
+          </Link>
         </div>
       </section>
     </div>
   );
 };
-
