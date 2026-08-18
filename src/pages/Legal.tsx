@@ -13,7 +13,15 @@ export const Legal = ({ type }: { type: 'privacy' | 'terms' }) => {
 
   return (
     <div className="pt-32 pb-24 bg-gray-50 min-h-screen">
-      <SEO title={title} description={description} />
+      <SEO 
+        title={`${title} | Uchetech Studios`} 
+        description={description}
+        url={`https://www.uchetechstudiosng.com.ng/${type}`}
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: title, url: `/${type}` }
+        ]}
+      />
       
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto">

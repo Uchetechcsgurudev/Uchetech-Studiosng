@@ -15,9 +15,10 @@ export const Home = () => {
   return (
     <>
       <SEO 
-        title="Uchetech Studiosng | Engineering Digital Success"
-        description="Engineering digital success for Event Planners, Wedding Planners, Fashion Brands, and Educational SMEs through branding, development, and event management infrastructure."
-        keywords="Uchetech Studiosng, Event Management Infrastructure, Event CRM Project, Event Planners CRM, digital agency Nigeria, web development, branding, business growth, SMEs"
+        title="Uchetech Studios | Website Designer in Abuja | Web Design Company Nigeria"
+        description="Uchetech Studios is a web design and technology company in Abuja helping businesses, churches, schools and organizations build professional websites, software, brands and AI-powered solutions."
+        keywords="Web Design Abuja, Website Designer in Abuja, Web Design Company Nigeria, Software Development Abuja, Branding Abuja, AI Solutions Nigeria, Uchetech Studios"
+        url="https://www.uchetechstudiosng.com.ng/"
       />
       <Hero />
       <TrustLogos />

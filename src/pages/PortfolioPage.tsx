@@ -39,8 +39,14 @@ export const PortfolioPage = () => {
   return (
     <div className="bg-[#0a0a0a] text-white min-h-screen pt-20">
       <SEO 
-        title={`Portfolio | ${USER_INFO.name}`}
-        description={`Professional ${USER_INFO.title} portfolio showcasing brand identity, logo design, and more.`}
+        title="Portfolio & Projects | Uchetech Studios"
+        description="Explore Uchetech Studios portfolio of web design, custom software, brand identity systems, and digital ecosystems engineered for clients across Nigeria and globally."
+        keywords="Uchetech Studios Portfolio, Web Design Portfolio Abuja, Software Projects Nigeria, Brand Identity Case Studies"
+        url="https://www.uchetechstudiosng.com.ng/portfolio"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Portfolio", url: "/portfolio" }
+        ]}
       />
 
       {/* Back Button */}

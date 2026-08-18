@@ -35,8 +35,14 @@ export const ContactPage = () => {
   return (
     <div className="pt-20 bg-white">
       <SEO 
-        title="Contact Us | Uchetech Studiosng"
-        description="Get in touch with Uchetech Studiosng for your branding, web development, and growth strategy needs."
+        title="Contact Us | Uchetech Studios Abuja"
+        description="Get in touch with Uchetech Studios in Abuja, Nigeria for your website design, custom software development, branding, and practical AI technology needs."
+        keywords="Contact Uchetech Studios, Web Designer Abuja Contact, Software Developer Abuja Office, Technology Agency Nigeria"
+        url="https://www.uchetechstudiosng.com.ng/contact"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "Contact", url: "/contact" }
+        ]}
       />
       
       {/* Editorial Hero Section */}

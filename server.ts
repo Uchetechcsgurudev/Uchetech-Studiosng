@@ -172,6 +172,19 @@ async function startServer() {
     res.json(leads);
   });
 
+  // Direct PDF Download Endpoint
+  app.get("/api/download-audit-pdf", (req, res) => {
+    const pdfPath = path.join(__dirname, "public", "Uchetech_Studios_SEO_Audit.pdf");
+    if (fs.existsSync(pdfPath)) {
+      res.setHeader("Content-Disposition", 'attachment; filename="Uchetech_Studios_SEO_Audit_Report.pdf"');
+      res.setHeader("Content-Type", "application/pdf");
+      const fileStream = fs.createReadStream(pdfPath);
+      fileStream.pipe(res);
+    } else {
+      res.status(404).send("Audit report PDF not found");
+    }
+  });
+
   // Testimonials API
   app.get("/api/testimonials", (req, res) => {
     const testimonials = db.prepare("SELECT * FROM testimonials ORDER BY timestamp DESC").all();

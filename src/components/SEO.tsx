@@ -1,5 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
+import { CONTACT_INFO } from '../constants';
 
 interface BreadcrumbItem {
   name: string;
@@ -37,13 +39,35 @@ export const SEO: React.FC<SEOProps> = ({
   keywords = "Web Design Abuja, Website Designer in Abuja, Web Development Abuja, Software Development Abuja, Branding Abuja, Graphic Design Abuja, AI Solutions Nigeria, Business Consulting Abuja, Uchetech Studios",
   author = "Engr. Ikechukwu Uche Jemimah",
   image = "https://i.ibb.co/Ndz12Cf1/464676781-1740688160080191-5274370580317505912-n.jpg",
-  url = "https://www.uchetechstudiosng.com.ng",
+  url,
   type = "website",
   breadcrumbs,
   faqs,
   serviceSchema,
   customSchema
 }) => {
+  let locationPath = '/';
+  try {
+    const location = useLocation();
+    locationPath = location.pathname;
+  } catch {
+    // fallback if outside router context
+  }
+
+  // Derive precise canonical URL
+  let canonicalUrl = "https://www.uchetechstudiosng.com.ng/";
+  if (url) {
+    if (url.startsWith('http')) {
+      canonicalUrl = url;
+    } else {
+      canonicalUrl = `https://www.uchetechstudiosng.com.ng${url.startsWith('/') ? url : `/${url}`}`;
+    }
+  } else {
+    canonicalUrl = locationPath === '/' 
+      ? "https://www.uchetechstudiosng.com.ng/" 
+      : `https://www.uchetechstudiosng.com.ng${locationPath}`;
+  }
+
   const siteTitle = title.includes("Uchetech Studios") ? title : `${title} | Uchetech Studios`;
 
   // Base Organization / LocalBusiness Schema
@@ -53,10 +77,10 @@ export const SEO: React.FC<SEOProps> = ({
     "name": "Uchetech Studios",
     "alternateName": "Uchetech Studiosng",
     "image": image,
-    "@id": url,
-    "url": url,
+    "@id": canonicalUrl,
+    "url": canonicalUrl,
     "telephone": "+2347040996704",
-    "email": "foreverreal103@gmail.com",
+    "email": CONTACT_INFO?.email || "ikechukwu.jemimah@gmail.com",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
@@ -148,20 +172,20 @@ export const SEO: React.FC<SEOProps> = ({
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />
-      <meta property="og:url" content={url} />
+      <meta property="og:url" content={canonicalUrl} />
       <meta property="og:title" content={siteTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:url" content={url} />
+      <meta name="twitter:url" content={canonicalUrl} />
       <meta name="twitter:title" content={siteTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
 
       {/* Canonical URL */}
-      <link rel="canonical" href={url} />
+      <link rel="canonical" href={canonicalUrl} />
 
       {/* Structured Data Scripts */}
       <script type="application/ld+json">

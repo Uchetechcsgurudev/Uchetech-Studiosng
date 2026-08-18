@@ -12,9 +12,14 @@ export const About = () => {
   return (
     <div className="pt-32">
       <SEO 
-        title="About Us"
-        description="Learn about Uchetech Studiosng's mission to empower SMEs across Africa with high-performance digital assets and AI-driven strategies."
-        keywords="about Uchetech Studiosng, digital agency mission, Africa SMEs growth, digital engineering"
+        title="About Us | Uchetech Studios"
+        description="Learn about Uchetech Studios mission to empower SMEs across Nigeria and Africa with high-performance websites, custom software, and AI-driven digital systems."
+        keywords="About Uchetech Studios, Digital Agency Abuja, Engr. Ikechukwu Uche Jemimah, Software Development Nigeria"
+        url="https://www.uchetechstudiosng.com.ng/about"
+        breadcrumbs={[
+          { name: "Home", url: "/" },
+          { name: "About Us", url: "/about" }
+        ]}
       />
       <section className="py-24 bg-gray-50 relative overflow-hidden">
         {/* Background Decorative Elements */}

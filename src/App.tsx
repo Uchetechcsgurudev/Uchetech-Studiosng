@@ -4,7 +4,7 @@
  */
 
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -28,6 +28,7 @@ const Legal = lazy(() => import('./pages/Legal').then(m => ({ default: m.Legal }
 const NotFound = lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
 const Blog = lazy(() => import('./pages/Blog').then(m => ({ default: m.Blog })));
 const BlogPost = lazy(() => import('./pages/BlogPost').then(m => ({ default: m.BlogPost })));
+const AuditReportPage = lazy(() => import('./pages/AuditReportPage').then(m => ({ default: m.AuditReportPage })));
 
 // 6 Core Service Pages (SEO Optimized)
 const WebDesignAbuja = lazy(() => import('./pages/services/WebDesignAbuja').then(m => ({ default: m.WebDesignAbuja })));
@@ -83,7 +84,7 @@ const AppContent = () => {
             <Routes>
               {/* Public Core Routes */}
               <Route path="/" element={<Home />} />
-              <Route path="/jobs" element={<OurJobs />} />
+              <Route path="/jobs" element={<Navigate to="/portfolio" replace />} />
               <Route path="/about" element={<About />} />
               <Route path="/academy" element={<Academy />} />
               <Route path="/portfolio" element={<PortfolioPage />} />
@@ -91,6 +92,7 @@ const AppContent = () => {
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:id" element={<BlogPost />} />
               <Route path="/2026-offer" element={<OfferPage />} />
+              <Route path="/audit-report" element={<AuditReportPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy" element={<Legal type="privacy" />} />
               <Route path="/terms" element={<Legal type="terms" />} />
