@@ -21,6 +21,7 @@ interface SEOProps {
   image?: string;
   url?: string;
   type?: 'website' | 'article' | 'service';
+  noIndex?: boolean;
   breadcrumbs?: BreadcrumbItem[];
   faqs?: FAQItem[];
   serviceSchema?: {
@@ -41,6 +42,7 @@ export const SEO: React.FC<SEOProps> = ({
   image = "https://i.ibb.co/Ndz12Cf1/464676781-1740688160080191-5274370580317505912-n.jpg",
   url,
   type = "website",
+  noIndex = false,
   breadcrumbs,
   faqs,
   serviceSchema,
@@ -167,6 +169,7 @@ export const SEO: React.FC<SEOProps> = ({
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
       <meta name="author" content={author} />
+      <meta name="robots" content={noIndex ? "noindex, nofollow" : "index, follow"} />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta charSet="utf-8" />
 

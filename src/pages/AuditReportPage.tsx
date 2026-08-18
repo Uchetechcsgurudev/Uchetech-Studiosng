@@ -17,8 +17,9 @@ export const AuditReportPage = () => {
     <div className="bg-white min-h-screen pt-32 pb-24 text-gray-900">
       <SEO 
         title="SEO & Website Implementation Audit Report | Uchetech Studios"
-        description="Download the official Uchetech Studios SEO and Website Implementation Audit Report (PDF). Complete analysis of 24 pages, JSON-LD schemas, and ranking recommendations."
+        description="Internal diagnostic audit report for Uchetech Studios website implementation."
         url="https://www.uchetechstudiosng.com.ng/audit-report"
+        noIndex={true}
       />
 
       <div className="container mx-auto px-6 max-w-4xl">
