@@ -395,7 +395,7 @@ I thrive on transforming complex ideas into clear, engaging digital solutions, w
 
 export const USER_INFO = {
   name: 'Ikechukwu Uche Jemimah',
-  title: 'Engineering Partner',
+  title: 'Founder & Lead Software Developer',
   imageUrl: 'https://i.ibb.co/pBNXymTD/643924675-2121597138655956-2305447218069450719-n.jpg',
   yearsOfExperience: '7+'
 };

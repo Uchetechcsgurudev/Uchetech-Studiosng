@@ -56,6 +56,7 @@ export const CurrentBuild = () => {
             "@type": "Person",
             "name": "Ikechukwu Uche Jemimah",
             "jobTitle": "Founder & Lead Software Developer",
+            "url": "https://www.uchetechstudiosng.com.ng/about/ikechukwu-uche-jemimah",
             "worksFor": {
               "@type": "Organization",
               "name": "Uchetech Studiosng",

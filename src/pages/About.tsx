@@ -14,7 +14,7 @@ export const About = () => {
       <SEO 
         title="About Us | Uchetech Studios"
         description="Learn about Uchetech Studios mission to empower SMEs across Nigeria and Africa with high-performance websites, custom software, and AI-driven digital systems."
-        keywords="About Uchetech Studios, Digital Agency Abuja, Engr. Ikechukwu Uche Jemimah, Software Development Nigeria"
+        keywords="About Uchetech Studios, Digital Agency Abuja, Ikechukwu Uche Jemimah, Software Development Nigeria"
         url="https://www.uchetechstudiosng.com.ng/about"
         breadcrumbs={[
           { name: "Home", url: "/" },

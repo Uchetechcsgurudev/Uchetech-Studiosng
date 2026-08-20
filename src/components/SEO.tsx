@@ -38,7 +38,7 @@ export const SEO: React.FC<SEOProps> = ({
   title = "Uchetech Studios | Website Designer in Abuja | Web Design Company Nigeria",
   description = "Uchetech Studios is a web design and technology company in Abuja helping businesses, churches, schools and organizations build professional websites, software, brands and AI-powered solutions.",
   keywords = "Web Design Abuja, Website Designer in Abuja, Web Development Abuja, Software Development Abuja, Branding Abuja, Graphic Design Abuja, AI Solutions Nigeria, Business Consulting Abuja, Uchetech Studios",
-  author = "Engr. Ikechukwu Uche Jemimah",
+  author = "Ikechukwu Uche Jemimah",
   image = "https://i.ibb.co/Ndz12Cf1/464676781-1740688160080191-5274370580317505912-n.jpg",
   url,
   type = "website",

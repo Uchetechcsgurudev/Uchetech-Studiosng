@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Github, ArrowRight } from 'lucide-react';
+import { Github, ArrowRight, UserCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export const Founder = () => {
   return (
@@ -44,21 +45,27 @@ export const Founder = () => {
               </p>
             </div>
             
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-wrap gap-4">
+              <Link 
+                to="/about/ikechukwu-uche-jemimah" 
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-dark text-white rounded-full font-bold hover:bg-brand-red transition-all shadow-lg hover:shadow-xl hover:-translate-y-1"
+              >
+                <UserCheck size={20} /> Full Biography
+              </Link>
               <a 
                 href="https://github.com/uchetechstudios" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-dark text-white rounded-full font-bold hover:bg-brand-red transition-all shadow-lg hover:shadow-xl hover:-translate-y-1"
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-white text-brand-dark border border-gray-200 rounded-full font-bold hover:bg-gray-50 transition-all shadow-sm hover:shadow-md hover:-translate-y-1"
               >
-                <Github size={20} /> View GitHub
+                <Github size={20} /> GitHub
               </a>
-              <a 
-                href="/contact" 
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-brand-dark border border-gray-200 rounded-full font-bold hover:bg-gray-50 transition-all shadow-sm hover:shadow-md hover:-translate-y-1"
+              <Link 
+                to="/contact" 
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-white text-brand-dark border border-gray-200 rounded-full font-bold hover:bg-gray-50 transition-all shadow-sm hover:shadow-md hover:-translate-y-1"
               >
-                Contact Me <ArrowRight size={20} />
-              </a>
+                Contact <ArrowRight size={20} />
+              </Link>
             </div>
           </div>
         </motion.div>

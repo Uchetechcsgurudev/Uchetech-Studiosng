@@ -18,6 +18,7 @@ import { FirebaseProvider } from './components/FirebaseProvider';
 // Direct page imports for zero chunk latency & instant SEO rendering (eliminating Soft 404 risk)
 import { Home } from './pages/Home';
 import { About } from './pages/About';
+import { FounderBio } from './pages/FounderBio';
 import { Academy } from './pages/Academy';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -74,6 +75,8 @@ const AppContent = () => {
             <Route path="/" element={<Home />} />
             <Route path="/jobs" element={<Navigate to="/portfolio" replace />} />
             <Route path="/about" element={<About />} />
+            <Route path="/about/ikechukwu-uche-jemimah" element={<FounderBio />} />
+            <Route path="/about/ikechukwu-uche-jemimah/" element={<FounderBio />} />
             <Route path="/academy" element={<Academy />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/services" element={<ServicesPage />} />

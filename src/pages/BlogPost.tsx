@@ -29,7 +29,7 @@ export const BLOG_POSTS: Record<string, ArticleData> = {
     primaryKeyword: 'website cost Nigeria',
     excerpt: 'A comprehensive breakdown of website design and web development costs in Nigeria, covering basic business websites, e-commerce, custom web apps, hosting, and maintenance.',
     date: 'August 18, 2026',
-    author: 'Engr. Ikechukwu Uche Jemimah',
+    author: 'Ikechukwu Uche Jemimah',
     category: 'Web Development & Pricing',
     readTime: '7 min read',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200',
@@ -103,7 +103,7 @@ export const BLOG_POSTS: Record<string, ArticleData> = {
     primaryKeyword: 'web design Abuja',
     excerpt: 'Discover what distinguishes top web designers in Abuja. Learn how to evaluate technical quality, mobile responsiveness, SEO capabilities, pricing, and local expertise.',
     date: 'August 15, 2026',
-    author: 'Engr. Ikechukwu Uche Jemimah',
+    author: 'Ikechukwu Uche Jemimah',
     category: 'Web Design Strategy',
     readTime: '6 min read',
     image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1200',
@@ -160,7 +160,7 @@ export const BLOG_POSTS: Record<string, ArticleData> = {
     primaryKeyword: 'AI for Nigerian businesses',
     excerpt: 'Discover practical, revenue-generating applications of Artificial Intelligence for Nigerian SMEs—from automated WhatsApp lead capture and customer support to content creation and workflow automation.',
     date: 'August 12, 2026',
-    author: 'Engr. Ikechukwu Uche Jemimah',
+    author: 'Ikechukwu Uche Jemimah',
     category: 'AI & Automation',
     readTime: '6 min read',
     image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=1200',
@@ -211,7 +211,7 @@ export const BLOG_POSTS: Record<string, ArticleData> = {
     primaryKeyword: 'branding Nigeria',
     excerpt: 'Explore why strategic brand identity, typography, color harmony, and messaging consistency are essential for building trust and commanding premium prices in the Nigerian market.',
     date: 'August 10, 2026',
-    author: 'Engr. Ikechukwu Uche Jemimah',
+    author: 'Ikechukwu Uche Jemimah',
     category: 'Branding & Identity',
     readTime: '5 min read',
     image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200',
@@ -257,7 +257,7 @@ export const BLOG_POSTS: Record<string, ArticleData> = {
     primaryKeyword: 'Event Management Infrastructure',
     excerpt: 'Current Build: How Uchetech Studios is pioneering next-generation event management infrastructure with zero-friction intake, email-to-WhatsApp loops, and automated trigger sequences.',
     date: 'August 18, 2026',
-    author: 'Engr. Ikechukwu Uche Jemimah',
+    author: 'Ikechukwu Uche Jemimah',
     category: 'Event Tech & CRM',
     readTime: '5 min read',
     image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=1200',
@@ -398,10 +398,10 @@ export const BlogPost = () => {
           </h1>
 
           <div className="flex flex-wrap items-center gap-6 text-xs font-bold text-gray-500 uppercase tracking-widest pb-8 mb-8 border-b border-gray-200">
-            <div className="flex items-center gap-2">
+            <Link to="/about/ikechukwu-uche-jemimah" className="flex items-center gap-2 hover:text-brand-red transition-colors">
               <User size={14} className="text-brand-red" />
               {post.author}
-            </div>
+            </Link>
             <div className="flex items-center gap-2">
               <Calendar size={14} className="text-brand-red" />
               {post.date}
@@ -463,6 +463,31 @@ export const BlogPost = () => {
               </div>
             </div>
           )}
+
+          {/* Author Box */}
+          <div className="p-8 bg-gray-50 border border-gray-200 rounded-3xl mb-12 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+            <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-md shrink-0 border border-gray-200 bg-white">
+              <img 
+                src="https://i.ibb.co/pBNXymTD/643924675-2121597138655956-2305447218069450719-n.jpg" 
+                alt="Ikechukwu Uche Jemimah" 
+                className="w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <div className="text-center sm:text-left">
+              <div className="text-xs font-black uppercase tracking-widest text-brand-red mb-1">Written by Founder</div>
+              <h4 className="text-lg font-bold text-gray-900 mb-2">Ikechukwu Uche Jemimah</h4>
+              <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                Founder and Lead Software Developer at Uchetech Studiosng. Specializes in building modern websites, custom software, brand identities, and practical AI solutions for businesses in Abuja and across Nigeria.
+              </p>
+              <Link 
+                to="/about/ikechukwu-uche-jemimah" 
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-900 hover:text-brand-red transition-colors"
+              >
+                View Full Biography <ArrowRight size={13} />
+              </Link>
+            </div>
+          </div>
 
           {/* Article Final CTA */}
           <div className="p-10 bg-brand-dark text-white rounded-3xl text-center shadow-2xl">
