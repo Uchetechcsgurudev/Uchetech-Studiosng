@@ -110,7 +110,13 @@ Tone & Persona:
 - Keep responses engaging, structured with concise bullet points where helpful.`;
 
     if (apiKey) {
-      const candidateModels = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-3.7-flash"];
+      // Use active modern Gemini models as indicated by the API
+      const candidateModels = [
+        "gemini-3.6-flash",
+        "gemini-3.7-flash",
+        "gemini-2.5-flash",
+        "gemini-2.5-pro"
+      ];
       const aiClient = new GoogleGenAI({
         apiKey,
         httpOptions: {
@@ -136,8 +142,7 @@ Tone & Persona:
             return res.json({ text: response.text });
           }
         } catch (error: any) {
-          console.warn(`Gemini API Warning on model ${modelName}:`, error?.message || error);
-          // Continue to next candidate model in cascade
+          // Gracefully continue to next model in failover chain
         }
       }
     }
