@@ -141,7 +141,7 @@ export const AIConsultant = () => {
                 </button>
               </div>
               <p className="text-[10px] text-gray-500 mt-4 text-center uppercase tracking-widest font-bold">
-                Powered by Gemini 3.1 & Uchetech Strategy
+                Powered by Gemini AI & Uchetech Strategy
               </p>
             </div>
           </motion.div>
