@@ -63,8 +63,8 @@ export const AIConsultant = () => {
                 <div>
                   <h3 className="text-white font-bold text-sm uppercase tracking-widest">AI Strategy Consultant</h3>
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-brand-red animate-pulse" />
-                    <span className="text-[10px] text-gray-400 font-bold uppercase">Online & Thinking</span>
+                    <span className="w-2 h-2 rounded-full bg-brand-primary" />
+                    <span className="text-[10px] text-brand-primary font-bold uppercase tracking-wider">Uchetech Intelligence</span>
                   </div>
                 </div>
               </div>

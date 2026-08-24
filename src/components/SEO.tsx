@@ -216,11 +216,13 @@ export const SEO: React.FC<SEOProps> = ({
       <link key="canonical" rel="canonical" href={canonicalUrl} />
 
       {/* Favicon / Brand Icons for Googlebot & AI Search Crawlers */}
-      <link key="fav-ico" rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
-      <link key="fav-48" rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-      <link key="fav-96" rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+      <link key="fav-shortcut" rel="shortcut icon" href="/favicon.ico" />
+      <link key="fav-svg" rel="icon" type="image/svg+xml" href="/favicon.svg" />
+      <link key="fav-ico" rel="icon" type="image/x-icon" href="/favicon.ico" />
       <link key="fav-32" rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
       <link key="fav-16" rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+      <link key="fav-48" rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+      <link key="fav-96" rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
       <link key="fav-apple" rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
       {/* Structured Data Scripts */}

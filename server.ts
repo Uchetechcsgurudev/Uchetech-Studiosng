@@ -235,6 +235,9 @@ async function startServer() {
     res.json({ traffic, leads });
   });
 
+  // Explicitly serve public assets (favicons, manifest, logos)
+  app.use(express.static(path.join(process.cwd(), "public")));
+
   // Vite middleware for development
   const isProd = process.env.NODE_ENV === "production";
   

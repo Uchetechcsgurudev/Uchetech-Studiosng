@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Activity } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
-import { useStudioStats } from '../hooks/useStudioStats';
 import { LogoSymbol } from './Logo';
 
 import { useAnalytics } from '../hooks/useAnalytics';
@@ -11,7 +10,6 @@ export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const { activeUsers } = useStudioStats();
   const { trackEvent } = useAnalytics();
 
   useEffect(() => {
@@ -64,10 +62,9 @@ export const Navbar = () => {
               <span className="text-white font-black text-sm md:text-md tracking-tighter leading-tight">
                 Uchetech<span className="text-brand-primary"> Studiosng.</span>
               </span>
-              <div className="flex items-center gap-1.5">
-                <div className="w-1.5 h-1.5 rounded-full bg-brand-primary animate-pulse" />
-                <span className="text-[10px] text-white/50 uppercase font-bold tracking-widest">{activeUsers} Online</span>
-              </div>
+              <span className="text-[10px] text-white/50 uppercase font-semibold tracking-wider">
+                Design & Technology • Abuja
+              </span>
             </div>
           </Link>
 
