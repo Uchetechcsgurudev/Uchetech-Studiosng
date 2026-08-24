@@ -110,32 +110,35 @@ Tone & Persona:
 - Keep responses engaging, structured with concise bullet points where helpful.`;
 
     if (apiKey) {
-      try {
-        const aiClient = new GoogleGenAI({
-          apiKey,
-          httpOptions: {
-            headers: {
-              'User-Agent': 'aistudio-build',
-            }
+      const candidateModels = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-3.7-flash"];
+      const aiClient = new GoogleGenAI({
+        apiKey,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
           }
-        });
-
-        // Use valid gemini-3.7-flash model
-        const response = await aiClient.models.generateContent({
-          model: "gemini-3.7-flash",
-          contents: prompt,
-          config: {
-            systemInstruction: systemPrompt,
-            temperature: 0.7,
-            topP: 0.95,
-          }
-        });
-
-        if (response.text) {
-          return res.json({ text: response.text });
         }
-      } catch (error: any) {
-        console.error("Gemini API Error (falling back to smart response engine):", error?.message || error);
+      });
+
+      for (const modelName of candidateModels) {
+        try {
+          const response = await aiClient.models.generateContent({
+            model: modelName,
+            contents: prompt,
+            config: {
+              systemInstruction: systemPrompt,
+              temperature: 0.7,
+              topP: 0.95,
+            }
+          });
+
+          if (response.text && response.text.trim().length > 0) {
+            return res.json({ text: response.text });
+          }
+        } catch (error: any) {
+          console.warn(`Gemini API Warning on model ${modelName}:`, error?.message || error);
+          // Continue to next candidate model in cascade
+        }
       }
     }
 
