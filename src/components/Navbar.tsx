@@ -55,15 +55,15 @@ export const Navbar = () => {
         <div className="px-4 py-3 md:px-6 md:py-3 flex justify-between items-center">
           {/* Official Brand Logo */}
           <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-10 h-10 md:w-11 md:h-11 bg-brand-dark rounded-2xl flex items-center justify-center p-2 border border-white/10 group-hover:border-brand-primary/50 group-hover:scale-105 transition-all shadow-lg">
-              <LogoSymbol size={26} color="#FFFFFF" className="group-hover:text-brand-primary transition-colors" />
+            <div className="w-10 h-10 md:w-11 md:h-11 bg-brand-dark rounded-2xl flex items-center justify-center p-1.5 border border-white/10 group-hover:border-brand-primary/50 group-hover:scale-105 transition-all shadow-lg overflow-hidden">
+              <LogoSymbol size={28} className="group-hover:scale-105 transition-transform" />
             </div>
             <div className="flex flex-col">
               <span className="text-white font-black text-sm md:text-md tracking-tighter leading-tight">
                 Uchetech<span className="text-brand-primary"> Studiosng.</span>
               </span>
               <span className="text-[10px] text-white/50 uppercase font-semibold tracking-wider">
-                Design & Technology • Abuja
+                Website & AI Developer • Abuja
               </span>
             </div>
           </Link>

@@ -32,9 +32,9 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
             repeat: Infinity,
             ease: "easeInOut"
           }}
-          className="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-brand-dark border border-white/10 shadow-2xl flex items-center justify-center p-5 backdrop-blur-xl"
+          className="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-brand-dark border border-white/10 shadow-2xl flex items-center justify-center p-3 backdrop-blur-xl overflow-hidden"
         >
-          <LogoSymbol size={64} color="#FFFFFF" className="drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]" />
+          <LogoSymbol size={80} className="drop-shadow-[0_0_16px_rgba(255,255,255,0.3)]" />
         </motion.div>
 
         {/* Brand Text */}

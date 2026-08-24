@@ -15,6 +15,7 @@ import { CookieConsent } from './components/CookieConsent';
 import { ExitIntentPopup } from './components/ExitIntentPopup';
 import { FirebaseProvider, useFirebase } from './components/FirebaseProvider';
 import { LoadingScreen } from './components/LoadingScreen';
+import { PageTransitionLoader } from './components/PageTransitionLoader';
 
 // Direct page imports for zero chunk latency & instant SEO rendering (eliminating Soft 404 risk)
 import { Home } from './pages/Home';
@@ -121,6 +122,7 @@ const AppContent = () => {
       <AIConsultant />
       <CookieConsent />
       <ExitIntentPopup />
+      <PageTransitionLoader />
     </div>
   );
 };
