@@ -3,6 +3,7 @@ import { Menu, X, Activity } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
 import { useStudioStats } from '../hooks/useStudioStats';
+import { LogoSymbol } from './Logo';
 
 import { useAnalytics } from '../hooks/useAnalytics';
 
@@ -54,15 +55,10 @@ export const Navbar = () => {
         className="w-full pointer-events-auto backdrop-blur-xl border border-white/10 shadow-2xl overflow-hidden"
       >
         <div className="px-4 py-3 md:px-6 md:py-3 flex justify-between items-center">
-          {/* Branding Slot: Profile-style Logo */}
+          {/* Official Brand Logo */}
           <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-2xl flex items-center justify-center overflow-hidden border border-white/10 group-hover:scale-105 transition-transform">
-              <img 
-                src="https://i.ibb.co/Ndz12Cf1/464676781-1740688160080191-5274370580317505912-n.jpg" 
-                alt="UCHE" 
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
+            <div className="w-10 h-10 md:w-11 md:h-11 bg-brand-dark rounded-2xl flex items-center justify-center p-2 border border-white/10 group-hover:border-brand-primary/50 group-hover:scale-105 transition-all shadow-lg">
+              <LogoSymbol size={26} color="#FFFFFF" className="group-hover:text-brand-primary transition-colors" />
             </div>
             <div className="flex flex-col">
               <span className="text-white font-black text-sm md:text-md tracking-tighter leading-tight">

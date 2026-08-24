@@ -2,6 +2,7 @@ import React from 'react';
 import { Instagram, Linkedin, Twitter, Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Newsletter } from './Newsletter';
+import { LogoSymbol } from './Logo';
 
 export const Footer = () => {
   return (
@@ -11,17 +12,8 @@ export const Footer = () => {
           {/* Brand Col */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-3 mb-6 group">
-              <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center overflow-hidden border border-white/5 group-hover:scale-110 transition-transform relative">
-                <img 
-                  src="https://i.ibb.co/Ndz12Cf1/464676781-1740688160080191-5274370580317505912-n.jpg" 
-                  alt="Uchetech Studios Logo" 
-                  className="w-full h-full object-cover relative z-10"
-                  referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
-                />
-                <span className="absolute inset-0 flex items-center justify-center text-white font-black text-xs">US</span>
+              <div className="w-12 h-12 bg-brand-dark rounded-2xl flex items-center justify-center p-2.5 border border-white/10 group-hover:border-brand-primary/50 group-hover:scale-105 transition-all shadow-xl">
+                <LogoSymbol size={28} color="#FFFFFF" className="group-hover:text-brand-primary transition-colors" />
               </div>
               <h4 className="text-2xl font-extrabold tracking-tighter">
                 Uchetech<span className="text-brand-red"> Studios</span>

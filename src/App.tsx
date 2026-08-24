@@ -13,7 +13,8 @@ import { AIConsultant } from './components/AIConsultant';
 import { useAnalytics } from './hooks/useAnalytics';
 import { CookieConsent } from './components/CookieConsent';
 import { ExitIntentPopup } from './components/ExitIntentPopup';
-import { FirebaseProvider } from './components/FirebaseProvider';
+import { FirebaseProvider, useFirebase } from './components/FirebaseProvider';
+import { LoadingScreen } from './components/LoadingScreen';
 
 // Direct page imports for zero chunk latency & instant SEO rendering (eliminating Soft 404 risk)
 import { Home } from './pages/Home';
@@ -50,6 +51,7 @@ import { ContactPage } from './pages/ContactPage';
 const AppContent = () => {
   useAnalytics();
   const location = useLocation();
+  const { loading } = useFirebase();
   
   React.useEffect(() => {
     if (location.hash) {
@@ -64,6 +66,10 @@ const AppContent = () => {
       window.scrollTo(0, 0);
     }
   }, [location]);
+
+  if (loading) {
+    return <LoadingScreen message="Initializing digital experience..." />;
+  }
 
   return (
     <div className="min-h-screen bg-white">
