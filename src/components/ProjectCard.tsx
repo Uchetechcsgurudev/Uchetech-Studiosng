@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, ArrowRight, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useAnalytics } from '../hooks/useAnalytics';
 
 interface ProjectCardProps {
@@ -66,17 +67,33 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, lightMode = f
         </div>
 
         {project.website && (
-          <a
-            href={project.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackEvent('click_visit_site', { project_title: project.title })}
-            className={`inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest ${
-              lightMode ? 'text-brand-dark hover:text-brand-red' : 'text-white hover:text-brand-red'
-            } transition-colors mb-6 border-b border-current pb-0.5 w-fit`}
-          >
-            Visit Live Site <ExternalLink size={12} className="animate-pulse" />
-          </a>
+          project.website.startsWith('/') ? (
+            <Link
+              to={project.website}
+              onClick={() => trackEvent('click_launch_demo', { project_title: project.title })}
+              className={`inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest px-4 py-2.5 rounded-xl ${
+                lightMode 
+                  ? 'bg-brand-dark text-white hover:bg-brand-red' 
+                  : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400'
+              } transition-all mb-6 w-fit shadow-md`}
+            >
+              <Sparkles size={13} />
+              <span>Launch Interactive Demo</span>
+              <ArrowRight size={13} />
+            </Link>
+          ) : (
+            <a
+              href={project.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('click_visit_site', { project_title: project.title })}
+              className={`inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest ${
+                lightMode ? 'text-brand-dark hover:text-brand-red' : 'text-white hover:text-brand-red'
+              } transition-colors mb-6 border-b border-current pb-0.5 w-fit`}
+            >
+              Visit Live Site <ExternalLink size={12} className="animate-pulse" />
+            </a>
+          )
         )}
 
         {/* Challenge & Solution Boxes */}

@@ -30,6 +30,8 @@ import { NotFound } from './pages/NotFound';
 import { Blog } from './pages/Blog';
 import { BlogPost } from './pages/BlogPost';
 import { AuditReportPage } from './pages/AuditReportPage';
+import { EduCorePage } from './pages/educore';
+import { StockFlowPage } from './pages/stockflow';
 
 // 6 Core Service Pages (SEO Landing Pages)
 import { WebDesignAbuja } from './pages/services/WebDesignAbuja';
@@ -86,6 +88,10 @@ const AppContent = () => {
             <Route path="/about/ikechukwu-uche-jemimah/" element={<FounderBio />} />
             <Route path="/academy" element={<Academy />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
+            <Route path="/portfolio/educore" element={<EduCorePage />} />
+            <Route path="/educore" element={<Navigate to="/portfolio/educore" replace />} />
+            <Route path="/portfolio/stockflow" element={<StockFlowPage />} />
+            <Route path="/stockflow" element={<Navigate to="/portfolio/stockflow" replace />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogPost />} />

@@ -2,6 +2,30 @@ import { Project, Service, Testimonial, GalleryItem } from './types';
 
 export const PROJECTS: Project[] = [
   {
+    id: 'educore',
+    title: 'EduCore — Offline Education & LMS Platform',
+    tags: ['EdTech', 'LMS', 'CBT Engine', 'AI Learning', 'On-Premise'],
+    description: 'A self-hosted on-premise education platform designed for schools, learning centres and organizations needing reliable learning resources, computerized mock examinations, LMS tools and intelligent learning assistance on their local network without internet dependency.',
+    imageUrl: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=1200',
+    category: 'web-development',
+    challenge: 'Enabling uninterrupted digital education and zero-latency CBT examinations in schools with intermittent internet and costly bandwidth.',
+    solution: 'Engineered an on-premise local server platform featuring full LMS curricula, interactive CBT mock tests with instant grading, an offline resource library, and EduCore AI tutor.',
+    tools: ['React', 'TypeScript', 'Tailwind CSS', 'Local Server', 'Recharts'],
+    website: '/portfolio/educore'
+  },
+  {
+    id: 'stockflow-pro',
+    title: 'StockFlow Pro — Inventory & Point-of-Sale System',
+    tags: ['POS System', 'Inventory Management', 'SME ERP', 'Invoicing', 'Analytics'],
+    description: 'A modern, enterprise-grade business management and point-of-sale platform engineered for Nigerian SMEs to track inventory in real time, process multi-tender sales (Cash, Card, Transfer), generate instant thermal receipts and manage customer credit.',
+    imageUrl: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&q=80&w=1200',
+    category: 'web-development',
+    challenge: 'Eliminating stock shrinkage, manual billing errors, and slow cashier checkouts across fast-paced SME retail operations.',
+    solution: 'Built a touch-friendly POS terminal, real-time inventory tracking with low-stock alerts, professional printable receipts & invoices in NGN (₦), and P&L financial analytics.',
+    tools: ['React', 'TypeScript', 'Tailwind CSS', 'POS Architecture', 'Analytics'],
+    website: '/portfolio/stockflow'
+  },
+  {
     id: 'genius-child',
     title: 'Genius Child Academy',
     tags: ['EdTech', 'Branding', 'Web Dev'],

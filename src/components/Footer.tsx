@@ -81,6 +81,8 @@ export const Footer = () => {
             <ul className="space-y-3 text-xs mb-6">
               <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors">About Us</Link></li>
               <li><Link to="/about/ikechukwu-uche-jemimah" className="text-gray-400 hover:text-white transition-colors">Founder Biography</Link></li>
+              <li><Link to="/portfolio/educore" className="text-teal-400 hover:text-teal-300 font-bold transition-colors">EduCore (Offline LMS)</Link></li>
+              <li><Link to="/portfolio/stockflow" className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors">StockFlow Pro (POS & ERP)</Link></li>
               <li><Link to="/academy" className="text-gray-400 hover:text-white transition-colors">Uchetech Academy</Link></li>
               <li><Link to="/portfolio" className="text-gray-400 hover:text-white transition-colors">Portfolio & Work</Link></li>
               <li><Link to="/blog" className="text-gray-400 hover:text-white transition-colors">Articles & Insights</Link></li>
