@@ -19,7 +19,7 @@ export const Services = () => {
               Our Core Expertise
             </div>
             <h2 className="text-4xl md:text-6xl font-black text-brand-dark leading-tight">
-              Premium <span className="text-brand-red italic font-serif lowercase">Brand Identity</span> & Web Development solutions.
+              Professional <span className="text-brand-red italic font-serif lowercase">Brand Identity</span> & Web Development solutions.
             </h2>
           </div>
           <p className="text-gray-500 text-sm md:text-base max-w-md font-medium leading-relaxed mb-2">
@@ -113,8 +113,8 @@ export const Services = () => {
               
               {/* Floating Badge */}
               <div className="absolute -bottom-6 -left-6 bg-brand-red p-8 rounded-3xl shadow-2xl rotate-3">
-                <div className="text-4xl font-black text-brand-dark leading-none mb-1">99.9%</div>
-                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-dark/60">Uptime Guaranteed</div>
+                <div className="text-4xl font-black text-brand-dark leading-none mb-1">50+</div>
+                <div className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-dark/60">Paid Projects Since 2022</div>
               </div>
             </div>
           </div>

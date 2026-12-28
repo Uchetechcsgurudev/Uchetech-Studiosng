@@ -5,7 +5,7 @@ import { Magnetic } from './Magnetic';
 
 const words = [
   "Digital Assets",
-  "SaaS Projects",
+  "Landing Pages",
   "Brand Identity",
   "Websites",
   "Business Strategy"
@@ -68,7 +68,7 @@ export const Hero = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-lg md:text-2xl text-gray-400 max-w-3xl mx-auto mb-16 text-balance font-medium leading-relaxed"
         >
-          Strategic Design & Engineering for high-growth SMEs. We help visionary brands start, grow, and scale with precision and aesthetic excellence.
+          I help founders and businesses launch professional websites and brands that turn visitors into customers. 50+ paid projects delivered since 2022 from Abuja, working with clients worldwide.
         </motion.p>
         
         <motion.div

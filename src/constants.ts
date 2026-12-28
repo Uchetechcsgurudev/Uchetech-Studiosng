@@ -195,15 +195,15 @@ export const SERVICES: Service[] = [
       'Brand strategy & positioning workshop'
     ],
     imageUrl: 'https://images.unsplash.com/photo-1586717791821-3f44a563dc4c?auto=format&fit=crop&q=80&w=800',
-    result: 'A cohesive, professional identity that attracts premium clients.'
+    result: 'A cohesive, professional identity that builds trust with clients.'
   },
   {
     id: 'frontend-dev',
     title: 'Front-end Development',
-    description: 'We build lightning-fast, beautiful, and fully responsive digital experiences.',
+    description: 'We build professional, fully responsive business websites and landing pages using HTML, CSS, JavaScript, WordPress, Wix, Framer and AI-assisted rapid prototyping.',
     icon: 'Code',
     features: [
-      'Custom-coded websites (React, Next.js)',
+      'Business websites & landing pages (HTML, CSS, JavaScript, WordPress, Wix, Framer)',
       'Mobile-first & pixel-perfect design implementation',
       'Performance optimization & SEO foundations',
       'E-commerce integrations & CMS setup'

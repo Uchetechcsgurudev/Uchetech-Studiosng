@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Pen, Code, ChartLine } from 'lucide-react';
+import { Pen, Code, ChartLine, GraduationCap } from 'lucide-react';
 
 export const Ecosystem = () => {
   const items = [
@@ -18,6 +18,11 @@ export const Ecosystem = () => {
       icon: ChartLine,
       title: 'Growth Strategy',
       description: 'Business Consulting & AI Training. We provide the "brain" for revenue generation.'
+    },
+    {
+      icon: GraduationCap,
+      title: 'Passion Educational Resources',
+      description: 'CBT practice platform helping Nigerian SS1–SS3 students prepare for WASSCE/NECO across 29 subjects.'
     }
   ];
 
@@ -31,7 +36,7 @@ export const Ecosystem = () => {
           </p>
         </div>
         
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {items.map((item, index) => (
             <motion.div 
               key={item.title}

@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom';
 import { 
   Cpu, 
   Globe, 
-  Smartphone, 
-  Shield, 
+  Rocket, 
+ 
   Zap, 
   Clock, 
   BarChart3, 
@@ -14,10 +14,9 @@ import {
 } from 'lucide-react';
 
 const SERVICES = [
-  { id: 'web', name: 'Web Engineering', icon: Globe, baseTime: 4, complexity: 60, color: 'text-brand-blue' },
-  { id: 'app', name: 'Mobile App Dev', icon: Smartphone, baseTime: 8, complexity: 85, color: 'text-brand-red' },
+  { id: 'web', name: 'Business Website (up to 5 pages) — from ₦300,000 / $200', icon: Globe, baseTime: 4, complexity: 60, color: 'text-brand-blue' },
+  { id: 'landing', name: 'Landing Page — from ₦100,000 / $70', icon: Rocket, baseTime: 2, complexity: 30, color: 'text-brand-red' },
   { id: 'ai', name: 'AI Integration', icon: Cpu, baseTime: 3, complexity: 75, color: 'text-brand-gold' },
-  { id: 'security', name: 'Cyber Security', icon: Shield, baseTime: 2, complexity: 90, color: 'text-brand-red' },
   { id: 'seo', name: 'Growth Engine (SEO)', icon: BarChart3, baseTime: 2, complexity: 40, color: 'text-brand-blue' },
 ];
 
