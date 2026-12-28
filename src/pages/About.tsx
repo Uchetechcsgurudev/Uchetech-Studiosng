@@ -82,7 +82,7 @@ export const About = () => {
                 className="bg-brand-blue/10 p-6 md:p-10 rounded-[40px] border border-brand-blue/20 shadow-xl"
               >
                 <div className="text-3xl md:text-5xl font-black text-brand-blue mb-2">
-                  <Counter value={150} suffix="+" />
+                  <Counter value={50} suffix="+" />
                 </div>
                 <div className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-brand-blue/40">Projects Delivered</div>
               </motion.div>
@@ -100,9 +100,9 @@ export const About = () => {
                 className="bg-brand-red/10 p-6 md:p-10 rounded-[40px] border border-brand-red/20 shadow-xl"
               >
                 <div className="text-3xl md:text-5xl font-black text-brand-red mb-2">
-                  <Counter value={10} suffix="M+" />
+                  <Counter value={50} suffix="+" />
                 </div>
-                <div className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-brand-red/40">Revenue Generated</div>
+                <div className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-brand-red/40">Happy Clients</div>
               </motion.div>
               <motion.div 
                 whileHover={{ y: -10 }}
