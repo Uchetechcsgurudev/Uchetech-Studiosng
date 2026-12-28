@@ -163,7 +163,7 @@ export const ProjectConfigurator = () => {
                   </div>
                 </div>
 
-                {selected.length > 0 && (
+                {selected.length > 0 && (<>
                   <Link
                     to="/contact"
                     className="w-full py-6 bg-white text-brand-dark rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-brand-blue hover:text-white transition-all group"
@@ -171,6 +171,8 @@ export const ProjectConfigurator = () => {
                     Get Detailed Quote
                     <ChevronRight className="group-hover:translate-x-2 transition-transform" />
                   </Link>
+            <a href={`https://wa.me/2347040996704?text=${encodeURIComponent(`Hello Uchetech Studios, here is my selected package: ${selected.map((id) => SERVICES.find((srv) => srv.id === id)?.name).filter(Boolean).join(', ')}. Estimated timeline: ${stats.totalTime} weeks. Please send my quote.`)}`} target="_blank" rel="noopener noreferrer" className="mt-4 flex w-full items-center justify-center gap-3 rounded-2xl bg-green-600 py-6 font-black uppercase tracking-widest text-white transition hover:bg-green-500">Send my package on WhatsApp</a>
+            <p className="mt-4 text-center text-sm text-gray-400">Keep your site maintained with our Care Plan: ₦30,000/month.</p></>
                 )}
               </div>
             </div>

@@ -21,7 +21,7 @@ export const Ecosystem = () => {
     },
     {
       icon: GraduationCap,
-      title: 'Passion Educational Resources',
+      title: 'Passion Educational Resources', href: '/cbt-for-schools',
       description: 'CBT practice platform helping Nigerian SS1–SS3 students prepare for WASSCE/NECO across 29 subjects.'
     }
   ];
@@ -50,6 +50,7 @@ export const Ecosystem = () => {
               </div>
               <h4 className="text-2xl font-bold mb-4 text-brand-dark">{item.title}</h4>
               <p className="text-brand-dark/60 leading-relaxed">{item.description}</p>
+            {'href' in item && item.href && (<a href={item.href} className="mt-5 inline-block font-black uppercase tracking-widest text-xs text-green-700 underline">Free demo for schools</a>)}
             </motion.div>
           ))}
         </div>

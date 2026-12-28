@@ -18,10 +18,10 @@ const benefits = [
 const outcomes = ['A professional homepage that explains what you do in seconds', 'Services and prices presented clearly, with no guesswork', 'WhatsApp buttons where buyers actually look for them', 'Google-ready page titles and descriptions', 'A site that looks sharp on every phone size', 'Proof from your past work, front and centre'];
 
 const packages = [
-  { name: 'Landing Page', price: 'from \u20A6100,000 / $70', blurb: 'One focused page for an offer, campaign, or new service.', features: ['Single high-converting page', 'WhatsApp call to action', 'Mobile-first design', 'Basic SEO setup'] },
-  { name: 'Business Website', price: 'from \u20A6300,000 / $200', blurb: 'Up to 5 pages for a business that wants to look established online.', features: ['Up to 5 pages', 'Services, about and contact pages', 'WhatsApp integration', 'Google-ready structure'], featured: true },
+  { name: 'Landing Page', price: 'from ₦100,000 / $70', blurb: 'One focused page for an offer, campaign, or new service.', features: ['Single high-converting page', 'WhatsApp call to action', 'Mobile-first design', 'Basic SEO setup'] },
+  { name: 'Business Website', price: 'from ₦300,000 / $200', blurb: 'Up to 5 pages for a business that wants to look established online.', features: ['Up to 5 pages', 'Services, about and contact pages', 'WhatsApp integration', 'Google-ready structure'], featured: true },
   { name: 'Brand + Website Bundle', price: 'Price on request', blurb: 'Logo, brand identity and website designed together as one system.', features: ['Logo and brand identity', 'Business website included', 'Consistent look everywhere', 'Quote on WhatsApp'] },
-  { name: 'Care Plan', price: '\u20A630,000/month', blurb: 'Maintenance so your website stays fast, safe and up to date.', features: ['Updates and small edits', 'Backups and checks', 'Priority WhatsApp support', 'Cancel anytime'] },
+  { name: 'Care Plan', price: '₦30,000/month', blurb: 'Maintenance so your website stays fast, safe and up to date.', features: ['Updates and small edits', 'Backups and checks', 'Priority WhatsApp support', 'Cancel anytime'] },
 ];
 
 const faqs = [
@@ -30,14 +30,14 @@ const faqs = [
   { q: 'Do you handle hosting and domain?', a: 'Yes. We can set up your domain and hosting, or work with what you already own. You keep ownership of your domain and accounts.' },
   { q: 'What content do you need from me?', a: 'Your services, prices if you have them, photos, and any logo or brand files. If you are starting from zero, we will guide you with a simple checklist.' },
   { q: 'How does payment work?', a: 'We start with a 50% deposit, then the balance is due when your website is ready to launch. Final quote depends on scope, and payment plans are available.' },
-  { q: 'What support do I get after launch?', a: 'You get launch support to make sure everything works. For ongoing updates and peace of mind, add the Care Plan at \u20A630,000/month.' },
+  { q: 'What support do I get after launch?', a: 'You get launch support to make sure everything works. For ongoing updates and peace of mind, add the Care Plan at ₦30,000/month.' },
 ];
 
 export const WebsiteDesign: React.FC = () => {
   const testimonial = TESTIMONIALS[0];
   return (
     <div className="bg-[#0a0a0a] text-white">
-      <SEO title="Website Design in Nigeria | Uchetech Studios" description="Business websites from \u20A6300,000 / $200 and landing pages from \u20A6100,000 / $70. Mobile-first, WhatsApp-ready websites for Nigerian businesses." />
+      <SEO title="Website Design in Nigeria | Uchetech Studios" description="Business websites from ₦300,000 / $200 and landing pages from ₦100,000 / $70. Mobile-first, WhatsApp-ready websites for Nigerian businesses." />
       <section className="relative overflow-hidden pt-40 pb-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1920" alt="" className="h-full w-full object-cover opacity-[0.15] grayscale" />
@@ -46,10 +46,10 @@ export const WebsiteDesign: React.FC = () => {
         <div className="container relative z-10 mx-auto px-6 text-center">
           <p className="mb-4 text-xs font-black uppercase tracking-widest text-green-500">Website Design for Nigerian Businesses</p>
           <h1 className="mx-auto mb-6 max-w-4xl text-4xl font-black uppercase leading-tight md:text-6xl">A website that turns visitors into customers</h1>
-          <p className="mx-auto mb-4 max-w-2xl text-lg text-white/70">Business websites from <strong className="text-white">\u20A6300,000 / $200</strong> and landing pages from <strong className="text-white">\u20A6100,000 / $70</strong>. Clear prices, real proof, and a WhatsApp button your customers can actually find.</p>
+          <p className="mx-auto mb-4 max-w-2xl text-lg text-white/70">Business websites from <strong className="text-white">₦300,000 / $200</strong> and landing pages from <strong className="text-white">₦100,000 / $70</strong>. Clear prices, real proof, and a WhatsApp button your customers can actually find.</p>
           <p className="mb-10 text-sm text-white/50">50+ paid projects delivered since 2022, from Abuja to clients worldwide.</p>
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a href={book('Business Website (from \u20A6300,000 / $200)')} target="_blank" rel="noopener noreferrer" className="min-w-[220px] rounded-full bg-brand-red px-12 py-5 text-center text-xs font-black uppercase tracking-widest text-white transition hover:bg-white hover:text-brand-dark">Get Started</a>
+            <a href={book('Business Website (from ₦300,000 / $200)')} target="_blank" rel="noopener noreferrer" className="min-w-[220px] rounded-full bg-brand-red px-12 py-5 text-center text-xs font-black uppercase tracking-widest text-white transition hover:bg-white hover:text-brand-dark">Get Started</a>
             <a href="#packages" className="min-w-[220px] rounded-full border border-white/40 px-12 py-5 text-center text-xs font-black uppercase tracking-widest text-white transition hover:bg-white hover:text-brand-dark">See Packages</a>
           </div>
         </div>
@@ -131,7 +131,7 @@ export const WebsiteDesign: React.FC = () => {
           </div>
           {testimonial && (
             <figure className="mx-auto mt-14 max-w-3xl rounded-3xl border border-white/10 bg-[#0a0a0a] p-8 text-center">
-              <blockquote className="mb-5 text-lg text-white/85">\u201C{testimonial.content}\u201D</blockquote>
+              <blockquote className="mb-5 text-lg text-white/85">“{testimonial.content}”</blockquote>
               <figcaption className="font-black uppercase">{testimonial.name} <span className="block text-sm font-normal normal-case text-white/50">{testimonial.role}</span></figcaption>
             </figure>
           )}
@@ -158,7 +158,7 @@ export const WebsiteDesign: React.FC = () => {
         <div className="container mx-auto px-6 text-center">
           <h2 className="mb-4 text-3xl font-black uppercase md:text-4xl">Ready for a website that sells?</h2>
           <p className="mx-auto mb-8 max-w-2xl text-white/85">Tell us about your business on WhatsApp and we will reply with the right package and next steps.</p>
-          <a href={book('Business Website (from \u20A6300,000 / $200)')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-12 py-5 text-xs font-black uppercase tracking-widest text-brand-dark transition hover:bg-black hover:text-white"><MessageCircle className="h-4 w-4" /> Book Now on WhatsApp</a>
+          <a href={book('Business Website (from ₦300,000 / $200)')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-12 py-5 text-xs font-black uppercase tracking-widest text-brand-dark transition hover:bg-black hover:text-white"><MessageCircle className="h-4 w-4" /> Book Now on WhatsApp</a>
         </div>
       </section>
     </div>
