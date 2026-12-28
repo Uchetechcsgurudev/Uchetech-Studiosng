@@ -32,7 +32,7 @@ const STEPS = [
 
 export const Process = () => {
   return (
-    <section className="py-24 bg-white overflow-hidden relative">
+    <section className="py-16 bg-white overflow-hidden relative">
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-20">
           <div className="text-brand-red font-black uppercase tracking-[0.4em] text-[10px] mb-4">
@@ -43,7 +43,7 @@ export const Process = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 relative">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 relative">
           {/* Connector Line (Desktop) */}
           <div className="hidden md:block absolute top-8 left-0 w-full h-[1px] bg-gray-100 -z-0" />
 

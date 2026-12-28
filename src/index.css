@@ -9,13 +9,13 @@
   --color-brand-primary: #22C55E;
   --color-brand-deep: #0A1A12;
   --color-brand-light: #F0FDF4;
-  --color-brand-blue: #0070f3;
-  --color-brand-gold: #D4AF37;
+  --color-brand-blue: #16A34A;
+  --color-brand-gold: #EF4444;
   --color-brand-red: #EF4444;
   --color-brand-dark: #0A1A12;
   --color-brand-cream: #FDFCF8;
-  --color-brand-purple: #8B5CF6;
-  --color-brand-pink: #EC4899;
+  --color-brand-purple: #16A34A;
+  --color-brand-pink: #EF4444;
 
   --animate-spin-slow: spin 8s linear infinite;
 }
@@ -28,7 +28,7 @@
     @apply font-sans text-brand-deep bg-brand-light antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading;
+    @apply font-heading;    letter-spacing: -0.02em;    word-spacing: 0.1em;
   }
   ::selection {
     @apply bg-brand-primary text-white;

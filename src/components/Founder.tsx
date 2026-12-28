@@ -5,16 +5,16 @@ import { Link } from 'react-router-dom';
 
 export const Founder = () => {
   return (
-    <section id="founder" className="py-24 bg-brand-light">
+    <section id="founder" className="py-16 bg-brand-light">
       <div className="container mx-auto px-6">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-white rounded-[40px] p-8 md:p-16 shadow-xl border border-gray-100 flex flex-col lg:flex-row gap-12 lg:gap-20 items-center max-w-7xl mx-auto"
+          className="bg-white rounded-[40px] p-6 md:p-12 shadow-xl border border-gray-100 flex flex-col lg:flex-row gap-8 lg:gap-16 items-center max-w-7xl mx-auto"
         >
           <div className="w-full lg:w-2/5 shrink-0">
-            <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl relative group">
+            <div className="aspect-[4/5] max-h-[420px] sm:max-h-[520px] lg:max-h-none w-full max-w-sm mx-auto lg:max-w-none rounded-3xl overflow-hidden shadow-2xl relative group">
               <img 
                 src="https://i.ibb.co/pBNXymTD/643924675-2121597138655956-2305447218069450719-n.jpg" 
                 alt="Ikechukwu Uche Jemimah" 
@@ -30,18 +30,18 @@ export const Founder = () => {
               Meet the Founder
             </h2>
             
-            <div className="space-y-6 text-lg text-gray-600 leading-relaxed font-sans mb-10">
+            <div className="space-y-3 text-lg text-gray-600 leading-relaxed font-sans mb-10">
               <p>
                 <strong className="text-brand-dark">Ikechukwu Uche Jemimah</strong> is the founder and lead software developer at Uchetech Studiosng, a digital design and engineering agency dedicated to building premium SaaS platforms and digital ecosystems for high-growth SMEs.
               </p>
               <p>
-                Bridging the gap between technical software engineering and high-end visual design, Ikechukwu Uche Jemimah specializes in startup-quality UI/UX production, favoring clean, card-based layouts, strategic spacing, and modern typography.
+                
               </p>
               <p>
-                Beyond visual design, Ikechukwu is a systems architect focused on creating efficiency and privacy. Their technical expertise spans cross-platform application development—utilizing frameworks like Electron and Tauri to build secure, local-network solutions—and custom business automation, including intelligent email-to-WhatsApp lead tracking systems.
+                
               </p>
               <p>
-                Whether designing modern product showcases or engineering advanced digital integrations, Ikechukwu Uche Jemimah drives Uchetech Studiosng's mission: transforming complex technical requirements into elegant, high-performance digital experiences.
+                
               </p>
             </div>
             
@@ -53,7 +53,7 @@ export const Founder = () => {
                 <UserCheck size={20} /> Full Biography
               </Link>
               <a 
-                href="https://github.com/uchetechstudios" 
+                href="https://github.com/Uchetechcsgurudev" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-white text-brand-dark border border-gray-200 rounded-full font-bold hover:bg-gray-50 transition-all shadow-sm hover:shadow-md hover:-translate-y-1"

@@ -14,10 +14,10 @@ import {
 } from 'lucide-react';
 
 const SERVICES = [
-  { id: 'web', name: 'Business Website (up to 5 pages) — from ₦300,000 / $200', icon: Globe, baseTime: 4, complexity: 60, color: 'text-brand-blue' },
+  { id: 'web', name: 'Business Website (up to 5 pages) — from ₦300,000 / $200', icon: Globe, baseTime: 4, complexity: 60, color: 'text-green-600' },
   { id: 'landing', name: 'Landing Page — from ₦100,000 / $70', icon: Rocket, baseTime: 2, complexity: 30, color: 'text-brand-red' },
-  { id: 'ai', name: 'AI Integration', icon: Cpu, baseTime: 3, complexity: 75, color: 'text-brand-gold' },
-  { id: 'seo', name: 'Growth Engine (SEO)', icon: BarChart3, baseTime: 2, complexity: 40, color: 'text-brand-blue' },
+  { id: 'ai', name: 'AI Integration', icon: Cpu, baseTime: 3, complexity: 75, color: 'text-brand-red' },
+  { id: 'seo', name: 'Growth Engine (SEO)', icon: BarChart3, baseTime: 2, complexity: 40, color: 'text-green-600' },
 ];
 
 export const ProjectConfigurator = () => {
@@ -55,7 +55,7 @@ export const ProjectConfigurator = () => {
             viewport={{ once: true }}
             className="text-4xl md:text-6xl font-black uppercase mb-4"
           >
-            Project <span className="text-brand-blue">Configurator</span>
+            Project <span className="text-green-600">Configurator</span>
           </motion.h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
             Select the components of your digital ecosystem to see a real-time technical estimation of your project scope.
@@ -74,7 +74,7 @@ export const ProjectConfigurator = () => {
                   whileHover={{ x: 10 }}
                   className={`p-6 rounded-3xl border-2 transition-all flex items-center justify-between text-left ${
                     isSelected 
-                      ? 'bg-white/10 border-brand-blue shadow-[0_0_30px_rgba(59,130,246,0.2)]' 
+                      ? 'bg-white/10 border-brand-red shadow-[0_0_30px_rgba(59,130,246,0.2)]' 
                       : 'bg-white/5 border-white/5 hover:border-white/20'
                   }`}
                 >
@@ -88,7 +88,7 @@ export const ProjectConfigurator = () => {
                     </div>
                   </div>
                   <div className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all ${
-                    isSelected ? 'bg-brand-blue border-brand-blue' : 'border-white/10'
+                    isSelected ? 'bg-brand-blue border-brand-red' : 'border-white/10'
                   }`}>
                     {isSelected && <CheckCircle2 size={18} className="text-white" />}
                   </div>
@@ -103,7 +103,7 @@ export const ProjectConfigurator = () => {
               <div className="absolute top-0 right-0 w-64 h-64 bg-brand-blue/10 blur-[100px] -z-10" />
               
               <h3 className="text-2xl font-black uppercase mb-8 flex items-center gap-3">
-                <Zap className="text-brand-gold" />
+                <Zap className="text-brand-red" />
                 Technical Roadmap
               </h3>
 
@@ -112,7 +112,7 @@ export const ProjectConfigurator = () => {
                 <div>
                   <div className="flex justify-between mb-4">
                     <span className="text-gray-400 uppercase tracking-widest text-xs font-bold">Estimated Timeline</span>
-                    <span className="text-brand-blue font-black">{stats.totalTime} Weeks</span>
+                    <span className="text-green-600 font-black">{stats.totalTime} Weeks</span>
                   </div>
                   <div className="h-4 bg-white/10 rounded-full overflow-hidden p-1">
                     <motion.div 
@@ -127,7 +127,7 @@ export const ProjectConfigurator = () => {
                 <div>
                   <div className="flex justify-between mb-4">
                     <span className="text-gray-400 uppercase tracking-widest text-xs font-bold">Engineering Complexity</span>
-                    <span className="text-brand-gold font-black">{Math.round(stats.avgComplexity)}%</span>
+                    <span className="text-brand-red font-black">{Math.round(stats.avgComplexity)}%</span>
                   </div>
                   <div className="h-4 bg-white/10 rounded-full overflow-hidden p-1">
                     <motion.div 
@@ -152,7 +152,7 @@ export const ProjectConfigurator = () => {
                             key={id} 
                             className="flex items-center gap-3 text-sm text-gray-300"
                           >
-                            <CheckCircle2 size={16} className="text-brand-blue" />
+                            <CheckCircle2 size={16} className="text-green-600" />
                             <span>{s?.name} Implementation & Optimization</span>
                           </motion.div>
                         );

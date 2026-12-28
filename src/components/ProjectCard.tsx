@@ -27,13 +27,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, lightMode = f
       className="group flex flex-col h-full"
     >
       {/* Image Container */}
-      <div className={`aspect-[4/3] rounded-[32px] overflow-hidden relative mb-6 ${bgColor} border ${borderColor} group-hover:border-brand-red/30 transition-all duration-500`}>
+      <div className={`aspect-[4/3] h-64 sm:h-72 rounded-[32px] bg-brand-light overflow-hidden relative mb-6 ${bgColor} border ${borderColor} group-hover:border-brand-red/30 transition-all duration-500`}>
         <img 
           src={project.imageUrl} 
           alt={project.title}
           className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out"
           referrerPolicy="no-referrer"
-          loading="lazy"
+          loading="lazy" onError={(e) => { e.currentTarget.src = '/images/logo/logo-black-optimized.png'; }}
         />
       </div>
 

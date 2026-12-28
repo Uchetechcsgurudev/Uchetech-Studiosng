@@ -11,7 +11,7 @@ export const CaseStudies = () => {
     : PROJECTS.filter(p => p.category === activeCategory).slice(0, 6);
 
   return (
-    <section id="case-studies" className="py-24 bg-brand-dark text-white overflow-hidden">
+    <section id="case-studies" className="py-16 bg-brand-dark text-white overflow-hidden">
       <div className="container mx-auto px-6">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 md:mb-24 gap-8 md:gap-12">
           <div className="max-w-2xl">
@@ -32,7 +32,7 @@ export const CaseStudies = () => {
             >
               All
             </button>
-            {PORTFOLIO_CATEGORIES.map((cat) => (
+            {PORTFOLIO_CATEGORIES.filter((cat) => ['web-development', 'brand-identity', 'logo-design'].includes(cat.id)).map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}

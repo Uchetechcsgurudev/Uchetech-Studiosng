@@ -6,7 +6,7 @@ import { Magnetic } from './Magnetic';
 const words = [
   "Digital Assets",
   "Landing Pages",
-  "Brand Identity",
+  "Brand Identities",
   "Websites",
   "Business Strategy"
 ];
@@ -41,29 +41,29 @@ export const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[0.85] mb-12 text-balance uppercase"
+          className="text-6xl md:text-8xl lg:text-9xl font-black tracking-tight [word-spacing:0.12em] leading-[0.95] mb-8 text-balance uppercase"
         >
           We Build <br className="md:hidden" />
           <div className="inline-block relative h-[1.1em] align-top overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.span
                 key={words[index]}
-                initial={{ y: 60, opacity: 0 }}
+                initial={{ y: 24, opacity: 0.35 }}
                 animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -60, opacity: 0 }}
+                exit={{ y: -24, opacity: 0.35 }}
                 transition={{ duration: 0.5, ease: "easeInOut" }}
-                className="inline-block text-brand-red"
+                className="inline-block text-[#FF4D4D] [word-spacing:0.12em]"
               >
                 {words[index]}
               </motion.span>
             </AnimatePresence>
           </div>
           <br />
-          <span className="text-white">That Scale.</span>
+          <span className="text-white [word-spacing:0.12em]">That Scale.</span>
         </motion.h1>
         
         <motion.p 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.35, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-lg md:text-2xl text-gray-400 max-w-3xl mx-auto mb-16 text-balance font-medium leading-relaxed"
@@ -81,13 +81,13 @@ export const Hero = () => {
             <Link 
               to="/portfolio" 
               onClick={() => trackEvent('Engagement', 'Click', 'View Our Work')}
-              className="bg-brand-red text-brand-dark px-12 py-5 rounded-full font-black uppercase tracking-widest text-xs hover:bg-white transition-all shadow-2xl shadow-brand-red/20 block"
+              className="border border-white/40 text-white px-12 py-5 min-w-[220px] text-center rounded-full font-black uppercase tracking-widest text-xs hover:bg-white hover:text-brand-dark transition-all block"
             >
               View Portfolio
             </Link>
           </Magnetic>
           <Magnetic>
-            <Link to="/contact" className="border border-white/20 text-white px-12 py-5 rounded-full font-black uppercase tracking-widest text-xs hover:bg-white hover:text-brand-dark transition-all block">
+            <Link to="/contact" className="bg-brand-red text-white px-12 py-5 min-w-[220px] text-center rounded-full font-black uppercase tracking-widest text-xs hover:bg-white hover:text-brand-dark transition-all shadow-2xl shadow-brand-red/20 block block">
               Get Started
             </Link>
           </Magnetic>
