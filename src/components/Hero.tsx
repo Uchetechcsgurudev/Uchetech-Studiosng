@@ -25,8 +25,12 @@ export const Hero = () => {
   }, []);
 
   return (
-    <section id="home" className="pt-40 pb-20 overflow-hidden bg-[#0a0a0a] text-white">
-      <div className="container mx-auto px-6 text-center">
+    <section id="home" className="relative pt-40 pb-20 overflow-hidden bg-[#0a0a0a] text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1920" alt="" className="h-full w-full object-cover opacity-[0.15] grayscale blur-[1px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/70 to-[#0a0a0a]" />
+      </div>
+      <div className="container mx-auto px-6 text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
