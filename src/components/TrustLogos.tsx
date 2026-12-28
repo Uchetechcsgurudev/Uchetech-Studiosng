@@ -13,15 +13,15 @@ const LOGOS = [
 
 export const TrustLogos = () => {
   return (
-    <section className="py-20 bg-white border-b border-gray-50 overflow-hidden">
+    <section className="py-8 bg-white relative z-10 border-b border-gray-50 overflow-hidden">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-12">
+        <div className="text-center mb-5">
           <p className="text-xs font-black uppercase tracking-[0.3em] text-gray-400">
             Trusted by Ambitious Brands
           </p>
         </div>
         
-        <div className="flex flex-wrap items-center justify-center gap-12 md:gap-24 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+        <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14 opacity-80 grayscale hover:grayscale-0 transition-all duration-500">
           {LOGOS.map((logo, index) => (
             <motion.div
               key={logo.name}
@@ -29,7 +29,7 @@ export const TrustLogos = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="w-24 md:w-32 h-16 flex items-center justify-center"
+              className="w-24 md:w-32 h-12 flex items-center justify-center"
             >
               <img 
                 src={logo.url} 

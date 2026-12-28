@@ -3,7 +3,7 @@ import { Hero } from '../components/Hero';
 import { Agitation } from '../components/Agitation';
 import { Founder } from '../components/Founder';
 import { CurrentBuild } from '../components/CurrentBuild';
-import { CaseStudies } from '../components/CaseStudies';
+import { Services } from '../components/Services';import { CaseStudies } from '../components/CaseStudies';
 import { Testimonials } from '../components/Testimonials';
 import { ProjectConfigurator } from '../components/ProjectConfigurator';
 import { TrustLogos } from '../components/TrustLogos';
@@ -22,12 +22,13 @@ export const Home = () => {
       />
       <Hero />
       <TrustLogos />
+      <Services />
+      <CaseStudies />
       <Agitation />
+      <Process />
+      <Testimonials />
       <Founder />
       <CurrentBuild />
-      <Process />
-      <CaseStudies />
-      <Testimonials />
       <FAQ />
       <ProjectConfigurator />
     </>

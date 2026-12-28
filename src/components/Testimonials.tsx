@@ -24,9 +24,9 @@ export const Testimonials = () => {
   }, []);
 
   return (
-    <section id="testimonials" className="py-24 bg-brand-dark text-white relative overflow-hidden">
+    <section id="testimonials" className="py-16 bg-brand-dark text-white relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+        <div className="flex flex-col md:flex-row justify-center items-center text-center mb-10 gap-8">
           <div className="max-w-2xl">
             <h2 className="text-4xl md:text-5xl font-black mb-6">
               Trusted by businesses in <span className="text-brand-red">Nigeria & beyond.</span>
@@ -55,7 +55,7 @@ export const Testimonials = () => {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 max-w-3xl mx-auto gap-8">
           {testimonials.map((testimonial, index) => (
             <motion.div
               key={testimonial.id || index}

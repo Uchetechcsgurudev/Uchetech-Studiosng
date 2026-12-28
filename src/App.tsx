@@ -9,7 +9,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
-import { AIConsultant } from './components/AIConsultant';
+
 import { useAnalytics } from './hooks/useAnalytics';
 import { CookieConsent } from './components/CookieConsent';
 import { ExitIntentPopup } from './components/ExitIntentPopup';
@@ -125,7 +125,7 @@ const AppContent = () => {
       </main>
       <Footer />
       <WhatsAppWidget />
-      <AIConsultant />
+      {/* AI floating widget removed: WhatsApp is the only floating widget */}
       <CookieConsent />
       <ExitIntentPopup />
       <PageTransitionLoader />

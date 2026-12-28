@@ -18,7 +18,7 @@ export const PROJECTS: Project[] = [
     title: 'StockFlow Pro — Inventory & Point-of-Sale System',
     tags: ['POS System', 'Inventory Management', 'SME ERP', 'Invoicing', 'Analytics'],
     description: 'A modern, enterprise-grade business management and point-of-sale platform engineered for Nigerian SMEs to track inventory in real time, process multi-tender sales (Cash, Card, Transfer), generate instant thermal receipts and manage customer credit.',
-    imageUrl: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&q=80&w=1200',
+    imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=1200',
     category: 'web-development',
     challenge: 'Eliminating stock shrinkage, manual billing errors, and slow cashier checkouts across fast-paced SME retail operations.',
     solution: 'Built a touch-friendly POS terminal, real-time inventory tracking with low-stock alerts, professional printable receipts & invoices in NGN (₦), and P&L financial analytics.',

@@ -16,7 +16,7 @@ export const Newsletter = () => {
 
   return (
     <div className="bg-white/5 rounded-3xl p-8 border border-white/10 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-brand-blue/10 blur-[60px] -z-10" />
+      <div className="absolute top-0 right-0 w-32 h-32 bg-brand-red/10 blur-[60px] -z-10" />
       
       <h4 className="text-xl font-bold mb-4">Join the Growth Circle</h4>
       <p className="text-gray-400 text-sm mb-6 leading-relaxed">
@@ -41,12 +41,12 @@ export const Newsletter = () => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-sm focus:outline-none focus:border-brand-blue transition-all"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-sm focus:outline-none focus:border-brand-red transition-all"
             />
           </div>
           <button 
             type="submit"
-            className="w-full bg-brand-blue text-white py-4 rounded-xl font-bold text-sm hover:bg-brand-dark transition-all flex items-center justify-center gap-2 group"
+            className="w-full bg-brand-red text-white py-4 rounded-xl font-bold text-sm hover:bg-brand-dark transition-all flex items-center justify-center gap-2 group"
           >
             Subscribe Now
             <Send size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />

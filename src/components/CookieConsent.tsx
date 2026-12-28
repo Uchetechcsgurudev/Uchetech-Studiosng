@@ -26,7 +26,7 @@ export const CookieConsent = () => {
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
-          className="fixed bottom-6 left-6 right-6 md:left-auto md:right-6 md:w-96 z-[100]"
+          className="fixed bottom-4 left-4 right-24 md:left-6 md:right-auto md:w-96 z-[60]"
         >
           <div className="bg-white rounded-3xl p-6 shadow-2xl border border-gray-100 flex flex-col gap-4">
             <div className="flex items-start justify-between gap-4">
@@ -39,7 +39,7 @@ export const CookieConsent = () => {
                   We use cookies to enhance your experience and analyze our traffic. By clicking "Accept", you consent to our use of cookies.
                 </p>
               </div>
-              <button onClick={() => setIsVisible(false)} className="text-gray-400 hover:text-brand-dark transition-colors">
+              <button onClick={accept} aria-label="Dismiss cookie notice" className="text-gray-400 hover:text-brand-dark transition-colors">
                 <X size={20} />
               </button>
             </div>

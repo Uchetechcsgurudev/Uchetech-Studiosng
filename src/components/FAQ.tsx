@@ -33,14 +33,14 @@ export const FAQ = () => {
   };
 
   return (
-    <section className="py-24 bg-white">
+    <section className="py-16 bg-white">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center gap-2 text-brand-blue font-bold uppercase tracking-widest text-sm mb-4">
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center gap-2 text-[#FF4D4D] font-bold uppercase tracking-widest text-sm mb-4">
             <HelpCircle size={16} /> Got Questions?
           </div>
           <h2 className="text-4xl md:text-6xl font-black uppercase mb-6">
-            Frequently <span className="text-brand-blue">Asked</span> Questions
+            Frequently <span className="text-[#FF4D4D]">Asked</span> Questions
           </h2>
           <p className="text-xl text-gray-500 max-w-2xl mx-auto">
             Everything you need to know about working with Uchetech Studiosng.
@@ -54,18 +54,18 @@ export const FAQ = () => {
               <div 
                 key={index}
                 className={`rounded-3xl border transition-all duration-300 ${
-                  isActive ? 'bg-brand-blue/5 border-brand-blue/30 shadow-xl' : 'bg-gray-50 border-gray-100'
+                  isActive ? 'bg-brand-red/5 border-brand-red/30 shadow-xl' : 'bg-gray-50 border-gray-100'
                 }`}
               >
                 <button
                   onClick={() => toggle(index)}
-                  className="w-full p-8 flex items-center justify-between text-left"
+                  className="w-full p-5 flex items-center justify-between text-left"
                 >
-                  <span className={`text-xl font-bold transition-colors ${isActive ? 'text-brand-blue' : 'text-brand-dark'}`}>
+                  <span className={`text-xl font-bold transition-colors ${isActive ? 'text-[#FF4D4D]' : 'text-brand-dark'}`}>
                     {faq.question}
                   </span>
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                    isActive ? 'bg-brand-blue text-white rotate-180' : 'bg-white text-gray-400'
+                    isActive ? 'bg-brand-red text-white rotate-180' : 'bg-brand-red/10 text-brand-red'
                   }`}>
                     {isActive ? <Minus size={20} /> : <Plus size={20} />}
                   </div>
@@ -79,7 +79,7 @@ export const FAQ = () => {
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <div className="px-8 pb-8 text-gray-600 leading-relaxed text-lg">
+                      <div className="px-5 pb-5 text-gray-600 leading-relaxed text-lg">
                         {faq.answer}
                       </div>
                     </motion.div>
