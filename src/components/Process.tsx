@@ -45,7 +45,7 @@ export const Process = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 relative">
           {/* Connector Line (Desktop) */}
-          <div className="hidden md:block absolute top-8 left-0 w-full h-[1px] bg-gray-100 -z-0" />
+          <div className="hidden lg:block absolute top-8 left-0 w-full h-[1px] bg-gray-100 -z-0" />
 
           {STEPS.map((step, index) => (
             <motion.div

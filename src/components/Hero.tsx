@@ -8,7 +8,7 @@ const words = [
   "Landing Pages",
   "Brand Identities",
   "Websites",
-  "Business Strategy"
+  
 ];
 
 import { useAnalytics } from '../hooks/useAnalytics';
