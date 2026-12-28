@@ -92,105 +92,6 @@ export const PROJECTS: Project[] = [
     tools: ['Illustrator', 'CorelDraw']
   },
   {
-    id: 'logo-1',
-    title: 'Modern Tech Logo',
-    tags: ['Logo', 'Minimalist'],
-    description: 'A sleek, modern logo for a tech startup.',
-    imageUrl: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&q=80&w=800',
-    category: 'logo-design',
-    challenge: 'Simplifying complex tech concepts into a single, memorable mark.',
-    solution: 'A minimalist geometric icon that represents connectivity and speed.',
-    tools: ['Adobe Illustrator', 'Figma']
-  },
-  {
-    id: 'flyer-1',
-    title: 'Event Flyer',
-    tags: ['Flyer', 'Event'],
-    description: 'Vibrant flyer for a music festival.',
-    imageUrl: 'https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?auto=format&fit=crop&q=80&w=800',
-    category: 'flyer-design',
-    challenge: 'Capturing the energy of a live music event in a static medium.',
-    solution: 'Used high-contrast colors and dynamic typography to create a sense of rhythm.',
-    tools: ['Photoshop', 'InDesign']
-  },
-  {
-    id: 'ppt-1',
-    title: 'Business Presentation',
-    tags: ['PowerPoint', 'Corporate'],
-    description: 'Professional PowerPoint design for a corporate pitch.',
-    imageUrl: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800',
-    category: 'powerpoint-design',
-    challenge: 'Presenting dense data in a way that is engaging and easy to digest.',
-    solution: 'A clean, modular slide system with custom data visualizations.',
-    tools: ['PowerPoint', 'Illustrator']
-  },
-  {
-    id: 'profile-1',
-    title: 'Company Profile',
-    tags: ['Print', 'Branding'],
-    description: 'Elegant company profile design for a real estate firm.',
-    imageUrl: 'https://images.unsplash.com/photo-1586717791821-3f44a563dc4c?auto=format&fit=crop&q=80&w=800',
-    category: 'company-profile',
-    challenge: 'Establishing a sense of luxury and permanence for a property developer.',
-    solution: 'A high-end editorial layout with premium photography and refined typography.',
-    tools: ['InDesign', 'Photoshop']
-  },
-  {
-    id: 'proposal-1',
-    title: 'Project Proposal',
-    tags: ['Document', 'Professional'],
-    description: 'Winning project proposal design for a construction company.',
-    imageUrl: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=800',
-    category: 'proposal-work',
-    challenge: 'Creating a document that is both technically detailed and visually persuasive.',
-    solution: 'A structured, professional layout that highlights key milestones and expertise.',
-    tools: ['InDesign', 'Word']
-  },
-  {
-    id: 'flyer-2',
-    title: 'Product Launch Flyer',
-    tags: ['Flyer', 'Marketing'],
-    description: 'Sleek flyer design for a new smartphone launch.',
-    imageUrl: 'https://images.unsplash.com/photo-1626785774625-ddc7c82a1e5e?auto=format&fit=crop&q=80&w=800',
-    category: 'flyer-design',
-    challenge: 'Highlighting key product features without cluttering the design.',
-    solution: 'A minimalist approach focusing on the product\'s sleek form and core benefits.',
-    tools: ['Photoshop', 'Illustrator']
-  },
-  {
-    id: 'logo-2',
-    title: 'Eco-Friendly Logo',
-    tags: ['Logo', 'Green'],
-    description: 'Organic logo design for a sustainable fashion brand.',
-    imageUrl: 'https://images.unsplash.com/photo-1572044162444-ad60f128bde7?auto=format&fit=crop&q=80&w=800',
-    category: 'logo-design',
-    challenge: 'Avoiding eco-clichés while still communicating sustainability.',
-    solution: 'An abstract mark inspired by natural growth patterns and circularity.',
-    tools: ['Adobe Illustrator']
-  },
-  {
-    id: 'ppt-2',
-    title: 'Investor Pitch Deck',
-    tags: ['PowerPoint', 'Startup'],
-    description: 'High-impact presentation for a Series A funding round.',
-    imageUrl: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=800',
-    category: 'powerpoint-design',
-    challenge: 'Telling a compelling growth story that justifies a high valuation.',
-    solution: 'A narrative-driven deck with clear, high-impact data visualizations.',
-    tools: ['PowerPoint', 'Figma']
-  },
-  {
-    id: 'profile-2',
-    title: 'Annual Report',
-    tags: ['Print', 'Corporate'],
-    description: 'Comprehensive annual report design for a multinational corporation.',
-    imageUrl: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800',
-    category: 'company-profile',
-    challenge: 'Organizing complex financial data into a readable and brand-aligned document.',
-    solution: 'A clean, grid-based layout with clear hierarchy and consistent branding.',
-    tools: ['InDesign', 'Excel']
-  },
-  {
     id: 'genius-child-web-project',
     title: 'The Genius Child Academy Website',
     tags: ['Web Development', 'Education', 'Next.js'],
@@ -294,15 +195,15 @@ export const SERVICES: Service[] = [
       'Brand strategy & positioning workshop'
     ],
     imageUrl: 'https://images.unsplash.com/photo-1586717791821-3f44a563dc4c?auto=format&fit=crop&q=80&w=800',
-    result: 'A cohesive, professional identity that attracts premium clients.'
+    result: 'A cohesive, professional identity that builds trust with clients.'
   },
   {
     id: 'frontend-dev',
     title: 'Front-end Development',
-    description: 'We build lightning-fast, beautiful, and fully responsive digital experiences.',
+    description: 'We build professional, fully responsive business websites and landing pages using HTML, CSS, JavaScript, WordPress, Wix, Framer and AI-assisted rapid prototyping.',
     icon: 'Code',
     features: [
-      'Custom-coded websites (React, Next.js)',
+      'Business websites & landing pages (HTML, CSS, JavaScript, WordPress, Wix, Framer)',
       'Mobile-first & pixel-perfect design implementation',
       'Performance optimization & SEO foundations',
       'E-commerce integrations & CMS setup'
@@ -336,15 +237,6 @@ export const TESTIMONIALS: Testimonial[] = [
     avatarUrl: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=200',
     rating: 5
   },
-  {
-    id: '2',
-    name: 'Parent Review',
-    role: 'Genius Parent',
-    company: 'TheGeniusChild Academy',
-    content: 'Since using the Genius Starter Kit, my son now wakes up asking for his morning affirmations. It’s transformed our routine — and our relationship. This is the kind of parenting support I never knew I needed.',
-    avatarUrl: 'https://i.ibb.co/DJRQM3S/Whats-App-Image-2025-07-14-at-3-49-43-PM-removebg-preview-110x104.png',
-    rating: 5
-  }
 ];
 
 export const IDENTITY_GALLERY: GalleryItem[] = [
@@ -409,7 +301,7 @@ export const SKILLS = [
   'Web Engineering', 'Web Applications', 'Software Development'
 ];
 
-export const BIO = `I am a passionate and dedicated Engineering Partner with 7+ years of professional experience, specializing in creating visually compelling and strategically engineered solutions for businesses, organizations, and companies.
+export const BIO = `I am a passionate and dedicated Engineering Partner building websites and brands through Uchetech Studios since 2022, with 50+ paid projects delivered, specializing in creating visually compelling and strategically engineered solutions for businesses, organizations, and companies.
 
 Over the years, I've had the privilege of helping multiple brands and startups elevate their presence with systems that not only stand out but also boost engagement and increase sales through robust engineering.
 
@@ -421,7 +313,7 @@ export const USER_INFO = {
   name: 'Ikechukwu Uche Jemimah',
   title: 'Founder & Lead Software Developer',
   imageUrl: 'https://i.ibb.co/pBNXymTD/643924675-2121597138655956-2305447218069450719-n.jpg',
-  yearsOfExperience: '7+'
+  yearsOfExperience: '4+'
 };
 
 export const TOOLS = [
@@ -436,7 +328,7 @@ export const TOOLS = [
 
 export const CONTACT_INFO = {
   email: 'ikechukwu.jemimah@gmail.com',
-  phone: '07040996704',
+  phone: '+2347040996704',
   instagram: '@uchetech_studiosng'
 };
 

@@ -22,15 +22,15 @@ const SERVICE_PILLARS = [
     icon: Code2,
     tagline: "Custom Web Applications & Portals",
     description: "Custom web applications, customer portals, API integrations, and database architectures engineered with high-performance frameworks.",
-    highlights: ["React, Next.js & Node.js stacks", "Paystack/Flutterwave payments", "Interactive customer portals", "Rigorous database security"]
+    highlights: ["HTML, CSS, JavaScript, WordPress, Wix, Framer and AI-assisted rapid prototyping", "Paystack/Flutterwave payments", "Interactive customer portals", "Rigorous database security"]
   },
   {
-    title: "Custom Software Development in Abuja",
+    title: "Landing Pages & SEO Basics in Abuja",
     slug: "/software-development-abuja",
     icon: Cpu,
-    tagline: "Bespoke Business Software & Automation",
-    description: "Tailored CRM systems, inventory managers, school portals, and internal business tools designed around your real operational workflows.",
-    highlights: ["Custom CRM & ERP platforms", "School management systems", "Inventory & POS software", "Automated background workflows"]
+    tagline: "Landing Pages, SEO Basics & Business Tools",
+    description: "Focused landing pages, SEO basics, and simple business tools that help customers find you and enquire with confidence.",
+    highlights: ["Landing pages for offers & launches", "SEO basics & Google visibility", "Contact & WhatsApp enquiry flows", "Automated background workflows"]
   },
   {
     title: "Branding & Graphic Design in Abuja",
@@ -134,6 +134,31 @@ export const ServicesPage = () => {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-red block mb-3">Pricing</span>
+            <h2 className="text-3xl sm:text-4xl font-black text-gray-900">Clear Starting Prices</h2>
+            <p className="text-gray-600 mt-4">Final quote depends on scope. Payment plans available.</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="p-8 rounded-3xl border border-gray-200 bg-white">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Business Website (up to 5 pages)</h3>
+              <p className="text-3xl font-black text-gray-900 mb-4">from ₦300,000 / $200</p>
+              <p className="text-sm text-gray-600 leading-relaxed mb-6">A professional business website that helps customers find you, trust you, and enquire.</p>
+              <a href="https://wa.me/2347040996704" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-red">Start on WhatsApp <ArrowRight size={14} /></a>
+            </div>
+            <div className="p-8 rounded-3xl border border-gray-200 bg-white">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Landing Page</h3>
+              <p className="text-3xl font-black text-gray-900 mb-4">from ₦100,000 / $70</p>
+              <p className="text-sm text-gray-600 leading-relaxed mb-6">A focused one-page site for an offer, launch, or campaign.</p>
+              <Link to="/contact" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand-red">Get a Quote <ArrowRight size={14} /></Link>
+            </div>
           </div>
         </div>
       </section>

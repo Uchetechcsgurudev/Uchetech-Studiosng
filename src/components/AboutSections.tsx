@@ -153,7 +153,7 @@ export const WhyChooseUs = () => (
           </div>
           <div className="space-y-4 md:space-y-6 sm:pt-12">
             <div className="bg-brand-gold p-6 md:p-8 rounded-[40px] aspect-[4/5] flex flex-col justify-end text-brand-dark">
-              <h4 className="text-2xl md:text-3xl font-black uppercase leading-none mb-3 md:mb-4">150+ Brands</h4>
+              <h4 className="text-2xl md:text-3xl font-black uppercase leading-none mb-3 md:mb-4">50+ Brands</h4>
               <p className="opacity-80 text-xs md:text-sm">From startups to established enterprises across Africa.</p>
             </div>
             <div className="bg-white p-6 md:p-8 rounded-[40px] aspect-square flex flex-col justify-end border border-gray-100 shadow-xl">

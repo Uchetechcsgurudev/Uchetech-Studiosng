@@ -37,13 +37,13 @@ export const Footer = () => {
               </div>
             </div>
             <div className="flex gap-3">
-              <a href="#" className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all">
+              <a href="https://www.instagram.com/uchetech_studiosng/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all">
                 <Instagram size={16} />
               </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all">
+              <a href="https://www.linkedin.com/in/ikechukwu-uche-jemimah-6a0657458/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all">
                 <Linkedin size={16} />
               </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all">
+              <a href="https://x.com/UchetechStudios" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-red transition-all">
                 <Twitter size={16} />
               </a>
             </div>
