@@ -10,6 +10,9 @@ import { TrustLogos } from '../components/TrustLogos';
 import { Process } from '../components/Process';
 import { FAQ } from '../components/FAQ';
 import { SEO } from '../components/SEO';
+import { AuditMagnet } from '../components/AuditMagnet';
+import { IntroVideo } from '../components/IntroVideo';
+import { Ecosystem } from '../components/Ecosystem';
 
 export const Home = () => {
   return (
@@ -26,9 +29,9 @@ export const Home = () => {
       <CaseStudies />
       <Agitation />
       <Process />
-      <Testimonials />
+      <IntroVideo />      <Testimonials />      <AuditMagnet />
       <Founder />
-      <CurrentBuild />
+      <CurrentBuild />      <Ecosystem />
       <FAQ />
       <ProjectConfigurator />
     </>

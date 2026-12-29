@@ -53,6 +53,8 @@ export const Footer = () => {
           <div>
             <h5 className="text-brand-red font-bold uppercase tracking-widest text-xs mb-5">Services</h5>
             <ul className="space-y-3 text-xs">
+              <li><Link to="/website-design" className="text-gray-400 hover:text-white transition-colors">Website Design</Link></li>
+              <li><Link to="/cbt-for-schools" className="text-gray-400 hover:text-white transition-colors">CBT for Schools</Link></li>
               <li><Link to="/web-design-abuja" className="text-gray-400 hover:text-white transition-colors">Web Design Abuja</Link></li>
               <li><Link to="/web-development-abuja" className="text-gray-400 hover:text-white transition-colors">Web Development</Link></li>
               <li><Link to="/software-development-abuja" className="text-gray-400 hover:text-white transition-colors">Software Engineering</Link></li>

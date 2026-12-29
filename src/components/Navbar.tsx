@@ -23,7 +23,7 @@ export const Navbar = () => {
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
-    { name: 'Services', href: '/services' },
+    { name: 'Services', href: '/services' },    { name: 'Website Design', href: '/website-design' },
     { name: 'Industries', href: '/industries' },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Academy', href: '/academy' },

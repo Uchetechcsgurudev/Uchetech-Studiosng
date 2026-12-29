@@ -19,6 +19,8 @@ import { PageTransitionLoader } from './components/PageTransitionLoader';
 
 // Direct page imports for zero chunk latency & instant SEO rendering (eliminating Soft 404 risk)
 import { Home } from './pages/Home';
+import { WebsiteDesign } from './pages/WebsiteDesign';
+import { CbtForSchools } from './pages/CbtForSchools';
 import { About } from './pages/About';
 import { FounderBio } from './pages/FounderBio';
 import { Academy } from './pages/Academy';
@@ -93,6 +95,8 @@ const AppContent = () => {
             <Route path="/portfolio/stockflow" element={<StockFlowPage />} />
             <Route path="/stockflow" element={<Navigate to="/portfolio/stockflow" replace />} />
             <Route path="/services" element={<ServicesPage />} />
+            <Route path="/website-design" element={<WebsiteDesign />} />
+            <Route path="/cbt-for-schools" element={<CbtForSchools />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogPost />} />
             <Route path="/2026-offer" element={<OfferPage />} />
